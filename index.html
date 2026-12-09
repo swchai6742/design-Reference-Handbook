@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설계 자료집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 정확하고 조용한 엔지니어링 데이터시트 — 설계 중 옆에 띄워두는 참조 도구
+   IDEA: 베어링 제조사 카탈로그의 치수표 페이지
+   PICTURE: 선택한 베어링의 단면 개략도 + 치수선, 실제 비율로 다시 그림
+   COLOUR and TYPE: 코발트 #1240e0 타이틀 스트립, 흰 바탕, 연한 #eef2ff 구역 / Space Grotesk + Inter + Noto Sans KR
+   LAYOUT: 좁은 타이틀 스트립, 필터 → 표 | 상세 패널, 아래 참조 패널 그리드 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0f1f,#e6eaff);--mute:light-dark(#55607e,#97a2c4);--pale:light-dark(#eef2ff,#121933);--line:light-dark(#d3daf2,#26304f);--cob:#1240e0;--acc:light-dark(#1240e0,#7d97ff);--sel:light-dark(#dfe6ff,#1c2a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--cob);color:#fff;padding:18px max(4vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;justify-content:space-between}
+.strip h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.05;font-weight:700}
+.strip p{margin:0;font-size:14px;opacity:.88}
+.crumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.crumb a{color:#fff;text-decoration:none;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:600;font-size:15px;opacity:.85;min-height:32px;display:inline-flex;align-items:center}
+.crumb a:hover{opacity:1;text-decoration:underline}
+.crumb span{opacity:.6}
+[hidden]{display:none!important}
+</style>
+<header class="strip"><div class="wrap">
+  <div class="crumb"><a href="#home" id="hm" hidden>설계 자료집</a><span id="hs" hidden>/</span><h1 id="ht">설계 자료집</h1></div>
+  <p id="hp">기구설계용 표준 부품 규격 모음 · 단위 mm</p>
+</div></header>
+<style>
+.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.topnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;padding:0 max(4vw,16px)}
+.topnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 16px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.topnav a:hover{color:var(--ink);background:var(--pale)}
+.topnav a[aria-current=page]{color:var(--acc);border-bottom-color:var(--cob)}
+.topnav a.hm{padding:0 12px}
+@media(max-width:600px){.topnav a{padding:0 11px;font-size:14px}}
+</style>
+<nav class="topnav" aria-label="자료 선택"><div class="wrap" style="max-width:none">
+  <a href="#home" data-v="home" class="hm">홈</a>
+  <a href="#bearing" data-v="bearing">베어링</a>
+  <a href="#snapring" data-v="snapring">스냅링</a>
+  <a href="#key" data-v="key">키·키홈</a>
+  <a href="#shaft" data-v="shaft">연마봉</a>
+  <a href="#bolt" data-v="bolt">볼트·너트</a>
+  <a href="#motor" data-v="motor">모터용량계산</a>
+</div></nav>
+
+<style>
+.home .wrap{display:grid;gap:18px}
+.home .lead{margin:0;font-size:17px;color:var(--mute);max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tile{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none;min-height:240px;transition:border-color .15s,transform .15s}
+a.tile:hover{border-color:var(--cob);transform:translateY(-2px)}
+.tile .ico{height:96px;background:var(--pale);border-radius:8px;display:grid;place-items:center}
+.tile .ico svg{height:80px;width:auto}
+.tile h2{margin:0;font-size:22px;line-height:1.15}
+.tile p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.tile .go{color:var(--acc);font-weight:600}
+.tile.soon{opacity:.55;border-style:dashed}
+.ico .s1{fill:none;stroke:var(--ink);stroke-width:3}.ico .s2{fill:var(--sel);stroke:var(--ink);stroke-width:2.5}.ico .s3{fill:var(--cob)}
+</style>
+<section class="band home view" id="v-home" aria-label="자료 목록"><div class="wrap">
+  <p class="lead">보려는 자료를 고르세요. 각 규격표는 검색·필터와 치수 그림을 함께 제공합니다.</p>
+  <div class="tiles">
+    <a class="tile" href="#bearing">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="s1"/><circle cx="50" cy="50" r="20" class="s1"/><g id="bl"><circle cx="50" cy="18" r="8" class="s2"/></g><use href="#bl" transform="rotate(60 50 50)"/><use href="#bl" transform="rotate(120 50 50)"/><use href="#bl" transform="rotate(180 50 50)"/><use href="#bl" transform="rotate(240 50 50)"/><use href="#bl" transform="rotate(300 50 50)"/></svg></div>
+      <div><h2>베어링 규격표</h2><p>깊은 홈 볼 · 테이퍼 롤러 · 스러스트 볼. 치수, 정격하중, 단면도, 수명 계산</p></div>
+      <div class="meta"><span id="mB"></span><span class="go">열기 →</span></div>
+    </a>
+    <a class="tile" href="#snapring">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 12 A40 40 0 1 0 62 12" class="s1" style="stroke-width:12;stroke-linecap:butt"/><circle cx="34" cy="16" r="8" class="s2"/><circle cx="66" cy="16" r="8" class="s2"/><circle cx="34" cy="16" r="3" class="s3"/><circle cx="66" cy="16" r="3" class="s3"/></svg></div>
+      <div><h2>스냅링 규격표</h2><p>C형 멈춤링 축용·구멍용, 호칭 ø10~ø100. 링 치수와 홈 가공 치수, 베어링 번호로 찾기</p></div>
+      <div class="meta"><span id="mS"></span><span class="go">열기 →</span></div>
+    </a>
+    <a class="tile" href="#key">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 17.2 A34 34 0 1 0 62 17.2 V30 H38 Z" class="s1"/><rect x="40" y="10" width="20" height="18" class="s2"/></svg></div>
+      <div><h2>키·키홈 규격표</h2><p>평행 키 b×h, 적용 축지름, 축·허브 홈폭과 깊이(t1·t2), 끼워맞춤별 공차</p></div>
+      <div class="meta"><span id="mK"></span><span class="go">열기 →</span></div>
+    </a>
+    <a class="tile" href="#shaft">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="38" width="80" height="24" rx="2" class="s2"/><path d="M10 44h80" class="s1" style="stroke-width:1.5;opacity:.5"/><circle cx="20" cy="50" r="12" class="s1"/></svg></div>
+      <div><h2>연마봉 규격표</h2><p>연마봉 ø3~ø95 공차 f7·g6·h6·h7·h8·h9, 최대·최소 지름, H7 구멍과 틈새, 단위 중량</p></div>
+      <div class="meta"><span id="mG"></span><span class="go">열기 →</span></div>
+    </a>
+    <a class="tile" href="#motor">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="30" width="46" height="40" rx="4" class="s1"/><path d="M60 42h10v16H60M70 50h18" class="s1"/><path d="M22 30v-8h30v8M24 70v8M50 70v8" class="s1"/><circle cx="37" cy="50" r="9" class="s2"/></svg></div>
+      <div><h2>모터용량계산</h2><p>전동 운반구 구동모터 출력·토크 계산기. 주행 저항, 소요 동력, 경사각별 적재 가능 하중</p></div>
+      <div class="meta"><span id="mM"></span><span class="go">열기 →</span></div>
+    </a>
+    <a class="tile" href="#bolt">
+      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 20h40v14H30zM40 34h20v50H40z" class="s1"/><path d="M40 46h20M40 56h20M40 66h20M40 76h20" class="s1" style="stroke-width:2"/></svg></div>
+      <div><h2>볼트·너트 규격표</h2><p>육각·렌치·접시머리·둥근머리 볼트 머리 치수, 너트·와셔, 탭 드릴, 볼트 구멍·카운터보어</p></div>
+      <div class="meta"><span id="mB2"></span><span class="go">열기 →</span></div>
+    </a>
+  </div>
+</div></section>
+
+<div class="view" id="v-bearing" hidden>
+
+<style>
+.ctl{background:var(--pale);border-bottom:1px solid var(--line);padding-block:16px}
+.ctl .wrap{display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.fl{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fl label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.fl input{height:44px;padding:0 12px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.reset{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;font-size:14px}
+@media(max-width:760px){.fl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl label:first-child{grid-column:1/-1}}
+</style>
+<section class="band ctl" aria-label="검색 및 필터"><div class="wrap">
+  <div class="chips" id="kinds" role="group" aria-label="베어링 종류"></div>
+  <div class="chips" id="series" role="group" aria-label="계열"></div>
+  <div class="fl">
+    <label>호칭번호 검색<input id="q" type="search" placeholder="예: 6205, 302, 511" autocomplete="off"></label>
+    <label>안지름 d (mm)<input id="fd" type="number" inputmode="decimal" min="0" placeholder="같음"></label>
+    <label>바깥지름 D ≤<input id="fD" type="number" inputmode="decimal" min="0" placeholder="최대"></label>
+    <label>폭 B/T/H ≤<input id="fB" type="number" inputmode="decimal" min="0" placeholder="최대"></label>
+    <button class="reset" id="rst" type="button">초기화</button>
+  </div>
+</div></section>
+
+<style>
+.main .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}.detail{order:-1}}
+.cnt{font-size:13px;color:var(--mute);margin:0 0 8px}
+.tbl{border:1px solid var(--line);border-radius:8px;max-height:72vh;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+thead th{position:sticky;top:0;background:var(--pale);font-weight:600;font-size:13px;z-index:1}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--pale)}
+tbody tr[aria-selected=true]{background:var(--sel)}
+td:first-child{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--acc)}
+td.ser{color:var(--mute);font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.detail{border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:12px}
+@media(max-width:900px){.detail{position:static}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--pale);border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:32px;line-height:1.05}.dh small{display:block;font-size:13px;color:var(--mute);font-family:Inter,"Noto Sans KR",sans-serif;font-weight:400}
+.copy{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:14px}
+.fig{position:relative;aspect-ratio:4/3;background:var(--bg)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.specs div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div:nth-child(3n){border-right:0}
+.specs b small{font:400 12px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.specs span{display:block;font-size:13px;color:var(--mute)}.specs b{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:600}
+.life{padding:14px 16px;display:grid;gap:10px}
+.life h3{margin:0;font-size:16px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lrow label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.lrow input{height:44px;padding:0 12px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.lres{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.1}
+.lres small{display:block;font:13px/1.4 Inter,"Noto Sans KR",sans-serif;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="band main"><div class="wrap">
+  <div>
+    <p class="cnt" id="cnt"></p>
+    <div class="tbl scroll"><table>
+      <thead><tr><th>호칭번호</th><th>계열</th><th>d</th><th>D</th><th id="wh">폭</th><th>r min</th><th>Cr</th><th>C0r</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p class="note">폭: 볼베어링 B, 테이퍼 롤러 T(조립폭), 스러스트 H(높이). Cr·C0r은 주요 제조사 카탈로그 기준 대표값(kN)이며 제조사·실드 유무·내부 설계에 따라 다릅니다. 최종 선정 시 사용하는 제조사 카탈로그로 확인하세요. 표에서 "—"는 대표값을 싣지 않은 항목입니다.</p>
+  </div>
+  <aside class="detail" aria-live="polite">
+    <div class="dh"><h2 id="dn"></h2><button class="copy" id="cp" type="button">치수 복사</button></div>
+    <div class="fig"><svg id="sv" viewBox="0 0 400 300" role="img" aria-label="베어링 단면 개략도"></svg></div>
+    <div class="specs" id="sp"></div>
+    <div class="life">
+      <h3>기본 정격수명 L10h</h3>
+      <div class="lrow">
+        <label>동등가 하중 P (kN)<input id="lp" type="number" inputmode="decimal" min="0" step="0.1" value="2"></label>
+        <label>회전수 n (rpm)<input id="ln" type="number" inputmode="decimal" min="0" step="10" value="1500"></label>
+      </div>
+      <div class="lres" id="lr"></div>
+    </div>
+  </aside>
+</div></section>
+
+<style>
+.ref{border-top:1px solid var(--line)}
+.ref h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}
+.card h3{margin:0 0 10px;font-size:17px}
+.card table{font-size:14px}.card th,.card td{white-space:normal;text-align:left;padding:7px 8px;vertical-align:top}
+.card th{background:var(--pale);font-size:13px;position:static}
+.card td:first-child{font-family:"Space Grotesk",sans-serif;color:var(--acc);white-space:nowrap}
+.card p{margin:0 0 8px;font-size:15px}
+.eq{font-family:"Space Grotesk",sans-serif;font-size:20px;background:var(--pale);padding:10px 12px;border-radius:6px;margin:6px 0 10px}
+.bd{display:flex;gap:3px;margin:6px 0 12px;font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700}
+.bd span{padding:2px 8px;border-radius:4px;background:var(--pale)}
+.bd span:nth-child(1){background:var(--cob);color:#fff}
+</style>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>호칭번호 읽는 법</h3>
+      <div class="bd" aria-label="6 2 05"><span>6</span><span>2</span><span>05</span></div>
+      <table><tbody>
+        <tr><td>6</td><td>형식: 6 깊은 홈 볼, 7 앵귤러 볼, 3 테이퍼 롤러, 5 스러스트 볼, N/NU 원통 롤러</td></tr>
+        <tr><td>2</td><td>치수 계열: 8·9 초박형/박형, 0 특경, 2 경, 3 중 (클수록 D·B 증가, 부하용량 증가)</td></tr>
+        <tr><td>05</td><td>안지름 번호: 00=10, 01=12, 02=15, 03=17 mm, 04 이상은 ×5 (05 → 25 mm)</td></tr>
+        <tr><td>608</td><td>소형은 마지막 한 자리가 안지름 그대로 (608 → d 8 mm)</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>주요 보조기호 (접미사)</h3>
+      <table><tbody>
+        <tr><td>Z / ZZ</td><td>금속 실드 한쪽 / 양쪽 (비접촉, 저토크)</td></tr>
+        <tr><td>2RS</td><td>접촉 고무 실 양쪽. 제조사별 표기: SKF 2RSH·2RS1, NSK DDU, NTN LLU, FAG 2RSR</td></tr>
+        <tr><td>2RZ</td><td>비접촉 고무 실 (NSK VV, NTN LLB)</td></tr>
+        <tr><td>N / NR</td><td>바깥륜 스냅링 홈 / 스냅링 포함</td></tr>
+        <tr><td>C3</td><td>내부틈새 보통(CN)보다 큼. 억지끼움·온도차 클 때, 전동기 등</td></tr>
+        <tr><td>P6 / P5</td><td>정밀도 등급 (P0 보통 &lt; P6 &lt; P5 &lt; P4)</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>끼워맞춤 일반 권장 (내륜 회전 기준)</h3>
+      <table><thead><tr><th>부위</th><th>조건</th><th>공차</th></tr></thead><tbody>
+        <tr><td>축</td><td>경하중, d ≤ 18</td><td>js5</td></tr>
+        <tr><td>축</td><td>경~보통하중, 18 &lt; d ≤ 100</td><td>j6 / k5</td></tr>
+        <tr><td>축</td><td>보통하중, 40 &lt; d ≤ 100</td><td>m5</td></tr>
+        <tr><td>축</td><td>중하중·충격</td><td>n6 / p6 (C3 검토)</td></tr>
+        <tr><td>축</td><td>내륜 정지 (아이들러 등)</td><td>g6 / h6</td></tr>
+        <tr><td>하우징</td><td>외륜 정지 일반</td><td>H7 / J7</td></tr>
+        <tr><td>하우징</td><td>축 열팽창으로 축방향 이동 필요</td><td>H7 / G7</td></tr>
+        <tr><td>하우징</td><td>외륜 회전 (휠, 롤러)</td><td>N7 / P7</td></tr>
+      </tbody></table>
+      <p class="note">하중 크기(P/Cr), 회전 조건, 재질에 따라 달라지므로 제조사 끼워맞춤 표로 확인하세요.</p>
+    </div>
+    <div class="card">
+      <h3>정격수명 계산식</h3>
+      <div class="eq">L10h = 10⁶ / (60·n) × (C/P)ᵖ</div>
+      <p>p = 3 (볼베어링), 10/3 (롤러베어링). C는 기본 동정격하중 Cr, P는 동등가 하중.</p>
+      <p>동등가 하중 P = X·Fr + Y·Fa. 깊은 홈 볼베어링은 Fa/Fr ≤ e 이면 P = Fr.</p>
+      <p>정적 안전계수 S0 = C0r / P0 — 보통 운전 1 이상, 충격 있음 1.5~3 이상.</p>
+      <p class="note">목표 수명 예: 가전·간헐 사용 3,000~8,000 h, 일반 산업 8시간 운전 20,000~30,000 h, 연속 운전 40,000 h 이상.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-snapring" hidden>
+<style>
+.sfl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:760px){.sfl{grid-template-columns:minmax(0,1fr)}}
+.find{display:none;gap:6px 18px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
+.find.on{display:flex}.find b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+td.pf{color:var(--mute);font-weight:500}
+</style>
+<section class="band ctl" aria-label="스냅링 검색"><div class="wrap">
+  <div class="chips" id="sk" role="group" aria-label="스냅링 종류"></div>
+  <div class="fl sfl">
+    <label>호칭 (축경·구멍경) 검색<input id="sq" type="search" inputmode="decimal" placeholder="예: 25" autocomplete="off"></label>
+    <label>베어링 번호로 찾기<input id="sbrg" type="search" placeholder="예: 6205, 30206" autocomplete="off"></label>
+    <button class="reset" id="srst" type="button">초기화</button>
+  </div>
+  <div class="find" id="sres" aria-live="polite"></div>
+</div></section>
+<section class="band main"><div class="wrap">
+  <div>
+    <p class="cnt" id="scnt"></p>
+    <div class="tbl scroll"><table>
+      <thead><tr><th>호칭 d1</th><th>구분</th><th>t</th><th>b</th><th>d3</th><th>홈지름 d2</th><th>홈폭 m</th><th>홈깊이</th><th>n min</th></tr></thead>
+      <tbody id="stb"></tbody>
+    </table></div>
+    <p class="note">JIS B 2804:2010 (KS B 1336 대응) C형 편심 멈춤링 발췌. 괄호 호칭(회색)은 2열 = 필요할 때만 사용하는 비우선 호칭. d3: 자유 상태의 안지름(축용)·바깥지름(구멍용), b: 링 최대 폭, 홈깊이 = (d1−d2)/2 계산값. 두께 1.5는 협의로 1.6(m 1.75), 1.75는 1.8(m 1.95)로 할 수 있습니다. 허용차는 생략했으니 홈 가공 공차는 규격 원문이나 제조사 카탈로그로 확인하세요.</p>
+  </div>
+  <aside class="detail" aria-live="polite">
+    <div class="dh"><h2 id="sdn"></h2><button class="copy" id="scp" type="button">홈 치수 복사</button></div>
+    <div class="fig"><svg id="ssv" class="dw" viewBox="0 0 560 332" role="img" aria-label="스냅링 정면도와 홈 상세도"></svg></div>
+    <div class="specs" id="ssp"></div>
+  </aside>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>홈 설계 체크포인트</h3>
+      <table><tbody>
+        <tr><td>d2</td><td>홈지름은 표 값으로 가공. 축용은 마이너스, 구멍용은 플러스 공차</td></tr>
+        <tr><td>m</td><td>홈폭은 링 두께 t보다 약간 크게 (표 값, 플러스 공차)</td></tr>
+        <tr><td>n</td><td>홈에서 축 끝(구멍 입구)까지 최소 거리. 이보다 짧으면 홈 벽이 하중에 깨질 수 있음</td></tr>
+        <tr><td>모서리</td><td>링이 받치는 쪽 홈 모서리는 날카롭게(R 최소), 상대 부품 모따기는 링이 덮이는 범위 안으로</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>베어링과 같이 쓸 때</h3>
+      <p>축용 멈춤링 호칭 = 베어링 안지름 d, 구멍용 멈춤링 호칭 = 베어링 바깥지름 D.</p>
+      <p>베어링 모서리 치수 r이 크면 링과의 접촉 면적이 줄어듭니다. 축방향 하중이 크면 스페이서나 너트 고정을 함께 검토하세요.</p>
+      <p class="note">위의 "베어링 번호로 찾기"에 번호를 넣으면 두 호칭을 한 번에 찾습니다.</p>
+    </div>
+    <div class="card">
+      <h3>호칭과 표기 예</h3>
+      <table><tbody>
+        <tr><td>축용 25</td><td>KS B 1336 C형 축용 25 / JIS 표기 C형 축용 25 (STW-25 등 제조사 품번)</td></tr>
+        <tr><td>구멍용 52</td><td>KS B 1336 C형 구멍용 52 (RTW-52 등)</td></tr>
+        <tr><td>DIN 471/472</td><td>유럽 규격. 호칭은 같아도 d2·m 값이 다를 수 있으니 섞어 쓰지 말 것</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-key" hidden>
+<style>
+.kfl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:760px){.kfl{grid-template-columns:minmax(0,1fr)}}
+#v-key .fig{aspect-ratio:560/340}
+@media(min-width:901px){#v-key .main .wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+#ktb td,#v-key thead th{padding-inline:8px}
+#ktb td.tol{font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--ink)}
+#ktb td.tol i{font-style:normal;color:var(--mute);margin-right:4px}
+</style>
+<section class="band ctl" aria-label="키 검색"><div class="wrap">
+  <div class="chips" id="kfit" role="group" aria-label="끼워맞춤 종류"></div>
+  <div class="fl kfl">
+    <label>축지름 d (mm)<input id="kd" type="number" inputmode="decimal" min="0" placeholder="예: 25 → 맞는 키 표시"></label>
+    <label>키 호칭 검색<input id="kq" type="search" placeholder="예: 8×7, 10" autocomplete="off"></label>
+    <button class="reset" id="krst" type="button">초기화</button>
+  </div>
+</div></section>
+<section class="band main"><div class="wrap">
+  <div>
+    <p class="cnt" id="kcnt"></p>
+    <div class="tbl scroll"><table>
+      <thead><tr><th>키 b×h</th><th>적용 축지름 d</th><th id="kh1">축 b1</th><th id="kh2">허브 b2</th><th>t1</th><th>t2</th><th>t 허용차</th><th>r1·r2</th><th>키 길이 l</th></tr></thead>
+      <tbody id="ktb"></tbody>
+    </table></div>
+    <p class="note">JIS B 1301:1996 (KS B 1311 대응) 평행 키 발췌. t1: 축 키홈 깊이, t2: 허브(보스) 키홈 깊이, 공차는 위의 끼워맞춤 종류에 따라 바뀝니다. 괄호 호칭은 대응 국제규격에 없는 치수라 새 설계에는 쓰지 않습니다. 적용 축지름은 키 강도에 맞는 토크 기준의 일반 용도 참고값입니다.</p>
+  </div>
+  <aside class="detail" aria-live="polite">
+    <div class="dh"><h2 id="kdn"></h2><button class="copy" id="kcp" type="button">홈 치수 복사</button></div>
+    <div class="fig"><svg id="ksv" class="dw" viewBox="0 0 560 340" role="img" aria-label="축 키홈과 허브 키홈 단면도"></svg></div>
+    <div class="specs" id="ksp"></div>
+  </aside>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>끼워맞춤 종류 (홈폭 공차)</h3>
+      <table><thead><tr><th>종류</th><th>축 b1 / 허브 b2</th><th>용도</th></tr></thead><tbody>
+        <tr><td>활동형</td><td>H9 / D10</td><td>허브가 축 방향으로 미끄러져 움직이는 경우</td></tr>
+        <tr><td>보통형</td><td>N9 / Js9</td><td>키를 축에 고정하고 허브를 끼우는 일반적인 경우</td></tr>
+        <tr><td>조임형</td><td>P9 / P9</td><td>키를 단단히 조이거나 끼운 뒤 박아 넣는 경우</td></tr>
+      </tbody></table>
+      <p class="note">키 자체의 공차: 폭 b는 h9, 높이 h는 정사각형 키 h9, 직사각형 키(8×7 이상) h11.</p>
+    </div>
+    <div class="card">
+      <h3>도면에 기입하는 방법</h3>
+      <table><tbody>
+        <tr><td>축</td><td>홈폭 b1(공차 포함)과 "d − t1" 치수를 기입. 축 반대편 표면에서 홈 바닥까지라 측정이 쉬움</td></tr>
+        <tr><td>허브</td><td>홈폭 b2(공차 포함)와 "d + t2" 치수를 기입. 구멍 반대편 면에서 홈 바닥까지</td></tr>
+        <tr><td>모서리</td><td>홈 바닥 모서리 r1·r2는 표 범위, 키의 모따기 c는 이보다 커야 키가 바닥에 닿지 않음</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>키 길이 선정</h3>
+      <p>키 길이 l은 표의 범위 안에서 아래 표준 길이 중에서 고릅니다. 일반적으로 허브 길이보다 조금 짧게, 축지름의 약 1.5배 이하로 잡습니다.</p>
+      <p class="eq" style="font-size:15px;line-height:1.6">6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 22 · 25 · 28 · 32 · 36 · 40 · 45 · 50 · 56 · 63 · 70 · 80 · 90 · 100 · 110 · 125 · 140 · 160 · 180 · 200 · 220 · 250 · 280 · 320</p>
+      <p class="note">표기 예: KS B 1311 평행 키 양끝 둥근형 8×7×40</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-motor" hidden>
+<style>
+.mo-top .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:960px){.mo-top .wrap{grid-template-columns:minmax(0,1fr)}}
+.mcard{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.mcard h3{margin:0;padding:12px 14px;font-size:16px;background:var(--pale);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcard h3 button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:13px;font-weight:500}
+.mt{width:100%;border-collapse:collapse;font-size:14px}
+.mt th,.mt td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal;vertical-align:middle}
+.mt th{position:static;background:transparent;font-size:12.5px;color:var(--mute);font-weight:500}
+.mt td.sym{font-family:"Space Grotesk",sans-serif;color:var(--mute);white-space:nowrap}
+.mt td.v{text-align:right;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;white-space:nowrap}
+.mt td.u{color:var(--mute);font-size:13px;white-space:nowrap}
+.mt td.f{font-size:13px;color:var(--mute)}
+.mt td.f code{font-family:"Space Grotesk",sans-serif;color:var(--ink);font-size:13px}
+.mt tr.hl td{background:light-dark(#fff6c2,#3a3410)}
+.mt tr.hl td.v{color:light-dark(#0a34c8,#8fa8ff)}
+.mt input{width:100%;max-width:120px;height:40px;padding:0 10px;font:600 16px "Space Grotesk",sans-serif;text-align:right;border:1px solid light-dark(#c9b200,#6a5d10);border-radius:6px;background:light-dark(#fffbe0,#2a260c);color:light-dark(#0a34c8,#8fa8ff)}
+.mt input[readonly]{background:var(--pale);border-color:var(--line);color:var(--ink)}
+.mt td.vi{text-align:right;width:130px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.kpi.main{grid-column:1/-1;background:var(--cob);border-color:var(--cob);color:#fff}
+.kpi span{display:block;font-size:13px;color:var(--mute)}.kpi.main span{color:#fff;opacity:.85}
+.kpi b{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3vw,32px);line-height:1.1;font-weight:700;color:light-dark(#0a34c8,#8fa8ff)}
+.kpi.main b{color:#fff;font-size:clamp(34px,4.4vw,48px)}
+.kpi small{font-size:14px;font-weight:500;color:var(--mute);margin-left:4px}.kpi.main small{color:#fff;opacity:.85}
+.kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}.kpi.main em{color:#fff;opacity:.8}
+.fdg{margin-top:12px}.fdg .fig{aspect-ratio:400/230}
+.mo-res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.mo-res .fdg{margin-top:0}
+@media(max-width:960px){.mo-res .wrap{grid-template-columns:minmax(0,1fr)}}
+.tbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tb{min-height:56px;padding:8px 10px;border:0;border-right:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px;text-align:left;line-height:1.3}
+.tb:last-child{border-right:0}.tb b{font-family:"Space Grotesk",sans-serif}
+.tb span{display:block;font:700 18px "Space Grotesk",sans-serif;color:light-dark(#0a34c8,#8fa8ff)}
+.tb[aria-selected=true]{background:var(--cob);color:#fff}.tb[aria-selected=true] span{color:#fff}
+.tp .scroll{max-height:520px;overflow:auto}
+.tp thead th{position:sticky;top:0;background:var(--pale);z-index:1}
+.dir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--pale);font-size:14px}
+.dir label{font-weight:600}.dir span{font-size:13px;color:var(--mute)}
+.dir input{width:120px;height:42px;padding:0 10px;font:600 16px "Space Grotesk",sans-serif;text-align:right;border:1px solid light-dark(#c9b200,#6a5d10);border-radius:6px;background:light-dark(#fffbe0,#2a260c);color:light-dark(#0a34c8,#8fa8ff)}
+@media(max-width:600px){.mo-top .mt thead th:nth-child(5),#min td.f{display:none}#v-motor .mt td:first-child{min-width:6.5em}}
+.mo-calc .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start}
+.mo-inc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+@media(max-width:960px){.mo-inc .wrap{grid-template-columns:minmax(0,1fr)}}
+.inc td{text-align:right!important;font-family:"Space Grotesk",sans-serif}
+.inc td:first-child{color:var(--acc);font-weight:600}
+.inc td.ok{color:light-dark(#0f7a3a,#5fd38a);font-family:Inter,"Noto Sans KR",sans-serif;font-weight:600;text-align:center!important}
+.inc td.ng{color:light-dark(#c8102e,#ff7a8a);font-family:Inter,"Noto Sans KR",sans-serif;font-weight:600;text-align:center!important}
+.inc tr.cur td{background:var(--sel)}
+.chart{position:relative;height:340px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart .ax{stroke:var(--line)}.chart .tk{fill:var(--mute);font:12px Inter,sans-serif}
+.chart .s1{stroke:var(--cob);fill:none;stroke-width:2.5}.chart .s2{stroke:#e8590c;fill:none;stroke-width:2.5}
+.chart .p1{fill:var(--cob)}.chart .p2{fill:#e8590c}
+.chart .vl{font:600 11.5px "Space Grotesk",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.chart .vl1{fill:light-dark(#0a34c8,#8fa8ff)}.chart .vl2{fill:light-dark(#b8450a,#ff9a5a)}
+.chart .hl{stroke:light-dark(#c8102e,#ff7a8a);stroke-dasharray:5 4}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:8px 0 0}.lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.mref .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.rt td{font-size:13.5px}.rt td.n{text-align:right;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.rt td.n.rec{font-weight:700;color:light-dark(#0a34c8,#8fa8ff)}
+.mt td:first-child{color:var(--ink);font-family:inherit;font-weight:400}
+.mt tr.hl td:first-child{font-weight:600}
+.rt td:last-child{white-space:nowrap}
+.rt td:first-child{font-weight:500}
+.rt button{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:12.5px}
+.rt button:hover{border-color:var(--cob);color:var(--acc)}
+.rt tr.on td{background:var(--sel)}
+</style>
+<section class="band mo-top"><div class="wrap">
+  <div class="mcard">
+    <h3>1. 입력 조건 <button type="button" id="mrst">기본값으로</button></h3>
+    <div class="scroll"><table class="mt"><thead><tr><th>항목</th><th>기호</th><th style="text-align:right">값</th><th>단위</th><th>비고</th></tr></thead><tbody id="min"></tbody></table></div>
+    <p class="note" style="padding:0 14px 12px">노란 칸에 값을 넣으면 아래 모든 결과가 바로 다시 계산됩니다. μ·ηm·ηg는 오른쪽 표에서 바로 고르거나 입력할 수 있습니다.</p>
+  </div>
+  <div class="mcard mrefs" id="mrefs">
+    <h3>계수·효율 선택</h3>
+    <div class="tbs" role="tablist"><button type="button" class="tb" data-tab="mu" role="tab">구름저항계수 <b>μ</b> <span id="mv-mu"></span></button><button type="button" class="tb" data-tab="em" role="tab">모터 효율 <b>ηm</b> <span id="mv-em"></span></button><button type="button" class="tb" data-tab="eg" role="tab">감속기·동력전달 효율 <b>ηg</b> <span id="mv-eg"></span></button></div>
+    <div class="tp" data-p="mu" hidden><div class="dir"><label for="mx-mu">μ 직접 입력</label><input id="mx-mu" type="number" inputmode="decimal" step="0.001"><span>또는 아래 표에서 "적용"</span></div><div class="scroll"><table class="mt rt"><thead><tr><th>휠 재질</th><th>바닥 상태</th><th style="text-align:right">μ 최소</th><th style="text-align:right">μ 최대</th><th style="text-align:right">권장</th><th></th></tr></thead><tbody id="rmu"></tbody></table></div><p class="note" style="padding:0 14px 12px">일반적인 공학 참고값이며 휠 경도·직경, 하중, 바닥 오염도에 따라 달라집니다. 설계 시 범위 상단값 사용을 권장합니다.</p></div><div class="tp" data-p="em" hidden><div class="dir"><label for="mx-em">ηm 직접 입력</label><input id="mx-em" type="number" inputmode="decimal" step="0.01"><span>또는 아래 표에서 "적용"</span></div><div class="scroll"><table class="mt rt"><thead><tr><th>모터 종류</th><th>특징</th><th style="text-align:right">최소</th><th style="text-align:right">최대</th><th style="text-align:right">권장</th><th></th></tr></thead><tbody id="rem"></tbody></table></div><p class="note" style="padding:0 14px 12px">일반 참고값. 용량이 작을수록, 부분부하일수록 효율이 낮아지므로 제조사 데이터시트 확인 권장.</p></div><div class="tp" data-p="eg" hidden><div class="dir"><label for="mx-eg">ηg 직접 입력</label><input id="mx-eg" type="number" inputmode="decimal" step="0.01"><span>또는 아래 표에서 "적용"</span></div><div class="scroll"><table class="mt rt"><thead><tr><th>장치 종류</th><th>단수/조건</th><th style="text-align:right">최소</th><th style="text-align:right">최대</th><th style="text-align:right">권장</th><th></th></tr></thead><tbody id="reg"></tbody></table></div><p class="note" style="padding:0 14px 12px">감속기+체인 등 복수 장치 사용 시 효율을 곱합니다 (예: 0.92 × 0.95 = 0.87). "곱하기" 버튼은 현재 ηg에 해당 효율을 곱합니다.</p></div>
+  </div>
+</div></section>
+<section class="band mo-res" style="padding-top:0"><div class="wrap">
+  <div class="kpis" id="mk"></div>
+  <div class="mcard fdg"><h3>주행 저항 개념도 <button type="button" id="mcp">결과 복사</button></h3><div class="fig"><svg id="msv" class="dw" viewBox="0 0 400 230" role="img" aria-label="경사면 위 운반구에 작용하는 힘"></svg></div></div>
+</div></section>
+<section class="band mo-calc" style="padding-top:0"><div class="wrap">
+  <div class="mcard"><h3>2. 기본 환산 (회전수·주행 속도)</h3><div class="scroll"><table class="mt" id="mt2"></table></div></div>
+  <div class="mcard"><h3>3. 주행 저항</h3><div class="scroll"><table class="mt" id="mt3"></table></div></div>
+  <div class="mcard" style="grid-column:1/-1"><h3>4. 소요 동력 및 토크</h3><div class="scroll"><table class="mt" id="mt4"></table></div></div>
+</div></section>
+<section class="band mo-inc" style="padding-top:0"><div class="wrap">
+  <div class="mcard"><h3>5. 경사각별 적재 가능 하중</h3>
+    <div class="scroll"><table class="mt" id="mt5"></table></div>
+    <div class="scroll"><table class="mt inc"><thead><tr><th>경사각 θ (도)</th><th style="text-align:right">단위질량당 저항</th><th style="text-align:right">적재 가능 하중 – 가속 포함 (kg)</th><th style="text-align:right">적재 가능 하중 – 정속 (kg)</th><th style="text-align:center">현재 적재 하중 판정 (가속 포함)</th></tr></thead><tbody id="minc"></tbody></table></div>
+    <p class="note" style="padding:0 14px 12px">적재 가능 하중 = F_allow / 단위질량당 저항 − 운반구 자중. 정속 주행은 가속저항 제외. 현재 속도·μ·효율·안전율 조건 기준.</p>
+  </div>
+  <div class="mcard"><h3>경사각별 적재 가능 하중 (kg)</h3>
+    <div style="padding:12px 14px"><div class="chart"><svg id="mch" role="img" aria-label="경사각별 적재 가능 하중 그래프"></svg></div>
+    <p class="lg"><span><i style="background:var(--cob)"></i>가속 포함</span><span><i style="background:#e8590c"></i>정속 주행</span><span><i style="border-top:2px dashed light-dark(#c8102e,#ff7a8a);height:0"></i>현재 적재 하중</span></p></div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-bolt" hidden>
+<style>
+#v-bolt .fig{aspect-ratio:560/350}
+#btb td.g{color:var(--mute)}
+#v-bolt .sfl{grid-template-columns:minmax(0,1fr) auto}
+</style>
+<section class="band ctl" aria-label="볼트 검색"><div class="wrap">
+  <div class="chips" id="bk" role="group" aria-label="표 종류"></div>
+  <div class="fl sfl">
+    <label>나사 호칭 검색<input id="bq" type="search" placeholder="예: 8, M10" autocomplete="off"></label>
+    <button class="reset" id="brst" type="button">초기화</button>
+  </div>
+</div></section>
+<section class="band main"><div class="wrap">
+  <div>
+    <p class="cnt" id="bcnt"></p>
+    <div class="tbl scroll"><table><thead id="bth"></thead><tbody id="btb"></tbody></table></div>
+    <p class="note" id="bnote"></p>
+  </div>
+  <aside class="detail" aria-live="polite">
+    <div class="dh"><h2 id="bdn"></h2><button class="copy" id="bcp" type="button">치수 복사</button></div>
+    <div class="fig"><svg id="bsv" class="dw" viewBox="0 0 560 350" role="img" aria-label="카운터보어와 탭 구멍 단면도"></svg></div>
+    <div class="specs" id="bsp"></div>
+  </aside>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>나사 체결 길이 (탭 깊이)</h3>
+      <table><thead><tr><th>상대 재질</th><th>최소 체결 길이</th><th>탭 깊이 (약)</th></tr></thead><tbody>
+        <tr><td>강</td><td>1.0 d</td><td>체결 길이 + 3P</td></tr>
+        <tr><td>주철</td><td>1.5 d</td><td>체결 길이 + 3P</td></tr>
+        <tr><td>알루미늄</td><td>2.0 d</td><td>체결 길이 + 3P</td></tr>
+      </tbody></table>
+      <p class="note">일반 설계 기준값. 드릴 깊이는 탭 깊이 + 약 3~5P (불완전 나사부와 칩 공간). 하중이 크면 헬리서트 등 검토.</p>
+    </div>
+    <div class="card">
+      <h3>볼트 구멍 등급 선택</h3>
+      <table><tbody>
+        <tr><td>정밀 (fine)</td><td>위치 맞춤이 중요한 곳, 가공 위치 정밀도 높을 때</td></tr>
+        <tr><td>중간 (medium)</td><td>일반 기계 부품의 기본값. 카운터보어 표의 d1도 대부분 이 등급</td></tr>
+        <tr><td>거친 (coarse)</td><td>판금, 용접 구조물 등 구멍 위치 오차가 큰 곳</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>표기와 규격 차이</h3>
+      <table><tbody>
+        <tr><td>M8</td><td>미터 보통 나사(피치 생략). 가는 나사는 M8×1</td></tr>
+        <tr><td>육각 s</td><td>ISO 기준. KS·JIS 구규격은 M10 17, M12 19, M14 22, M22 32 (공구 선택 시 확인)</td></tr>
+        <tr><td>너트 높이</td><td>KS·JIS 1종 기준 ≈ 0.8d (M8 6.5)</td></tr>
+        <tr><td>렌치볼트</td><td>KS B 1003 / JIS B 1176 / ISO 4762 머리 치수 동일</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-shaft" hidden>
+<style>
+#v-shaft .fig{aspect-ratio:560/300}
+#gtb td.tol{font-family:"Space Grotesk",sans-serif;font-size:13px;white-space:nowrap}
+#gtb td.tol.on{font-weight:700;color:light-dark(#0a34c8,#8fa8ff);background:light-dark(#eef2ff,#16204a)}
+#v-shaft thead th.on{background:var(--cob);color:#fff}
+@media(min-width:901px){#v-shaft .main .wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+</style>
+<section class="band ctl" aria-label="연마봉 검색"><div class="wrap">
+  <div class="chips" id="gk" role="group" aria-label="공차 등급"></div>
+  <div class="fl sfl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto">
+    <label>지름 검색 (mm)<input id="gq" type="search" inputmode="decimal" placeholder="예: 20" autocomplete="off"></label>
+    <label>길이 L (mm) · 중량 계산<input id="gl" type="number" inputmode="decimal" min="0" value="1000"></label>
+    <button class="reset" id="grst" type="button">초기화</button>
+  </div>
+</div></section>
+<section class="band main"><div class="wrap">
+  <div>
+    <p class="cnt" id="gcnt"></p>
+    <div class="tbl scroll"><table><thead><tr id="gth"></tr></thead><tbody id="gtb"></tbody></table></div>
+    <p class="note">공차 단위 mm (위 / 아래 치수 허용차). KS B 0401 · ISO 286 기본 공차(IT)와 축 기초 편차로 계산한 값입니다. 위 버튼으로 고른 등급이 강조되고 오른쪽 그림·최대·최소 지름에 반영됩니다. 단위 중량은 강(7.85 g/cm³) 기준 계산값.</p>
+  </div>
+  <aside class="detail" aria-live="polite">
+    <div class="dh"><h2 id="gdn"></h2><button class="copy" id="gcp" type="button">치수 복사</button></div>
+    <div class="fig"><svg id="gsv" class="dw" viewBox="0 0 560 300" role="img" aria-label="연마봉 치수 그림"></svg></div>
+    <div class="specs" id="gsp"></div>
+  </aside>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>연마봉 종류와 일반 공차</h3>
+      <table><thead><tr><th>종류</th><th>일반 공차</th><th>특징·용도</th></tr></thead><tbody>
+        <tr><td>SUJ2 고주파 경화 (리니어 샤프트)</td><td>g6 · h6 · h7</td><td>표면 경화(약 HRC 58 이상). 리니어 부시·볼 부시 가이드축. 볼 부시용은 g6가 일반적</td></tr>
+        <tr><td>경질 크롬도금 연마봉</td><td>f7 · g6 · h7</td><td>내마모·방청. 실린더 로드, 가이드축</td></tr>
+        <tr><td>S45C (SM45C) 연마봉</td><td>h7 · h8 · h9</td><td>일반 축, 핀, 롤러 축. 추가 가공(키홈·나사) 용이</td></tr>
+        <tr><td>SUS304 연마봉</td><td>h7 · h8 · h9</td><td>방청이 필요한 식품·클린 장비 축</td></tr>
+      </tbody></table>
+      <p class="note">제조사·소재에 따라 공급 공차가 다르니 구매 사양서로 확인하세요.</p>
+    </div>
+    <div class="card">
+      <h3>상대 구멍과 끼워맞춤 (구멍 H7 기준)</h3>
+      <table><tbody>
+        <tr><td>f7</td><td>헐거운 끼워맞춤. 회전·미끄럼 축 (윤활 필요)</td></tr>
+        <tr><td>g6</td><td>정밀 미끄럼. 리니어 부시, 위치결정 핀</td></tr>
+        <tr><td>h6 · h7</td><td>미끄럼 끼워맞춤. 손으로 조립 가능한 정밀 축</td></tr>
+        <tr><td>h8 · h9</td><td>일반 축, 공차 요구가 낮은 곳</td></tr>
+      </tbody></table>
+      <p class="note">오른쪽 아래 칸에 선택한 지름·공차로 H7 구멍과 끼울 때의 틈새 최소·최대를 계산해 보여줍니다.</p>
+    </div>
+    <div class="card">
+      <h3>도면 표기 예</h3>
+      <p class="eq" style="font-size:18px">ø20 h7 (<sup>0</sup>/<sub>−0.021</sub>)</p>
+      <p>공차 기호와 수치를 함께 적으면 가공·검사에서 혼동이 줄어듭니다. 연마봉을 그대로 쓸 때는 "연마봉 ø20 h7 L=500"처럼 소재 사양으로 표기합니다.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<script>
+{
+const K={dg:'깊은 홈 볼',tr:'테이퍼 롤러',th:'스러스트 볼'};
+// n,d,D,B,r,Cr,C0r
+const DG={
+'소형':'623,3,10,4,0.15|624,4,13,5,0.2|625,5,16,5,0.3|626,6,19,6,0.3|627,7,22,7,0.3|628,8,24,8,0.3|629,9,26,8,0.3|634,4,16,5,0.3|635,5,19,6,0.3|604,4,12,4,0.2|605,5,14,5,0.2|606,6,17,6,0.3|607,7,19,6,0.3|608,8,22,7,0.3|609,9,24,7,0.3',
+'68':'6800,10,19,5,0.3,1.72,0.83|6801,12,21,5,0.3,1.74,0.92|6802,15,24,5,0.3,1.9,1.1|6803,17,26,5,0.3,2.03,1.27|6804,20,32,7,0.3,4.03,2.32|6805,25,37,7,0.3,4.36,2.6|6806,30,42,7,0.3,4.49,2.9|6807,35,47,7,0.3,4.75,3.2|6808,40,52,7,0.3,4.94,3.45|6809,45,58,7,0.3,6.63,4.5|6810,50,65,7,0.3,6.76,4.9|6811,55,72,9,0.3,9.04,6.8|6812,60,78,10,0.3,11.9,8.15|6813,65,85,10,0.6,12.4,8.8|6814,70,90,10,0.6,12.4,9.15|6815,75,95,10,0.6,12.7,9.8|6816,80,100,10,0.6,13,10.4|6817,85,110,13,1,19.5,16.3|6818,90,115,13,1,19.5,16.3|6819,95,120,13,1,19.9,17|6820,100,125,13,1,19.9,18',
+'69':'6900,10,22,6,0.3,2.7,1.27|6901,12,24,6,0.3,2.91,1.46|6902,15,28,7,0.3,4.36,2.26|6903,17,30,7,0.3,4.62,2.55|6904,20,37,9,0.3,6.37,3.65|6905,25,42,9,0.3,7.02,4.3|6906,30,47,9,0.3,7.28,4.55|6907,35,55,10,0.6,9.56,6.8|6908,40,62,12,0.6,13.8,10|6909,45,68,12,0.6,14,10.8|6910,50,72,12,0.6,14.6,11.8|6911,55,80,13,1,16.5,14|6912,60,85,13,1,16.5,14.3|6913,65,90,13,1,17.4,16|6914,70,100,16,1,23.8,21.2|6915,75,105,16,1,24.2,19.3|6916,80,110,16,1,25.1,20.4|6917,85,120,18,1.1,31.9,30|6918,90,125,18,1.1,33.2,31.5|6919,95,130,18,1.1,33.8,33.5|6920,100,140,20,1.1,42.3,41.5',
+'60':'6000,10,26,8,0.3,4.75,1.96|6001,12,28,8,0.3,5.4,2.36|6002,15,32,9,0.3,5.85,2.85|6003,17,35,10,0.3,6.37,3.25|6004,20,42,12,0.6,9.95,5|6005,25,47,12,0.6,11.9,6.55|6006,30,55,13,1,13.8,8.3|6007,35,62,14,1,16.8,10.2|6008,40,68,15,1,17.8,11.6|6009,45,75,16,1,22.1,14.6|6010,50,80,16,1,22.9,16|6011,55,90,18,1.1,29.6,21.2|6012,60,95,18,1.1,30.7,23.2|6013,65,100,18,1.1,31.9,25|6014,70,110,20,1.1,39.7,31|6015,75,115,20,1.1,41.6,33.5|6016,80,125,22,1.1,49.4,40|6017,85,130,22,1.1,52,43|6018,90,140,24,1.5,60.5,50|6019,95,145,24,1.5,63.7,54|6020,100,150,24,1.5,63.7,54',
+'62':'6200,10,30,9,0.6,5.4,2.36|6201,12,32,10,0.6,7.28,3.1|6202,15,35,11,0.6,8.06,3.75|6203,17,40,12,0.6,9.95,4.75|6204,20,47,14,1,13.5,6.55|6205,25,52,15,1,14.8,7.8|6206,30,62,16,1,20.3,11.2|6207,35,72,17,1.1,27,15.3|6208,40,80,18,1.1,32.5,19|6209,45,85,19,1.1,35.1,21.6|6210,50,90,20,1.1,37.1,23.2|6211,55,100,21,1.5,46.2,29|6212,60,110,22,1.5,55.3,36|6213,65,120,23,1.5,58.5,40.5|6214,70,125,24,1.5,63.7,45|6215,75,130,25,1.5,68.9,49|6216,80,140,26,2,72.8,55|6217,85,150,28,2,87.1,64|6218,90,160,30,2,101,73.5|6219,95,170,32,2.1,114,81.5|6220,100,180,34,2.1,127,93',
+'63':'6300,10,35,11,0.6,8.52,3.4|6301,12,37,12,1,10.1,4.15|6302,15,42,13,1,11.9,5.4|6303,17,47,14,1,14.3,6.55|6304,20,52,15,1.1,16.8,7.8|6305,25,62,17,1.1,23.4,11.6|6306,30,72,19,1.1,29.6,16|6307,35,80,21,1.5,35.1,19|6308,40,90,23,1.5,42.3,24|6309,45,100,25,1.5,55.3,31.5|6310,50,110,27,2,65,38|6311,55,120,29,2,74.1,45|6312,60,130,31,2.1,85.2,52|6313,65,140,33,2.1,97.5,60|6314,70,150,35,2.1,111,68|6315,75,160,37,2.1,119,76.5|6316,80,170,39,2.1,130,86.5|6317,85,180,41,3,140,96.5|6318,90,190,43,3,151,108|6319,95,200,45,3,159,118|6320,100,215,47,3,174,140'};
+// n,d,D,T,B,C
+const TR={'302':'30202,15,35,11.75,11,10|30203,17,40,13.25,12,11|30204,20,47,15.25,14,12|30205,25,52,16.25,15,13|30206,30,62,17.25,16,14|30207,35,72,18.25,17,15|30208,40,80,19.75,18,16|30209,45,85,20.75,19,16|30210,50,90,21.75,20,17|30211,55,100,22.75,21,18|30212,60,110,23.75,22,19|30213,65,120,24.75,23,20|30214,70,125,26.25,24,21|30215,75,130,27.25,25,22|30216,80,140,28.25,26,22|30217,85,150,30.5,28,24|30218,90,160,32.5,30,26|30219,95,170,34.5,32,27|30220,100,180,37,34,29'};
+// n,d,D,H
+const TH={'511':'51100,10,24,9|51101,12,26,9|51102,15,28,9|51103,17,30,9|51104,20,35,10|51105,25,42,11|51106,30,47,11|51107,35,52,12|51108,40,60,13|51109,45,65,14|51110,50,70,14|51111,55,78,16|51112,60,85,17|51113,65,90,18|51114,70,95,18|51115,75,100,19|51116,80,105,19|51117,85,110,19|51118,90,120,22|51120,100,135,25',
+'512':'51200,10,26,11|51201,12,28,11|51202,15,32,12|51203,17,35,12|51204,20,40,14|51205,25,47,15|51206,30,52,16|51207,35,62,18|51208,40,68,19|51209,45,73,20|51210,50,78,22|51211,55,90,25|51212,60,95,26|51213,65,100,27|51214,70,105,27|51215,75,110,27|51216,80,115,28|51217,85,125,31|51218,90,135,35|51220,100,150,38'};
+const R=[];
+const add=(k,obj,f)=>{for(const s in obj)for(const row of obj[s].split('|')){const a=row.split(',');const v=a.slice(1).map(Number);R.push(Object.assign({k,s,n:a[0]},f(v)))}};
+add('dg',DG,v=>({d:v[0],D:v[1],w:v[2],r:v[3],Cr:v[4],C0:v[5]}));
+add('tr',TR,v=>({d:v[0],D:v[1],w:v[2],Bi:v[3],Co:v[4]}));
+add('th',TH,v=>({d:v[0],D:v[1],w:v[2]}));
+const SER={dg:Object.keys(DG),tr:Object.keys(TR),th:Object.keys(TH)};
+const $=id=>document.getElementById(id);
+const st={k:'all',s:'all',sel:'6205'};
+try{const o=JSON.parse(localStorage.getItem('brg')||'{}');Object.assign(st,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('brg',JSON.stringify({k:st.k,s:st.s,sel:st.sel}))}catch(e){}};
+const f=x=>x==null?'—':String(x);
+function chips(){
+  $('kinds').innerHTML=[['all','전체'],...Object.entries(K)].map(([k,t])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${st.k===k}">${t}</button>`).join('');
+  const ss=st.k==='all'?[]:SER[st.k];
+  $('series').innerHTML=ss.length?[['all','모든 계열'],...ss.map(s=>[s,s==='소형'?'소형 (6xx)':s+' 계열'])].map(([s,t])=>`<button class="chip" type="button" data-s="${s}" aria-pressed="${st.s===s}">${t}</button>`).join(''):'';
+  $('series').hidden=!ss.length;
+  $('wh').textContent=st.k==='tr'?'T':st.k==='th'?'H':st.k==='dg'?'B':'폭';
+}
+function rows(){
+  const q=$('q').value.trim().toLowerCase(),d=parseFloat($('fd').value),D=parseFloat($('fD').value),B=parseFloat($('fB').value);
+  return R.filter(r=>(st.k==='all'||r.k===st.k)&&(st.s==='all'||r.s===st.s)&&(!q||r.n.toLowerCase().includes(q))&&(isNaN(d)||r.d===d)&&(isNaN(D)||r.D<=D)&&(isNaN(B)||r.w<=B))
+   .sort((a,b)=>a.d-b.d||a.D-b.D||a.w-b.w);
+}
+function table(){
+  const L=rows();
+  $('cnt').textContent=`${L.length}개 표시 · 행을 누르면 단면도와 수명 계산이 갱신됩니다`;
+  $('tb').innerHTML=L.length?L.map(r=>`<tr tabindex="0" data-n="${r.n}" aria-selected="${r.n===st.sel}"><td>${r.n}</td><td class="ser">${K[r.k]} ${r.s}</td><td>${r.d}</td><td>${r.D}</td><td>${r.w}</td><td>${f(r.r)}</td><td>${f(r.Cr)}</td><td>${f(r.C0)}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">조건에 맞는 베어링이 없습니다. 필터를 줄여 보세요.</td></tr>`;
+}
+const cur=()=>R.find(r=>r.n===st.sel)||R.find(r=>r.n==='6205');
+function dim(x1,y1,x2,y2,t,tx,ty,anc){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${tx}" y="${ty}" text-anchor="${anc||'middle'}" class="dt">${t}</text>`;
+}
+// 치수 글자: 기호(문자)와 숫자를 분리해 숫자만 크게·색상 강조
+window.NUM=svg=>svg.replace(/(class="dt"[^>]*>)([^<]*)(<\/text>)/g,(m,a,t,c)=>a+t.replace(/(^|[\s;(])([ø≥±+−]*\d[\d,]*(?:\.\d+)?)/g,'$1<tspan class="nm">$2</tspan>')+c);
+const DEFS=`<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L7 4L0 7z" class="ah"/></marker><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hb"/><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern></defs>`;
+const L_=(a,b,c,d,k)=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" class="${k}"/>`;
+const T_=(x,y,t,k,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc||'middle'}" class="${k}">${t}</text>`;
+function drawTR(r){
+  const T=r.w,B=r.Bi,C=r.Co,Ro=r.D/2,Ri=r.d/2,h=Ro-Ri,ta=0.25;
+  const s=Math.min(170/Ro,180/T),w=T*s,x0=95+(185-w)/2,cy=250;
+  const X=u=>x0+u*s,Y=p=>cy-p*s,pt=(u,p)=>`${X(u).toFixed(1)},${Y(p).toFixed(1)}`;
+  const u0=T-C,pO=u=>Ro-0.12*h-ta*(u-u0);
+  const uR1=Math.max(u0,0.14*B)+0.04*T,uR2=0.88*B,Ln=uR2-uR1;
+  const pI1=Ri+0.36*h,pI2=pI1-(ta*Ln+0.05*h),pI=u=>pI1+(pI2-pI1)*(u-uR1)/Ln;
+  const m=u=>(pO(u)+pI(u))/2,rib=pI1+0.13*h,srib=pI2+0.07*h;
+  let g='';
+  // 외륜(컵): 뒷면(T 쪽)이 두껍고 궤도면이 접촉각 α로 기울어짐
+  g+=`<polygon class="rg" points="${[pt(u0,Ro),pt(T,Ro),pt(T,pO(T)),pt(u0,pO(u0))].join(' ')}"/>`;
+  // 내륜(콘): 대단 리브(뒷면) + 소단 리브
+  g+=`<polygon class="rg" points="${[pt(0,Ri),pt(B,Ri),pt(B,srib),pt(uR2,srib),pt(uR2,pI2),pt(uR1,pI1),pt(uR1,rib),pt(0,rib)].join(' ')}"/>`;
+  // 롤러
+  g+=`<polygon class="el" points="${[pt(uR1,pO(uR1)),pt(uR2,pO(uR2)),pt(uR2,pI2),pt(uR1,pI1)].join(' ')}"/>`;
+  const e=0.06*T;
+  g+=L_(X(uR1-e),Y(m(uR1-e)),X(uR2+e),Y(m(uR2+e)),'ra');
+  // 케이지 (롤러 양끝 바깥 단면)
+  const cg=u=>m(u)+0.07*h;
+  g+=L_(X(uR1-e),Y(cg(uR1-e)),X(uR1-0.012*T),Y(cg(uR1-0.012*T)),'cg')+L_(X(uR2+0.012*T),Y(cg(uR2+0.012*T)),X(uR2+e),Y(cg(uR2+e)),'cg');
+  // 축 중심선
+  g+=L_(x0-24,cy,X(T)+90,cy,'cl');
+  // T, C (위)
+  const yt=Y(Ro);
+  g+=L_(X(0),Y(rib)-3,X(0),yt-46,'xl')+L_(X(T),yt-3,X(T),yt-46,'xl')+L_(X(u0),yt-3,X(u0),yt-22,'xl');
+  g+=`<line x1="${X(0)}" y1="${yt-40}" x2="${X(T)}" y2="${yt-40}" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>`+T_(X(T/2),yt-46,'T '+T,'dt');
+  g+=`<line x1="${X(u0)}" y1="${yt-16}" x2="${X(T)}" y2="${yt-16}" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>`+T_(X(u0+C/2),yt-21,'C '+C,'dt');
+  // B (아래)
+  g+=L_(X(0),Y(Ri)+3,X(0),cy+26,'xl')+L_(X(B),Y(Ri)+3,X(B),cy+26,'xl');
+  g+=`<line x1="${X(0)}" y1="${cy+20}" x2="${X(B)}" y2="${cy+20}" class="dl" marker-start="url(#ar)" marker-end="url(#ar)"/>`+T_(X(B/2),cy+38,'B '+B,'dt');
+  // øD, ød (오른쪽, 반경 치수)
+  const xD=X(T)+40,xd=X(T)+66;
+  g+=L_(X(T)+3,yt,xD+6,yt,'xl')+`<line x1="${xD}" y1="${cy}" x2="${xD}" y2="${yt}" class="dl" marker-end="url(#ar)"/>`+T_(xD+4,yt+16,'ø'+r.D,'dt','start');
+  g+=L_(X(B)+3,Y(Ri),xd+6,Y(Ri),'xl')+`<line x1="${xd}" y1="${cy}" x2="${xd}" y2="${Y(Ri)}" class="dl" marker-end="url(#ar)"/>`+T_(xd+4,Y(Ri)+16,'ø'+r.d,'dt','start');
+  // 접촉각 α
+  const px=X(T),py=Y(pO(T)),aa=Math.atan(ta),ar=22;
+  g+=L_(px,py,px+30,py,'xl')+L_(px,py,px+30,py+30*ta,'al');
+  g+=`<path d="M${(px+ar).toFixed(1)} ${py.toFixed(1)}A${ar} ${ar} 0 0 1 ${(px+ar*Math.cos(aa)).toFixed(1)} ${(py+ar*Math.sin(aa)).toFixed(1)}" class="dl" fill="none"/>`+T_(px+25,py-4,'α','lb','start');
+  // 부품 이름
+  const tg=[['외륜 (컵)',u0+0.3*C,Ro-0.06*h],['케이지',uR1-e/2,cg(uR1-e/2)],['롤러',uR1+0.25*Ln,m(uR1+0.25*Ln)],['내륜 (콘)',0.1*B,Ri+0.08*h]];
+  const top=yt+12,bot=Y(Ri)-2,tx=x0-34;
+  tg.forEach(([t,u,p],i)=>{const ty=top+(bot-top)*i/3;g+=T_(tx,ty,t,'lb','end')+L_(tx+4,ty-4,X(u),Y(p),'ld')+`<circle cx="${X(u).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="2.2" class="dot"/>`});
+  $('sv').innerHTML=NUM(`${DEFS}${g}${T_(390,292,`상반부 단면 개략도 · ${s.toFixed(2)}:1`,'cap','end')}`);
+}
+function draw(r){
+  if(r.k==='tr'){drawTR(r);return}
+  const W=400,H=300,cx=200,cy=158;
+  let s=Math.min(200/r.D,150/r.w);
+  const Ro=r.D/2*s,Ri=r.d/2*s,h=Ro-Ri,w=r.w*s,x0=cx-w/2,x1=cx+w/2;
+  let g='';
+  const ring=(x,y,ww,hh)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" class="rg"/>`;
+  if(r.k==='dg'){
+    const t=h*.3,rb=Math.min(h*.27,w*.42);
+    for(const sg of[-1,1]){
+      g+=ring(x0,sg<0?cy-Ro:cy+Ro-t,w,t)+ring(x0,sg<0?cy-Ri-t:cy+Ri,w,t);
+      g+=`<circle cx="${cx}" cy="${cy+sg*(Ro+Ri)/2}" r="${rb}" class="el"/>`;
+    }
+  }else if(r.k==='tr'){
+    const t=h*.28,bw=r.Bi*s,cw=r.Co*s;
+    for(const sg of[-1,1]){
+      const yo=sg<0?cy-Ro:cy+Ro, yi=sg<0?cy-Ri:cy+Ri;
+      g+=`<polygon class="rg" points="${x1-cw},${yo} ${x1},${yo} ${x1},${yo-sg*t*1.25} ${x1-cw},${yo-sg*t*.7}"/>`;
+      g+=`<polygon class="rg" points="${x0},${yi} ${x0+bw},${yi} ${x0+bw},${yi+sg*t*.7} ${x0},${yi+sg*t*1.25}"/>`;
+      const ym=(Ro+Ri)/2, a=w*.32, b=h*.2;
+      g+=`<polygon class="el" points="${cx-a},${cy+sg*(ym-b*.3)} ${cx+a},${cy+sg*(ym-b*1.1)} ${cx+a},${cy+sg*(ym+b*.6)} ${cx-a},${cy+sg*(ym+b*1.2)}"/>`;
+    }
+  }else{
+    const t=w*.3,gap=(r.D-r.d)*.04*s,rb=Math.min(w*.26,h*.3);
+    for(const sg of[-1,1]){
+      g+=ring(x0,sg<0?cy-Ro+gap:cy+Ri,t,h-gap);
+      g+=ring(x1-t,sg<0?cy-Ro:cy+Ri+gap,t,h-gap);
+      g+=`<circle cx="${cx}" cy="${cy+sg*(Ro+Ri)/2}" r="${rb}" class="el"/>`;
+    }
+  }
+  g+=`<line x1="${x0-24}" y1="${cy}" x2="${x1+24}" y2="${cy}" class="cl"/>`;
+  g+=`<line x1="${x0}" y1="${cy-Ro-26}" x2="${x0}" y2="${cy-Ro-2}" class="xl"/><line x1="${x1}" y1="${cy-Ro-26}" x2="${x1}" y2="${cy-Ro-2}" class="xl"/>`;
+  g+=dim(x0,cy-Ro-18,x1,cy-Ro-18,(r.k==='tr'?'T ':r.k==='th'?'H ':'B ')+r.w,cx,cy-Ro-26);
+  const xr=x1+34,xl=x0-34;
+  g+=`<line x1="${x1+2}" y1="${cy-Ro}" x2="${xr+6}" y2="${cy-Ro}" class="xl"/><line x1="${x1+2}" y1="${cy+Ro}" x2="${xr+6}" y2="${cy+Ro}" class="xl"/>`;
+  g+=dim(xr,cy-Ro,xr,cy+Ro,'ø'+r.D,xr+8,cy+5,'start');
+  g+=`<line x1="${x0-2}" y1="${cy-Ri}" x2="${xl-6}" y2="${cy-Ri}" class="xl"/><line x1="${x0-2}" y1="${cy+Ri}" x2="${xl-6}" y2="${cy+Ri}" class="xl"/>`;
+  g+=dim(xl,cy-Ri,xl,cy+Ri,'ø'+r.d,xl-8,cy+5,'end');
+  $('sv').innerHTML=NUM(`<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L7 4L0 7z" class="ah"/></marker><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hb"/><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern></defs>${g}<text x="12" y="${H-12}" class="cap">단면 개략도 · 비율 ${(s).toFixed(2)}:1</text>`);
+}
+function detail(){
+  const r=cur();if(!r)return;st.sel=r.n;
+  $('dn').innerHTML=`${r.n}<small>${K[r.k]} 베어링 · ${r.s} 계열</small>`;
+  draw(r);
+  const it=[['안지름 d',r.d],['바깥지름 D',r.D],[r.k==='tr'?'조립폭 T':r.k==='th'?'높이 H':'폭 B',r.w]];
+  if(r.k==='tr')it.push(['내륜폭 B',r.Bi],['외륜폭 C',r.Co],['접촉각 α','약 12~16°']);
+  else if(r.k==='th')it.push(['형식','단식 평면좌'],['하중','축방향 전용'],['정격하중','카탈로그 참조']);
+  else it.push(['r min',f(r.r)],['Cr (kN)',f(r.Cr)],['C0r (kN)',f(r.C0)]);
+  $('sp').innerHTML=it.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  life();save();
+}
+function life(){
+  const r=cur(),P=parseFloat($('lp').value),n=parseFloat($('ln').value);
+  const on=r&&r.Cr;$('lp').disabled=$('ln').disabled=!on;
+  if(!on){$('lr').innerHTML=`—<small>이 베어링은 Cr 대표값이 없어 계산하지 않습니다. 제조사 Cr을 사용하세요.</small>`;return}
+  if(!(P>0&&n>0)){$('lr').innerHTML=`—<small>P와 n을 0보다 크게 입력하세요.</small>`;return}
+  const L10=Math.pow(r.Cr/P,3),Lh=L10*1e6/(60*n);
+  $('lr').innerHTML=`${Lh>=1e6?'1,000,000 h 이상':Math.round(Lh).toLocaleString('ko-KR')+' h'}<small>L10 = ${L10.toFixed(1)} ×10⁶ 회전 · C/P = ${(r.Cr/P).toFixed(2)} · p = 3</small>`;
+}
+function all(){chips();table();detail()}
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.k=b.dataset.k;st.s='all';all()});
+$('series').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.s=b.dataset.s;chips();table();save()});
+for(const id of['q','fd','fD','fB'])$(id).addEventListener('input',table);
+$('rst').addEventListener('click',()=>{for(const id of['q','fd','fD','fB'])$(id).value='';st.k='all';st.s='all';all()});
+const pick=tr=>{if(!tr||!tr.dataset.n)return;st.sel=tr.dataset.n;for(const x of $('tb').rows)x.setAttribute('aria-selected',x.dataset.n===st.sel);detail()};
+$('tb').addEventListener('click',e=>pick(e.target.closest('tr')));
+$('tb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+$('lp').addEventListener('input',life);$('ln').addEventListener('input',life);
+$('cp').addEventListener('click',async()=>{const r=cur();const t=`${r.n}  d${r.d} × D${r.D} × ${r.k==='tr'?'T':r.k==='th'?'H':'B'}${r.w}`+(r.Cr?`  Cr ${r.Cr} kN / C0r ${r.C0} kN`:'');try{await navigator.clipboard.writeText(t);$('cp').textContent='복사됨'}catch(e){$('cp').textContent='복사 불가'}setTimeout(()=>$('cp').textContent='치수 복사',1400)});
+all();
+window.BRG=R;
+}
+</script>
+<script>
+{
+// d1,d3,b,d2 · "(xx)" = 2열(비우선) 호칭. JIS B 2804:2010 C형 편심 멈춤링
+const SH='10,9.3,1.6,9.6|(11),10.2,1.8,10.5|12,11.1,1.8,11.5|(13),12,1.8,12.4|14,12.9,2,13.4|15,13.8,2.1,14.3|16,14.7,2.2,15.2|17,15.7,2.2,16.2|18,16.5,2.6,17|(19),17.5,2.7,18|20,18.5,2.7,19|(21),19.5,2.7,20|22,20.5,2.7,21|(24),22.2,3.1,22.9|25,23.2,3.1,23.9|(26),24.2,3.1,24.9|28,25.9,3.1,26.6|(29),26.9,3.5,27.6|30,27.9,3.5,28.6|32,29.6,3.5,30.3|(34),31.5,4,32.3|35,32.2,4,33|(36),33.2,4,34|(38),35.2,4.5,36|40,37,4.5,38|(42),38.5,4.5,39.5|45,41.5,4.8,42.5|(48),44.5,4.8,45.5|50,45.8,5,47|(52),47.8,5,49|55,50.8,5,52|(56),51.8,5,53|(58),53.8,5.5,55|60,55.8,5.5,57|(62),57.8,5.5,59|(63),58.8,5.5,60|65,60.8,6.4,62|(68),63.5,6.4,65|70,65.5,6.4,67|(72),67.5,7,69|75,70.5,7,72|(78),73.5,7.4,75|80,74.5,7.4,76.5|85,79.5,8,81.5|90,84.5,8,86.5|95,89.5,8.6,91.5|100,94.5,9,96.5';
+const HO='10,10.7,1.8,10.4|11,11.8,1.8,11.4|12,13,1.8,12.5|(13),14.1,1.8,13.6|14,15.1,2,14.6|15,16.2,2,15.7|16,17.3,2,16.8|(17),18.3,2,17.8|18,19.5,2.5,19|19,20.5,2.5,20|20,21.5,2.5,21|(21),22.5,2.5,22|22,23.5,2.5,23|(24),25.9,2.5,25.2|25,26.9,3,26.2|(26),27.9,3,27.2|28,30.1,3,29.4|30,32.1,3,31.4|32,34.4,3.5,33.7|(34),36.5,3.5,35.7|35,37.8,3.5,37|(36),38.8,3.5,38|37,39.8,3.5,39|(38),40.8,4,40|40,43.5,4,42.5|42,45.5,4,44.5|45,48.5,4.5,47.5|47,50.5,4.5,49.5|(48),51.5,4.5,50.5|50,54.2,4.5,53|52,56.2,5.1,55|55,59.2,5.1,58|(56),60.2,5.1,59|(58),62.2,5.1,61|60,64.2,5.5,63|62,66.2,5.5,65|(63),67.2,5.5,66|(65),69.2,5.5,68|68,72.5,6,71|(70),74.5,6,73|72,76.5,6.6,75|75,79.5,6.6,78|(78),82.5,6.6,81|80,85.5,7,83.5|85,90.5,7,88.5|90,95.5,7.6,93.5|95,100.5,8,98.5|100,105.5,8.3,103.5';
+// 두께 t 구간 [최대호칭, t, m], n 구간 [최대호칭, n]
+const TG={sh:[[17,1,1.15],[26,1.2,1.35],[35,1.5,1.65],[48,1.75,1.9],[63,2,2.2],[80,2.5,2.7],[100,3,3.2]],ho:[[22,1,1.15],[32,1.2,1.35],[38,1.5,1.65],[48,1.75,1.9],[63,2,2.2],[80,2.5,2.7],[100,3,3.2]]};
+const NG={sh:[[35,1.5],[63,2],[80,2.5],[100,3]],ho:[[32,1.5],[63,2],[80,2.5],[100,3]]};
+const SK={sh:'축용 (외측)',ho:'구멍용 (내측)'};
+const SR=[];
+for(const [k,src] of [['sh',SH],['ho',HO]])for(const row of src.split('|')){const a=row.split(',');const p=a[0].startsWith('(');const d1=parseFloat(a[0].replace(/[()]/g,''));const g=TG[k].find(x=>d1<=x[0]),n=NG[k].find(x=>d1<=x[0]);SR.push({k,p,d1,d3:+a[1],b:+a[2],d2:+a[3],t:g[1],m:g[2],n:n[1],h:Math.abs(d1-(+a[3]))/2})}
+const $=id=>document.getElementById(id);
+const st={k:'sh',sel:{sh:25,ho:52}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('snp')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('snp',JSON.stringify(st))}catch(e){}};
+const fx=v=>(+v.toFixed(2)).toString();
+const nm=r=>r.p?`(${r.d1})`:String(r.d1);
+$('mS').textContent=`축용 ${SR.filter(r=>r.k==='sh').length} · 구멍용 ${SR.filter(r=>r.k==='ho').length}종`;
+function chips(){$('sk').innerHTML=Object.entries(SK).map(([k,t])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${st.k===k}">${t}</button>`).join('')}
+function table(){
+  const q=$('sq').value.trim();
+  const L=SR.filter(r=>r.k===st.k&&(!q||String(r.d1).startsWith(q)));
+  $('scnt').textContent=`${SK[st.k]} ${L.length}개 표시 · 행을 누르면 그림이 갱신됩니다`;
+  $('stb').innerHTML=L.length?L.map(r=>`<tr tabindex="0" data-d="${r.d1}" aria-selected="${r.d1===st.sel[st.k]}"><td class="${r.p?'pf':''}">${nm(r)}</td><td class="ser">${r.p?'2열':'1열'}</td><td>${r.t}</td><td>${r.b}</td><td>${r.d3}</td><td>${r.d2}</td><td>${r.m}</td><td>${fx(r.h)}</td><td>${r.n}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">해당 호칭이 없습니다. 이 표는 ø10~ø100 범위입니다.</td></tr>`;
+}
+const cur=()=>SR.find(r=>r.k===st.k&&r.d1===st.sel[st.k])||SR.find(r=>r.k===st.k);
+const tx=(x,y,t,k,a)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a||'middle'}" class="${k}">${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" class="${k}" ${ex||''}/>`;
+const AR='marker-start="url(#sar)" marker-end="url(#sar)"';
+function draw(r){
+  const sh=r.k==='sh',cx=104,cy=180;
+  let g=`<defs><marker id="sar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker><pattern id="sht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="hb"/><line x1="0" y1="0" x2="0" y2="9" class="hl"/></pattern></defs>`;
+  // 정면도: 편심 C형 (폭이 아래쪽 b에서 끝단 쪽으로 좁아짐)
+  const k=sh?66/(r.d3/2+r.b):66/(r.d3/2),B=r.b*k;
+  const ri=sh?r.d3/2*k:r.d3/2*k-0.8*B, ro=sh?ri+0.8*B:r.d3/2*k;
+  const ci=sh?0:-0.2*B, co=sh?0.2*B:0; // 원 중심의 y 오프셋
+  const P=(rad,off,th)=>`${(cx+rad*Math.sin(th)).toFixed(1)},${(cy+off-rad*Math.cos(th)).toFixed(1)}`;
+  const a0=32*Math.PI/180,N=48,o=[],i=[];
+  for(let j=0;j<=N;j++){const th=a0+(2*Math.PI-2*a0)*j/N;o.push(P(ro,co,th));i.push(P(ri,ci,th))}
+  const ea=36*Math.PI/180,er=0.72*B,em=sh?ro+0.15*B:ri-0.15*B;
+  for(const sg of[-1,1]){const ex=cx+em*Math.sin(sg*ea),ey=cy-em*Math.cos(ea);g+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${er.toFixed(1)}" class="rgS"/>`}
+  g+=`<polygon class="rgS" points="${o.join(' ')} ${i.reverse().join(' ')}"/>`;
+  for(const sg of[-1,1]){const ex=cx+em*Math.sin(sg*ea),ey=cy-em*Math.cos(ea);g+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${(er*0.42).toFixed(1)}" class="hole"/>`}
+  g+=ln(cx-ro-8,cy,cx+ro+8,cy,'cl')+ln(cx,cy-ro-14,cx,cy+ro+8,'cl');
+  // d3 치수
+  const rd=sh?ri:ro;
+  g+=sh?ln(cx-rd,cy+18,cx+rd,cy+18,'dl',AR)+tx(cx,cy+12,'d3 '+r.d3,'dt'):ln(cx-rd,cy+ro+20,cx+rd,cy+ro+20,'dl',AR)+ln(cx-rd,cy+4,cx-rd,cy+ro+26,'xl')+ln(cx+rd,cy+4,cx+rd,cy+ro+26,'xl')+tx(cx,cy+ro+42,'d3 '+r.d3,'dt');
+  // b (아래쪽 최대 폭)
+  const yb1=cy+ri+ci,yb2=cy+ro+co;
+  g+=ln(cx+6,yb1,cx+34,yb1,'xl')+ln(cx+6,yb2,cx+34,yb2,'xl')+ln(cx+28,yb1-14,cx+28,yb1,'dl','marker-end="url(#sar)"')+ln(cx+28,yb2+10,cx+28,yb2,'dl','marker-end="url(#sar)"')+tx(cx+36,sh?(yb1+yb2)/2+5:yb1-18,'b '+r.b,'dt','start');
+  g+=tx(cx,18,'정면도','cap');
+  // 홈 상세도 (참고 도면 배열: 왼쪽에 ød1·ød2, 위에 n·m, 오른쪽 파단선). 홈 깊이는 과장
+  const E=300,XB=540,c=5,nP=46,mP=40,gx1=E+nP,gx2=gx1+mP,tP=mP*Math.min(r.t/r.m,0.86),rx=gx1+(mP-tP)/2,RH=48,D=16,yc=180;
+  const ring=y=>`<rect class="ring" x="${rx.toFixed(1)}" y="${y}" width="${tP.toFixed(1)}" height="${RH}"/>`;
+  const zig=(y1,y2)=>{let d=`M${XB} ${y1}`,j=0;for(let y=y1+28;y<y2;y+=28)d+=`L${XB+(j++%2?-6:6)} ${y}`;return `<path class="bk" d="${d}L${XB} ${y2}"/>`};
+  const vt=(x,t)=>`<text transform="translate(${x} ${yc}) rotate(-90)" text-anchor="middle" class="dt">${t}</text>`;
+  let T,Bt,f1,f2,yTop;
+  if(sh){
+    T=104;Bt=256;f1=T+D;f2=Bt-D;yTop=T;
+    g+=`<path class="hf" d="M${E+c} ${T}H${gx1}V${f1}H${gx2}V${T}H${XB}V${Bt}H${gx2}V${f2}H${gx1}V${Bt}H${E+c}L${E} ${Bt-c}V${T+c}Z"/>`;
+    g+=`<path class="ol" d="M${XB} ${T}H${gx2}V${f1}H${gx1}V${T}H${E+c}L${E} ${T+c}V${Bt-c}L${E+c} ${Bt}H${gx1}V${f2}H${gx2}V${Bt}H${XB}"/>`;
+    g+=zig(T-8,Bt+8)+ring(f1-1-RH)+ring(f2+1);
+  }else{
+    T=112;Bt=248;f1=T-D;f2=Bt+D;const top=60,bot=300;yTop=top;
+    g+=`<path class="hf" d="M${E} ${top}H${XB}V${T}H${gx2}V${f1}H${gx1}V${T}H${E+c}L${E} ${T-c}Z"/>`;
+    g+=`<path class="hf" d="M${E} ${bot}H${XB}V${Bt}H${gx2}V${f2}H${gx1}V${Bt}H${E+c}L${E} ${Bt+c}Z"/>`;
+    g+=`<path class="ol" d="M${XB} ${top}H${E}V${T-c}L${E+c} ${T}H${gx1}V${f1}H${gx2}V${T}H${XB}"/>`;
+    g+=`<path class="ol" d="M${XB} ${bot}H${E}V${Bt+c}L${E+c} ${Bt}H${gx1}V${f2}H${gx2}V${Bt}H${XB}"/>`;
+    g+=zig(top-8,T+8)+zig(Bt-8,bot+8)+ring(f1+1)+ring(f2-1-RH);
+  }
+  g+=ln(E-14,yc,XB+12,yc,'cl');
+  // ød1 (축 바깥지름 / 구멍 안지름)
+  g+=ln(E-4,T,222,T,'xl')+ln(E-4,Bt,222,Bt,'xl')+ln(232,T,232,Bt,'dl',AR)+vt(225,`d1&#160;&#160;ø${r.d1}`);
+  // ød2 (홈 바닥 지름)
+  g+=ln(gx1-3,f1,258,f1,'xl')+ln(gx1-3,f2,258,f2,'xl')+ln(268,f1,268,f2,'dl',AR)+vt(261,`d2&#160;&#160;ø${r.d2}`);
+  // n, m (위쪽)
+  const yd=48;
+  g+=ln(E,yTop-4,E,40,'xl')+ln(gx1,(sh?T:f1)-3,gx1,40,'xl')+ln(gx2,(sh?T:f1)-3,gx2,40,'xl');
+  g+=ln(E-62,yd,E,yd,'xl')+ln(E,yd,gx1,yd,'dl',AR)+tx(E-6,yd-7,'n ≥'+r.n,'dt','end');
+  g+=ln(gx1,yd,gx2,yd,'xl')+ln(gx2+28,yd,gx2,yd,'dl','marker-end="url(#sar)"')+tx((gx1+gx2)/2,yd-7,String(r.m),'dt');
+  g+=tx(XB,326,sh?'축 · 홈 깊이 과장':'하우징 · 홈 깊이 과장','cap','end');
+  $('ssv').innerHTML=NUM(g);
+}
+function detail(){
+  const r=cur();if(!r)return;st.sel[st.k]=r.d1;
+  $('sdn').innerHTML=`${nm(r)}<small>C형 멈춤링 ${SK[r.k]} · ${r.p?'2열 (비우선)':'1열'}</small>`;
+  draw(r);
+  const it=[['호칭 d1',r.d1],['두께 t',r.t],['최대 폭 b',r.b],[sh_(r)?'자유 안지름 d3':'자유 바깥지름 d3',r.d3],['홈지름 d2',r.d2],['홈폭 m',r.m],['홈깊이',fx(r.h)],['n min',r.n],['링 돌출 (약)',fx(r.b-r.h)]];
+  $('ssp').innerHTML=it.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  save();
+}
+const sh_=r=>r.k==='sh';
+function finder(){
+  const v=$('sbrg').value.trim().toUpperCase(),box=$('sres');
+  if(!v){box.classList.remove('on');box.innerHTML='';return}
+  const b=(window.BRG||[]).find(x=>x.n.toUpperCase()===v);
+  box.classList.add('on');
+  if(!b){box.textContent=`"${v}"는 베어링 규격표에 없는 번호입니다.`;return}
+  const s=SR.find(r=>r.k==='sh'&&r.d1===b.d),h=SR.find(r=>r.k==='ho'&&r.d1===b.D);
+  const f=(r,lab,d)=>r?`<span>${lab} <b>${nm(r)}</b> · 홈 ø${r.d2} × ${r.m} · t ${r.t}</span>`:`<span>${lab} ø${d}: 이 표(ø10~ø100)에 해당 호칭 없음</span>`;
+  box.innerHTML=`<span><b>${b.n}</b> d${b.d} × D${b.D}</span>`+f(s,'축용',b.d)+f(h,'구멍용',b.D);
+}
+function all(){chips();table();detail()}
+$('sk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.k=b.dataset.k;all()});
+$('sq').addEventListener('input',table);
+$('sbrg').addEventListener('input',finder);
+$('srst').addEventListener('click',()=>{$('sq').value='';$('sbrg').value='';finder();table()});
+const pick=tr=>{if(!tr||!tr.dataset.d)return;st.sel[st.k]=+tr.dataset.d;for(const x of $('stb').rows)x.setAttribute('aria-selected',x.dataset.d===tr.dataset.d);detail()};
+$('stb').addEventListener('click',e=>pick(e.target.closest('tr')));
+$('stb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+$('scp').addEventListener('click',async()=>{const r=cur();const t=`C형 멈춤링 ${r.k==='sh'?'축용':'구멍용'} ${r.d1}: 홈지름 ø${r.d2}, 홈폭 ${r.m}, 홈깊이 ${fx(r.h)}, n≥${r.n}, 링두께 ${r.t}`;try{await navigator.clipboard.writeText(t);$('scp').textContent='복사됨'}catch(e){$('scp').textContent='복사 불가'}setTimeout(()=>$('scp').textContent='홈 치수 복사',1400)});
+all();
+// 화면 전환 (#home, #bearing, #snapring)
+const V={home:['설계 자료집','기구설계용 표준 부품 규격 모음 · 단위 mm'],bearing:['베어링 규격표','ISO 15 · ISO 355 · ISO 104 기준 주요 치수 · 단위 mm / kN'],snapring:['스냅링 규격표','JIS B 2804:2010 · KS B 1336 C형 멈춤링 ø10~ø100 · 단위 mm'],key:['키·키홈 규격표','JIS B 1301:1996 · KS B 1311 평행 키 · 축지름 ø6~ø110 · 단위 mm'],motor:['모터용량계산','전동 운반구 구동모터 파워 계산기 · 노란 칸 입력 → 자동 계산'],bolt:['볼트·너트 규격표','육각 ISO 4017 · 렌치 ISO 4762 · 접시 ISO 10642 · 둥근머리 ISO 7380/7045 · 단위 mm'],shaft:['연마봉 규격표','KS B 0401 · ISO 286 축 공차 · ø100 미만 · 단위 mm']};
+$('mB').textContent=`${(window.BRG||[]).length}종`;
+function route(){
+  const h=location.hash.slice(1),v=V[h]?h:'home';
+  for(const el of document.querySelectorAll('.view'))el.hidden=el.id!=='v-'+v;
+  $('ht').textContent=V[v][0];$('hp').textContent=V[v][1];
+  $('hm').hidden=$('hs').hidden=v==='home';
+  for(const l of document.querySelectorAll('.topnav a')){const on=l.dataset.v===v;if(on)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');if(on)l.scrollIntoView({block:'nearest',inline:'nearest'})}
+  document.title=v==='home'?'설계 자료집':V[v][0]+' · 설계 자료집';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>
+{
+// b,h,t1,t2,t허용차,r1,r2,dmin,dmax,lmin,lmax · "(b" = 괄호 호칭. JIS B 1301:1996 평행 키
+const KD='2,2,1.2,1.0,0.1,0.08,0.16,6,8,6,20|3,3,1.8,1.4,0.1,0.08,0.16,8,10,6,36|4,4,2.5,1.8,0.1,0.08,0.16,10,12,8,45|5,5,3.0,2.3,0.1,0.16,0.25,12,17,10,56|6,6,3.5,2.8,0.1,0.16,0.25,17,22,14,70|(7,7,4.0,3.0,0.2,0.16,0.25,20,25,16,80|8,7,4.0,3.3,0.2,0.16,0.25,22,30,18,90|10,8,5.0,3.3,0.2,0.25,0.40,30,38,22,110|12,8,5.0,3.3,0.2,0.25,0.40,38,44,28,140|14,9,5.5,3.8,0.2,0.25,0.40,44,50,36,160|(15,10,5.0,5.0,0.2,0.25,0.40,50,55,40,180|16,10,6.0,4.3,0.2,0.25,0.40,50,58,45,180|18,11,7.0,4.4,0.2,0.25,0.40,58,65,50,200|20,12,7.5,4.9,0.2,0.40,0.60,65,75,56,220|22,14,9.0,5.4,0.2,0.40,0.60,75,85,63,250|(24,16,8.0,8.0,0.2,0.40,0.60,80,90,70,280|25,14,9.0,5.4,0.2,0.40,0.60,85,95,70,280|28,16,10.0,6.4,0.2,0.40,0.60,95,110,80,320';
+const TOL={H9:['+0.025/0','+0.030/0','+0.036/0','+0.043/0','+0.052/0'],D10:['+0.060/+0.020','+0.078/+0.030','+0.098/+0.040','+0.120/+0.050','+0.149/+0.065'],N9:['−0.004/−0.029','0/−0.030','0/−0.036','0/−0.043','0/−0.052'],Js9:['±0.0125','±0.0150','±0.0180','±0.0215','±0.0260'],P9:['−0.006/−0.031','−0.012/−0.042','−0.015/−0.051','−0.018/−0.061','−0.022/−0.074'],h9:['0/−0.025','0/−0.030','0/−0.036','0/−0.043','0/−0.052']};
+const FIT={slide:['활동형','H9','D10'],normal:['보통형','N9','Js9'],tight:['조임형','P9','P9']};
+const gi=b=>b<=3?0:b<=6?1:b<=10?2:b<=18?3:4;
+const KR=KD.split('|').map(row=>{const p=row.startsWith('(');const a=row.replace('(','').split(',').map(Number);return{p,b:a[0],h:a[1],t1:a[2],t2:a[3],tt:a[4],r1:a[5],r2:a[6],d0:a[7],d1:a[8],l0:a[9],l1:a[10],n:(p?'(':'')+a[0]+'×'+a[1]+(p?')':'')}});
+const $=id=>document.getElementById(id);
+const st={fit:'normal',sel:'8×7'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('key')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('key',JSON.stringify({fit:st.fit,sel:st.sel}))}catch(e){}};
+const fx=v=>v.toFixed(1),f2=v=>v.toFixed(2);
+const kc=b=>b<=4?'0.16~0.25':b<=8?'0.25~0.40':b<=18?'0.40~0.60':'0.60~0.80';
+const khT=r=>r.b===r.h?TOL.h9[gi(r.h)]:(r.h<=10?'0/−0.090':'0/−0.110');
+$('mK').textContent=`${KR.length}종 · 축지름 ø6~ø110`;
+function chips(){$('kfit').innerHTML=Object.entries(FIT).map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${st.fit===k}">${v[0]} (${v[1]}/${v[2]})</button>`).join('');const f=FIT[st.fit];$('kh1').textContent='축 b1 '+f[1];$('kh2').textContent='허브 b2 '+f[2]}
+function dval(){const v=parseFloat($('kd').value);return v>0?v:NaN}
+function rows(){const d=dval(),q=$('kq').value.trim().replace(/[x*X]/g,'×');return KR.filter(r=>(isNaN(d)||(d>=r.d0&&d<=r.d1))&&(!q||r.n.replace(/[()]/g,'').startsWith(q)))}
+function table(){
+  const L=rows(),f=FIT[st.fit],d=dval();
+  $('kcnt').textContent=isNaN(d)?`${L.length}개 표시 · 행을 누르면 그림이 갱신됩니다`:`축지름 ø${d}에 맞는 키 ${L.length}개`;
+  $('ktb').innerHTML=L.length?L.map(r=>`<tr tabindex="0" data-n="${r.b}x${r.h}" aria-selected="${r.n.replace(/[()]/g,'')===st.sel}"><td class="${r.p?'pf':''}">${r.n}</td><td>${r.d0} ~ ${r.d1}</td><td class="tol">${TOL[f[1]][gi(r.b)]}</td><td class="tol">${TOL[f[2]][gi(r.b)]}</td><td>${fx(r.t1)}</td><td>${fx(r.t2)}</td><td>+${r.tt} / 0</td><td>${f2(r.r1)} ~ ${f2(r.r2)}</td><td>${r.l0} ~ ${r.l1}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">맞는 키가 없습니다. 이 표는 축지름 ø6~ø110 범위입니다.</td></tr>`;
+}
+const cur=()=>KR.find(r=>r.n.replace(/[()]/g,'')===st.sel)||KR[6];
+const tx=(x,y,t,k,a)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a||'middle'}" class="${k}">${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" class="${k}" ${ex||''}/>`;
+const ME='marker-end="url(#kar)"';
+// 세로 치수선: 짧으면 화살표를 바깥에서 안으로
+const dimV=(x,y1,y2)=>Math.abs(y2-y1)>=24?ln(x,y1,x,y2,'dl','marker-start="url(#kar)" '+ME):ln(x,y1-18,x,y1,'dl',ME)+ln(x,y2+18,x,y2,'dl',ME)+ln(x,y1,x,y2,'xl');
+const dimH=(x1,x2,y)=>Math.abs(x2-x1)>=24?ln(x1,y,x2,y,'dl','marker-start="url(#kar)" '+ME):ln(x1-18,y,x1,y,'dl',ME)+ln(x2+18,y,x2,y,'dl',ME)+ln(x1,y,x2,y,'xl');
+const vt=(x,y,t)=>`<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-90)" text-anchor="middle" class="dt">${t}</text>`;
+function ddraw(r){const d=dval();return d>=r.d0&&d<=r.d1?d:Math.round((r.d0+r.d1)/2)}
+function draw(r){
+  const f=FIT[st.fit],d=ddraw(r),R=84,s=R/(d/2),w=Math.min(r.b*s/2,0.8*R),cy=196;
+  let g=`<defs><marker id="kar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker><pattern id="kht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="hb"/><line x1="0" y1="0" x2="0" y2="9" class="hl"/></pattern></defs>`;
+  // ── 축 ──
+  let cx=140;const yi=cy-Math.sqrt(R*R-w*w),yf=cy-R+r.t1*s;
+  const sp=`M${cx-w} ${yi}A${R} ${R} 0 1 0 ${cx+w} ${yi}L${cx+w} ${yf}L${cx-w} ${yf}Z`;
+  g+=`<path d="${sp}" fill="url(#kht)"/><path d="${sp}" class="ol"/>`;
+  g+=ln(cx-R-12,cy,cx+R+12,cy,'cl')+ln(cx,cy-R-14,cx,cy+R+12,'cl');
+  // b1
+  g+=ln(cx-w,yi-3,cx-w,50,'xl')+ln(cx+w,yi-3,cx+w,50,'xl')+dimH(cx-w,cx+w,56)+tx(cx,46,`${r.b} ${f[1]}`,'dt');
+  // t1 (축 윤곽선 기준)
+  const xt=cx-w-30;
+  g+=ln(cx-w-4,cy-R,xt-8,cy-R,'xl')+ln(cx-w,yf,xt-8,yf,'xl')+dimV(xt,cy-R,yf)+tx(xt-8,(cy-R+yf)/2+6,'t1 '+fx(r.t1),'dt','end');
+  // d − t1
+  const xr=cx+R+24;
+  g+=ln(cx+w+3,yf,xr+6,yf,'xl')+ln(cx+3,cy+R,xr+6,cy+R,'xl')+dimV(xr,yf,cy+R)+vt(xr-7,(yf+cy+R)/2,`d−t1&#160;&#160;${fx(d-r.t1)}`);
+  g+=tx(cx,18,'축 키홈','cap');
+  // ── 허브 ──
+  cx=420;const Ro=R*1.42,yk=cy-R-r.t2*s;
+  const hp=`M${cx-Ro} ${cy}a${Ro} ${Ro} 0 1 0 ${2*Ro} 0a${Ro} ${Ro} 0 1 0 ${-2*Ro} 0Z M${cx-w} ${yi}L${cx-w} ${yk}L${cx+w} ${yk}L${cx+w} ${yi}A${R} ${R} 0 1 1 ${cx-w} ${yi}Z`;
+  g+=`<path d="${hp}" fill="url(#kht)" fill-rule="evenodd"/><path d="${hp}" class="ol"/>`;
+  g+=ln(cx-Ro-12,cy,cx+Ro+12,cy,'cl')+ln(cx,cy-Ro-12,cx,cy+Ro+8,'cl');
+  // b2 (구멍 안쪽)
+  g+=ln(cx-w,yi+3,cx-w,yi+36,'xl')+ln(cx+w,yi+3,cx+w,yi+36,'xl')+dimH(cx-w,cx+w,yi+30)+tx(cx,yi+52,`${r.b} ${f[2]}`,'dt');
+  // t2
+  const xh=cx+w+30;
+  g+=ln(cx+w+4,cy-R,xh+8,cy-R,'xl')+ln(cx+w,yk,xh+8,yk,'xl')+dimV(xh,yk,cy-R)+tx(xh+10,(yk+cy-R)/2+6,'t2 '+fx(r.t2),'dt','start');
+  // d + t2
+  const xl=cx-Ro-20;
+  g+=ln(cx-w-3,yk,xl-6,yk,'xl')+ln(cx-3,cy+R,xl-6,cy+R,'xl')+dimV(xl,yk,cy+R)+vt(xl-7,(yk+cy+R)/2,`d+t2&#160;&#160;${fx(d+r.t2)}`);
+  g+=tx(cx,18,'허브(보스) 키홈','cap');
+  g+=tx(552,334,`ød ${d} 기준 · 실제 비율`,'cap','end');
+  $('ksv').innerHTML=NUM(g);
+}
+function detail(){
+  const r=cur();if(!r)return;st.sel=r.n.replace(/[()]/g,'');
+  const f=FIT[st.fit],d=ddraw(r),i=gi(r.b);
+  $('kdn').innerHTML=`${r.n}<small>평행 키 · ${f[0]} · 적용 축지름 ø${r.d0}~ø${r.d1}</small>`;
+  draw(r);
+  const it=[['키 b (h9)',`${r.b} <small>${TOL.h9[i]}</small>`],['키 h ('+(r.b===r.h?'h9':'h11')+')',`${r.h} <small>${khT(r)}</small>`],['키 모따기 c',kc(r.b)],
+    ['축 홈폭 b1 '+f[1],`${r.b} <small>${TOL[f[1]][i]}</small>`],['허브 홈폭 b2 '+f[2],`${r.b} <small>${TOL[f[2]][i]}</small>`],['홈 모서리 r1·r2',`${f2(r.r1)}~${f2(r.r2)}`],
+    ['t1 (축)',`${fx(r.t1)} <small>+${r.tt}/0</small>`],['t2 (허브)',`${fx(r.t2)} <small>+${r.tt}/0</small>`],[`ød ${d} 일 때`,`${fx(d-r.t1)} / ${fx(d+r.t2)}`]];
+  $('ksp').innerHTML=it.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  save();
+}
+function all(){chips();table();detail()}
+$('kfit').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.fit=b.dataset.f;all()});
+$('kd').addEventListener('input',()=>{const d=dval();if(d>0){const m=KR.find(r=>!r.p&&d>r.d0&&d<=r.d1)||KR.find(r=>d>=r.d0&&d<=r.d1);if(m)st.sel=m.n.replace(/[()]/g,'')}table();detail()});
+$('kq').addEventListener('input',table);
+$('krst').addEventListener('click',()=>{$('kd').value='';$('kq').value='';table();detail()});
+const pick=tr=>{if(!tr||!tr.dataset.n)return;st.sel=tr.dataset.n.replace('x','×');for(const x of $('ktb').rows)x.setAttribute('aria-selected',x.dataset.n===tr.dataset.n);detail()};
+$('ktb').addEventListener('click',e=>pick(e.target.closest('tr')));
+$('ktb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+$('kcp').addEventListener('click',async()=>{const r=cur(),f=FIT[st.fit],d=ddraw(r),i=gi(r.b);const t=`평행 키 ${r.n}×l (${f[0]}), ød${d}: 축 홈폭 ${r.b} ${f[1]}(${TOL[f[1]][i]}), d−t1 = ${fx(d-r.t1)} / 허브 홈폭 ${r.b} ${f[2]}(${TOL[f[2]][i]}), d+t2 = ${fx(d+r.t2)}`;try{await navigator.clipboard.writeText(t);$('kcp').textContent='복사됨'}catch(e){$('kcp').textContent='복사 불가'}setTimeout(()=>$('kcp').textContent='홈 치수 복사',1400)});
+all();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// 입력: id, 항목, 기호, 기본값, 단위, 비고, step, 소수자리
+const IN=[['D','휠 외경','D',250,'mm','구동 휠 기준',1,0],['W1','적재 하중','W1',300,'kg','최대 적재 중량',10,0],['W2','운반구 자중','W2',100,'kg','차체+배터리+모터 등',10,0],
+['mu','구름저항계수','μ',0.015,'-','오른쪽 "구름저항계수" 표에서 선택',0.001,3],['th','경사각','θ',5,'도','평지 = 0',0.5,1],['ta','가속 시간','ta',3,'s','정지 → 최고속도 도달 시간',0.5,1],
+['em','모터 효율','ηm',0.75,'-','오른쪽 "모터 효율" 표에서 선택 (전기 입력 → 축 출력)',0.01,2],['eg','감속기(기계) 효율','ηg',0.9,'-','오른쪽 "감속기·동력전달 효율" 표에서 선택 (복수 장치는 곱)',0.01,2],
+['sf','안전율','Sf',1,'-','통상 1.2~2.0',0.1,2],['n','구동 모터 수','n',1,'EA','구동 모터 대수',1,0],['nm','모터 정격 회전수','Nm',3000,'rpm','4극 60Hz ≈ 1800 / BLDC 3000 등',100,0],
+['i','감속비','i',30,'i : 1','감속기 감속비 (예: 30 → 1/30 감속)',1,1],['g','중력가속도','g',9.81,'m/s²','상수',0.01,2]];
+const DEF=Object.fromEntries(IN.map(r=>[r[0],r[3]]));
+let P={...DEF};
+try{Object.assign(P,JSON.parse(localStorage.getItem('motor')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('motor',JSON.stringify(P))}catch(e){}};
+const MU=[['철차륜','철 레일',.001,.002,.002],['철차륜','강판 바닥',.003,.005,.005],['나일론(MC) 휠','에폭시 도장 바닥',.005,.008,.008],['나일론(MC) 휠','매끈한 콘크리트',.006,.010,.010],['우레탄 휠','에폭시 도장 바닥',.008,.012,.010],['우레탄 휠','매끈한 콘크리트',.010,.015,.015],['우레탄 휠','거친 콘크리트',.015,.020,.020],['솔리드 고무 휠','매끈한 콘크리트',.015,.020,.020],['솔리드 고무 휠','아스팔트',.020,.030,.030],['공기압 타이어','콘크리트',.010,.015,.015],['공기압 타이어','아스팔트',.015,.025,.025],['고무/우레탄 휠','보도블록·타일(이음부)',.025,.040,.040],['공기압 타이어','다짐 흙길(비포장)',.040,.080,.080],['공기압 타이어','자갈길',.060,.100,.100],['공기압 타이어','잔디',.080,.120,.120],['공기압 타이어','모래',.150,.300,.300]];
+const EM=[['브러시 DC 모터','소형·저가, 브러시 마모',.70,.85,.75],['BLDC 모터','AGV·전동카트 주력',.80,.92,.85],['BLDC 인휠(허브) 모터','감속기 일체/직결형',.80,.90,.85],['PMSM (영구자석 동기)','고효율, 서보 포함',.90,.96,.92],['3상 유도전동기 IE1','표준효율 (1kW 이하)',.70,.80,.75],['3상 유도전동기 IE3','프리미엄효율 (1kW 이하)',.78,.87,.82],['단상 유도전동기','소형 상용전원용',.55,.75,.65],['스테핑 모터','저속 위치제어용',.40,.70,.50]];
+const EG=[['평기어 (스퍼)','1단',.96,.98,.97],['헬리컬 기어','1단',.97,.99,.97],['평/헬리컬 기어드 감속기','2~3단',.90,.95,.92],['헬리컬 베벨 기어','1단 (직교축)',.94,.97,.95],['하이포이드 기어','1단 (직교축)',.85,.95,.90],['유성기어 감속기','1단',.95,.98,.96],['유성기어 감속기','2단',.90,.95,.92],['웜기어 감속기','감속비 ~1/10',.80,.90,.85],['웜기어 감속기','감속비 ~1/30',.65,.80,.70],['웜기어 감속기','감속비 1/60 이상',.50,.65,.55],['체인 전동','롤러 체인',.95,.98,.95],['타이밍 벨트','치형 벨트',.95,.98,.96],['V 벨트','마찰 벨트',.90,.96,.93]];
+const nf=(v,d)=>isFinite(v)?v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const pc=v=>Math.round(v*100)+'%';
+function calc(p){
+  const rad=p.th*Math.PI/180,m=p.W1+p.W2,r=p.D/2/1000,Nw=p.nm/p.i,V=Nw*Math.PI*p.D/1000,v=V/60,Vk=V*60/1000;
+  const Fr=p.mu*m*p.g*Math.cos(rad),Fg=m*p.g*Math.sin(rad),Fa=m*v/p.ta,Fc=Fr+Fg,Fm=Fr+Fg+Fa;
+  const Pc=Fc*v/p.eg,Pa=Fm*v/p.eg,Preq=Pa*p.sf/1000,P1=Preq/p.n,Pin=P1/p.em;
+  const Tw=Fm*r*p.sf/p.n,Twk=Tw*100/p.g,Tm=Tw/(p.i*p.eg),Tmk=Tm*100/p.g;
+  const Fal=Preq*1000*p.eg/(p.sf*v);
+  const inc=[];for(let t=0;t<=20;t+=2){const a=t*Math.PI/180,uc=p.g*(p.mu*Math.cos(a)+Math.sin(a)),ua=uc+v/p.ta;inc.push({t,ua,la:Fal/ua-p.W2,lc:Fal/uc-p.W2})}
+  return{m,r,Nw,V,v,Vk,Fr,Fg,Fa,Fc,Fm,Pc,Pa,Preq,P1,Pin,Tw,Twk,Tm,Tmk,Fal,inc};
+}
+function inputs(){
+  $('min').innerHTML=IN.map(([id,nm,sy,,u,note,st,dg])=>`<tr><td>${nm}</td><td class="sym">${sy}</td><td class="vi"><input id="mi-${id}" type="number" inputmode="decimal" step="${st}" value="${(+P[id]).toFixed(dg)}" ${id==='g'?'readonly':''} aria-label="${nm}"></td><td class="u">${u}</td><td class="f">${note}</td></tr>`).join('');
+}
+const row=(nm,sy,v,u,f,hl)=>`<tr class="${hl?'hl':''}"><td>${nm}</td><td class="sym">${sy}</td><td class="v">${v}</td><td class="u">${u}</td><td class="f"><code>${f}</code>${hl&&hl!==1?' <b style="color:var(--ink)">← '+hl+'</b>':''}</td></tr>`;
+const head='<thead><tr><th>항목</th><th>기호</th><th style="text-align:right">값</th><th>단위</th><th>계산식</th></tr></thead>';
+let C;
+function render(){
+  C=calc(P);const c=C;
+  $('mt2').innerHTML=head+'<tbody>'+[row('총 질량','m',nf(c.m,1),'kg','m = W1 + W2'),row('휠 반경','r',nf(c.r,3),'m','r = D / 2 / 1000'),row('휠 회전수 (감속기 출력)','Nw',nf(c.Nw,1),'rpm','Nw = Nm / i'),row('주행 속도','V',nf(c.V,1),'m/min','V = Nw × π × D / 1000',1),row('주행 속도 (m/s)','v',nf(c.v,2),'m/s','v = V / 60'),row('주행 속도 (km/h)','V_kmh',nf(c.Vk,2),'km/h','V_kmh = V × 60 / 1000')].join('')+'</tbody>';
+  $('mt3').innerHTML=head+'<tbody>'+[row('구름저항','Fr',nf(c.Fr,1),'N','Fr = μ × m × g × cosθ'),row('경사저항','Fg',nf(c.Fg,1),'N','Fg = m × g × sinθ'),row('가속저항','Fa',nf(c.Fa,1),'N','Fa = m × v / ta'),row('정속 주행저항','Fc',nf(c.Fc,1),'N','Fc = Fr + Fg'),row('최대 주행저항 (가속 시)','Fmax',nf(c.Fm,1),'N','Fmax = Fr + Fg + Fa')].join('')+'</tbody>';
+  $('mt4').innerHTML=head+'<tbody>'+[row('정속 소요동력 (모터축)','Pc',nf(c.Pc,1),'W','Pc = Fc × v / ηg'),row('가속 시 소요동력 (모터축)','Pa',nf(c.Pa,1),'W','Pa = Fmax × v / ηg'),row('필요 모터 출력 (전체)','Preq',nf(c.Preq,3),'kW','Preq = Pa × Sf / 1000'),row('필요 모터 출력 (1대당)','P1',nf(c.P1,3),'kW','P1 = Preq / n','모터 정격출력 선정 기준'),row('모터 입력 전력 (1대당)','Pin',nf(c.Pin,3),'kW','Pin = P1 / ηm','전원·배터리·드라이버 용량 기준'),row('휠축 필요 토크 (1대당)','Tw',nf(c.Tw,2),'N·m','Tw = Fmax × r × Sf / n'),row('휠축 필요 토크 (1대당)','Tw',nf(c.Twk,2),'kgf·cm','Tw[kgf·cm] = Tw[N·m] × 100 / g'),row('모터축 필요 토크 (1대당)','Tm',nf(c.Tm,2),'N·m','Tm = Tw / (i × ηg)',1),row('모터축 필요 토크 (1대당)','Tm',nf(c.Tmk,2),'kgf·cm','Tm[kgf·cm] = Tm[N·m] × 100 / g',1)].join('')+'</tbody>';
+  $('mt5').innerHTML=head+'<tbody>'+row('허용 구동력 (전체)','F_allow',nf(c.Fal,1),'N','F_allow = Preq × 1000 × ηg / (Sf × v)')+'</tbody>';
+  const near=Math.round(P.th/2)*2;
+  $('minc').innerHTML=c.inc.map(x=>{const ok=x.la>=P.W1;return`<tr class="${x.t===near?'cur':''}"><td>${x.t}</td><td>${nf(x.ua,2)}</td><td>${x.la>0?nf(Math.round(x.la),0):'불가'}</td><td>${x.lc>0?nf(Math.round(x.lc),0):'불가'}</td><td class="${ok?'ok':'ng'}">${ok?'OK':'초과'}</td></tr>`}).join('');
+  $('mk').innerHTML=`<div class="kpi main"><span>필요 모터 출력 (1대당) P1 · 정격출력 선정 기준</span><b>${nf(c.P1,3)}<small>kW</small></b><em>= ${nf(c.P1*1000,0)} W · 안전율 ${P.sf} · 구동 모터 ${P.n}대</em></div>
+   <div class="kpi"><span>모터 입력 전력 Pin</span><b>${nf(c.Pin,3)}<small>kW</small></b><em>전원·배터리·드라이버 용량 기준</em></div>
+   <div class="kpi"><span>모터축 필요 토크 Tm</span><b>${nf(c.Tm,2)}<small>N·m</small></b><em>${nf(c.Tmk,2)} kgf·cm</em></div>
+   <div class="kpi"><span>휠축 필요 토크 Tw</span><b>${nf(c.Tw,2)}<small>N·m</small></b><em>${nf(c.Twk,2)} kgf·cm</em></div>
+   <div class="kpi"><span>주행 속도 V</span><b>${nf(c.V,1)}<small>m/min</small></b><em>${nf(c.Vk,2)} km/h · 휠 ${nf(c.Nw,1)} rpm</em></div>`;
+  fdg();chart();refs();if(typeof syncX==='function')syncX();save();
+}
+function fdg(){
+  const c=C,t=Math.max(0,Math.min(P.th,20)),a=t*Math.PI/180,x0=16,y0=206,L=372;
+  const px=x0+L*0.55*Math.cos(a),py=y0-L*0.55*Math.sin(a);
+  const mx=Math.max(c.Fr,c.Fg,c.Fa,1),len=v=>Math.max(10,50*v/mx);
+  const ca=Math.cos(-a),sa=Math.sin(-a),G=(lx,ly)=>[px+lx*ca-ly*sa,py+lx*sa+ly*ca];
+  let g=`<defs><marker id="mar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker><pattern id="mht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hb"/><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern></defs>`;
+  g+=`<path d="M${x0} ${y0}L${x0+L} ${y0-L*Math.tan(a)}L${x0+L} ${y0+14}L${x0} ${y0+14}Z" fill="url(#mht)"/><path d="M${x0} ${y0}L${x0+L} ${y0-L*Math.tan(a)}" class="ol"/>`;
+  if(t>0)g+=`<line x1="${x0}" y1="${y0}" x2="${x0+150}" y2="${y0}" class="xl"/><path d="M${x0+70} ${y0}A70 70 0 0 0 ${(x0+70*Math.cos(a)).toFixed(1)} ${(y0-70*Math.sin(a)).toFixed(1)}" fill="none" class="xl"/><text x="${x0+78}" y="${y0-4}" class="dt">θ ${P.th}°</text>`;
+  const line=(x1,y1,x2,y2)=>{const[a1,b1]=G(x1,y1),[a2,b2]=G(x2,y2);return`<line x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}" class="dl" marker-end="url(#mar)"/>`};
+  const lab=(lx,ly,txt,anc)=>{const[a1,b1]=G(lx,ly);return`<text x="${a1.toFixed(1)}" y="${(b1+5).toFixed(1)}" text-anchor="${anc}" class="dt">${txt}</text>`};
+  let k=`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${-t})"><rect x="-44" y="-58" width="88" height="40" rx="4" class="rgS"/><circle cx="-26" cy="-11" r="10" class="ring"/><circle cx="26" cy="-11" r="10" class="ring"/></g>`;
+  const dl=Math.max(30,len(c.Fm)*0.8);
+  k+=line(46,-38,46+dl,-38)+lab(46+dl,-80,`구동력 ${nf(c.Fm,1)} N`,'end');
+  for(const[s2,v,y]of[['Fr',c.Fr,-72],['Fg',c.Fg,-44],['Fa',c.Fa,-16]])k+=line(-46,y,-46-len(v),y)+lab(-52-len(v),y,`${s2} ${nf(v,1)} N`,'end');
+  g+=k;
+  g+=`<text x="392" y="226" text-anchor="end" class="cap">m ${nf(c.m,0)} kg · v ${nf(c.v,2)} m/s</text>`;
+  $('msv').innerHTML=window.NUM?NUM(g):g;
+}
+const ro=new ResizeObserver(()=>chart());
+function chart(){
+  const s=$('mch');if(!s||!C)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pl=52,pr=14,pt=18,pb=40,d=C.inc;const vals=d.flatMap(x=>[x.la,x.lc,P.W1]).filter(v=>v>0);
+  let mx=Math.max(...vals,10);const step=Math.pow(10,Math.floor(Math.log10(mx)));const nice=[1,2,2.5,5,10].map(k=>k*step).find(k=>mx/k<=6)||step*10;mx=Math.ceil(mx/nice)*nice;
+  const X=t=>pl+(W-pl-pr)*t/20,Y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/mx);
+  let g='';for(let v=0;v<=mx+1e-9;v+=nice)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" class="tk">${nf(v,0)}</text>`;
+  const sm=W<520;
+  d.forEach(x=>{if(!sm||x.t%4===0)g+=`<text x="${X(x.t)}" y="${H-pb+18}" text-anchor="middle" class="tk">${x.t}</text>`});
+  g+=`<text x="${(pl+W-pr)/2}" y="${H-4}" text-anchor="middle" class="tk">경사각 θ (도)</text>`;
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(P.W1)}" y2="${Y(P.W1)}" class="hl"/>`;
+  const pth=k=>'M'+d.map(x=>`${X(x.t).toFixed(1)} ${Y(x[k]).toFixed(1)}`).join('L');
+  g+=`<path d="${pth('lc')}" class="s2"/><path d="${pth('la')}" class="s1"/>`;
+  d.forEach((x,j)=>{g+=`<circle cx="${X(x.t)}" cy="${Y(x.lc)}" r="3.5" class="p2"/><circle cx="${X(x.t)}" cy="${Y(x.la)}" r="3.5" class="p1"/>`;
+    if(!sm||j%2===0){g+=`<text x="${X(x.t)}" y="${Y(x.lc)-8}" text-anchor="middle" class="vl vl2">${x.lc>0?nf(Math.round(x.lc),0):''}</text><text x="${X(x.t)}" y="${Y(x.la)+17}" text-anchor="middle" class="vl vl1">${x.la>0?nf(Math.round(x.la),0):''}</text>`}});
+  s.innerHTML=g;
+}
+function refs(){
+  const tb=(arr,key,mult)=>arr.map((r,j)=>`<tr class="${Math.abs(P[key]-r[4])<1e-9?'on':''}"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${key==='mu'?r[2].toFixed(3):pc(r[2])}</td><td class="n">${key==='mu'?r[3].toFixed(3):pc(r[3])}</td><td class="n rec">${key==='mu'?r[4].toFixed(3):pc(r[4])}</td><td><button type="button" data-k="${key}" data-v="${r[4]}">적용</button>${mult?` <button type="button" data-k="${key}" data-x="${r[4]}">곱하기</button>`:''}</td></tr>`).join('');
+  $('rmu').innerHTML=tb(MU,'mu');$('rem').innerHTML=tb(EM,'em');$('reg').innerHTML=tb(EG,'eg',1);
+}
+function setv(k,v){P[k]=+(+v).toFixed(4);const el=$('mi-'+k);if(el)el.value=IN.find(r=>r[0]===k)[7]===3?P[k].toFixed(3):P[k].toFixed(2);render()}
+$('min').addEventListener('input',e=>{const id=e.target.id.replace('mi-','');const v=parseFloat(e.target.value);if(isFinite(v)&&v>0||(id==='th'&&v===0)){P[id]=v;render()}});
+$('mrst').addEventListener('click',()=>{P={...DEF};inputs();render()});
+$('mrefs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(b.dataset.x)setv(k,P[k]*parseFloat(b.dataset.x));else setv(k,b.dataset.v)});
+$('mcp').addEventListener('click',async()=>{const c=C;const t=`[모터용량계산] 휠 ø${P.D}, 총질량 ${nf(c.m,0)} kg, 경사 ${P.th}°, μ ${P.mu}, 속도 ${nf(c.V,1)} m/min (${nf(c.Vk,2)} km/h)\n필요 모터 출력(1대당) ${nf(c.P1,3)} kW, 입력 전력 ${nf(c.Pin,3)} kW\n모터축 토크 ${nf(c.Tm,2)} N·m (${nf(c.Tmk,2)} kgf·cm), 휠축 토크 ${nf(c.Tw,2)} N·m\n감속비 1/${P.i}, ηm ${P.em}, ηg ${P.eg}, Sf ${P.sf}, 모터 ${P.n}대`;try{await navigator.clipboard.writeText(t);$('mcp').textContent='복사됨'}catch(e){$('mcp').textContent='복사 불가'}setTimeout(()=>$('mcp').textContent='결과 복사',1400)});
+
+let tab='mu';try{tab=localStorage.getItem('motorTab')||'mu'}catch(e){}
+function showTab(k){tab=k;for(const b of document.querySelectorAll('#mrefs .tb'))b.setAttribute('aria-selected',b.dataset.tab===k);for(const p of document.querySelectorAll('#mrefs .tp'))p.hidden=p.dataset.p!==k;try{localStorage.setItem('motorTab',k)}catch(e){}}
+function syncX(){for(const k of['mu','em','eg']){const n=+P[k],d=k==='mu'?3:(Math.abs(n*100-Math.round(n*100))<1e-6?2:3),v=n.toFixed(d);$('mv-'+k).textContent=v;const x=$('mx-'+k);if(document.activeElement!==x)x.value=v;const m=$('mi-'+k);if(m&&document.activeElement!==m)m.value=v}}
+document.querySelector('#mrefs .tbs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)showTab(b.dataset.tab)});
+for(const k of['mu','em','eg']){$('mx-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){P[k]=v;render()}});}
+$('min').addEventListener('focusin',e=>{const k=e.target.id.replace('mi-','');if(['mu','em','eg'].includes(k))showTab(k)});
+inputs();render();showTab(tab);ro.observe($('mch'));
+addEventListener('hashchange',()=>{if(location.hash==='#motor')requestAnimationFrame(chart)});
+$('mM').textContent='출력 · 토크 · 경사별 적재 하중';
+}
+</script>
+<script>
+{
+// d,P,가는피치,탭드릴,육각s,육각k,너트m,렌치dk,렌치s,구멍정밀,중간,거친,CB d1,CB D',CB H',와셔d1,d2,h
+const BD='1.6,0.35,-,1.25,3.2,1.1,1.3,3,1.5,1.7,1.8,2,,,,1.7,4,0.3|2,0.4,-,1.6,4,1.4,1.6,3.8,1.5,2.2,2.4,2.6,,,,2.2,5,0.3|2.5,0.45,-,2.05,5,1.7,2,4.5,2,2.7,2.9,3.1,,,,2.7,6,0.5|3,0.5,0.35,2.5,5.5,2,2.4,5.5,2.5,3.2,3.4,3.6,3.4,6.5,3.3,3.2,7,0.5|4,0.7,0.5,3.3,7,2.8,3.2,7,3,4.3,4.5,4.8,4.5,8,4.4,4.3,9,0.8|5,0.8,0.5,4.2,8,3.5,4.7,8.5,4,5.3,5.5,5.8,5.5,9.5,5.4,5.3,10,1|6,1,0.75,5,10,4,5.2,10,5,6.4,6.6,7,6.6,11,6.5,6.4,12,1.6|8,1.25,1,6.8,13,5.3,6.8,13,6,8.4,9,10,9,14,8.6,8.4,16,1.6|10,1.5,1.25 / 1,8.5,16,6.4,8.4,16,8,10.5,11,12,11,17.5,10.8,10.5,20,2|12,1.75,1.5 / 1.25,10.2,18,7.5,10.8,18,10,13,13.5,14.5,14,20,13,13,24,2.5|14,2,1.5,12,21,8.8,12.8,21,12,15,15.5,16.5,16,23,15.2,15,28,2.5|16,2,1.5,14,24,10,14.8,24,14,17,17.5,18.5,18,26,17.5,17,30,3|18,2.5,1.5,15.5,27,11.5,15.8,27,14,19,20,21,20,29,19.5,19,34,3|20,2.5,1.5,17.5,30,12.5,18,30,17,21,22,24,22,32,21.5,21,37,3|22,2.5,1.5,19.5,34,14,19.4,33,17,23,24,26,24,35,23.5,23,39,3|24,3,2,21,36,15,21.5,36,19,25,26,28,26,39,25.5,25,44,4|27,3,2,24,41,17,23.8,40,19,28,30,32,30,43,28.5,28,50,4|30,3.5,2,26.5,46,18.7,25.6,45,22,31,33,35,33,48,32,31,56,4';
+// 육각 대각 e(min), 렌치볼트 소켓 깊이 t(min)
+const E={1.6:3.41,2:4.32,2.5:5.45,3:6.01,4:7.66,5:8.79,6:11.05,8:14.38,10:17.77,12:20.03,14:23.36,16:26.75,18:30.14,20:33.53,22:37.72,24:39.98,27:45.2,30:50.85};
+const ST={1.6:0.7,2:1,2.5:1.1,3:1.3,4:2,5:2.5,6:3,8:4,10:5,12:6,14:7,16:8,18:9,20:10,22:11,24:12,27:13.5,30:15.5};
+// 접시머리 렌치볼트 ISO 10642: dk(이론), k, 렌치 s
+const CS={3:[6.72,1.86,2],4:[8.96,2.48,2.5],5:[11.2,3.1,3],6:[13.44,3.72,4],8:[17.92,4.96,5],10:[22.4,6.2,6],12:[26.88,7.44,8],14:[30.8,8.4,10],16:[33.6,8.8,10],20:[40.32,10.16,12]};
+// 둥근머리(버튼) 렌치볼트 ISO 7380-1: dk, k, 렌치 s
+const BT={3:[5.7,1.65,2],4:[7.6,2.2,2.5],5:[9.5,2.75,3],6:[10.5,3.3,4],8:[14,4.4,5],10:[17.5,5.5,6],12:[21,6.6,8],16:[28,8.8,10]};
+// 십자 둥근머리(팬) 작은나사 ISO 7045: dk, k, 십자 번호
+const PN={1.6:[3.2,1.3,0],2:[4,1.6,0],2.5:[5,2.1,1],3:[5.6,2.4,1],4:[8,3.1,2],5:[9.5,3.7,2],6:[12,4.6,3],8:[16,6,4],10:[20,7.5,4]};
+const JIS={10:17,12:19,14:22,22:32};
+// KS B 1012 · JIS B 1181 부속서(구규격) 육각 너트: 1종 높이 m, 3종(얇은) 높이 m1, 대각 e
+const JM={1.6:1.3,2:1.6,2.5:2,3:2.4,4:3.2,5:4,6:5,8:6.5,10:8,12:10,14:11,16:13,18:15,20:16,22:18,24:19,27:22,30:24};
+const JM3={1.6:1,2:1.2,2.5:1.6,3:1.8,4:2.4,5:3.2,6:3.6,8:5,10:6,12:7,14:8,16:10,18:11,20:12,22:13,24:14,27:16,30:18};
+// 스프링와셔 KS B 1324 · JIS B 1251 일반용(2호): 안지름 d, 폭 b, 두께 t, 바깥지름 D(최대)
+const SW={2:[2.1,0.9,0.5,4.4],2.5:[2.6,1,0.6,5.2],3:[3.1,1.1,0.7,5.9],4:[4.1,1.4,1,7.6],5:[5.1,1.7,1.3,9.2],6:[6.1,2.7,1.5,12.2],8:[8.2,3.2,2,15.4],10:[10.2,3.7,2.5,18.4],12:[12.2,4.2,3,21.5],14:[14.2,4.7,3.5,24.5],16:[16.2,5.2,4,28],18:[18.2,5.7,4.6,31],20:[20.2,6.1,5.1,33.8],22:[22.5,6.8,5.6,37.7],24:[24.5,7.1,5.9,40.3],27:[27.5,7.9,6.8,45.3],30:[30.5,8.7,7.5,49.9]};
+// 나일론 너트 DIN 985 (ISO 10511, 국내 일반 유통): 맞변 s, 전체 높이 h, 금속부(렌치 걸림) 높이 m min, 대각 e / ISO 7040 높은형 h
+const NY={3:[5.5,4,2.4,6.01,4.5],4:[7,5,2.9,7.66,6],5:[8,5,3.2,8.79,6.8],6:[10,6,4,11.05,8],8:[13,8,5.5,14.38,9.5],10:[17,10,6.5,18.9,11.9],12:[19,12,8,21.1,14.9],14:[22,14,9.5,24.49,17],16:[24,16,10.5,26.75,19.1],18:[27,18.5,13,29.56,null],20:[30,20,14,32.95,22.8],22:[32,22,15,35.03,null],24:[36,24,15,39.55,27.1],27:[41,27,17,45.2,null],30:[46,30,19,50.85,32.6]};
+const JE={6:11.5,8:15,10:19.6,12:21.9,14:25.4,16:27.7,18:31.2,20:34.6,22:37,24:41.6,27:47.3,30:53.1};
+const BR=BD.split('|').map(r=>{const a=r.split(',');const n=i=>a[i]===''?null:+a[i];const d=+a[0],P=+a[1];return{d,P,fine:a[2],tap:n(3),s:n(4),k:n(5),m:n(6),dk:n(7),key:n(8),hf:n(9),hm:n(10),hc:n(11),cd:n(12),cD:n(13),cH:n(14),wd1:n(15),wd2:n(16),wh:n(17),e:E[d],t:ST[d],jm:JM[d],jm3:JM3[d],js:JIS[d]||+a[4],je:JE[d]||E[d],sw:SW[d],ny:NY[d],cs:CS[d],bt:BT[d],pn:PN[d],D1:d-1.0825*P,As:0.7854*Math.pow(d-0.9382*P,2),n:'M'+d}});
+const TB={hex:'육각볼트',shcs:'렌치볼트',cs:'접시머리 렌치볼트',bt:'둥근머리 렌치볼트 (버튼)',pan:'둥근머리 작은나사 (+, 마루)',nut:'일반 너트',ny:'나일론 너트',pw:'평와셔',sw:'스프링와셔',thread:'나사·탭 드릴',hole:'볼트 구멍·카운터보어'};
+const HAS={ny:r=>!!r.ny,sw:r=>!!r.sw,cs:r=>!!r.cs,bt:r=>!!r.bt,pan:r=>!!r.pn};
+const f1=v=>Number.isInteger(+v)?(+v).toFixed(1):String(v),ff=t=>t==='-'?'—':t.split(' / ').map(f1).join(' / '),f=v=>v==null?'—':String(+(+v).toFixed(2));
+const DEF={
+ hex:{c:['호칭','피치 P','맞변 s','대각 e (min)','머리 높이 k','s (KS·JIS 구)','볼트 구멍 (중간)'],v:r=>[f1(r.P),`<b>${r.s}</b>`,r.e,`<b>${r.k}</b>`,JIS[r.d]?`<b>${JIS[r.d]}</b>`:'<span class="g">동일</span>',r.hm],n:'육각 볼트 ISO 4014/4017 (KS B 1002 대응). 머리 높이 k는 기준 치수. KS·JIS 구규격은 M10·M12·M14·M22의 맞변 s가 다르니 공구·공간 확인 시 주의.'},
+ shcs:{c:['호칭','머리 지름 dk','머리 높이 k','육각 렌치 s','소켓 깊이 t (min)','카운터보어 D′','깊이 H′'],v:r=>[`<b>${r.dk}</b>`,`<b>${r.d}</b>`,r.key,r.t,f(r.cD),f(r.cH)],n:'육각 구멍붙이 볼트 JIS B 1176 / ISO 4762 (KS B 1003). 머리 높이 k = 호칭 지름 d. 카운터보어는 JIS B 1176 참고 치수로 많이 쓰이는 값.'},
+ cs:{c:['호칭','머리 지름 dk (이론)','머리 높이 k','육각 렌치 s','접시각','볼트 구멍 (중간)'],v:r=>[`<b>${r.cs[0]}</b>`,`<b>${r.cs[1]}</b>`,r.cs[2],'90°',r.hm],n:'접시머리 육각 구멍붙이 볼트 ISO 10642 (M3~M20). dk는 이론 최대값으로, 표면과 같은 높이로 묻으려면 90° 접시 구멍 지름을 dk보다 조금 크게 가공. 머리 구조상 인장 하중이 일반 렌치볼트보다 낮음.'},
+ bt:{c:['호칭','머리 지름 dk','머리 높이 k','육각 렌치 s','볼트 구멍 (중간)'],v:r=>[`<b>${r.bt[0]}</b>`,`<b>${r.bt[1]}</b>`,r.bt[2],r.hm],n:'둥근머리(버튼) 육각 구멍붙이 볼트 ISO 7380-1 (M3~M16). 머리가 낮고 둥글어 외관·간섭 부위에 사용. 인장 하중이 일반 렌치볼트보다 낮음.'},
+ pan:{c:['호칭','피치 P','머리 지름 dk','머리 높이 k','십자 구멍 번호','볼트 구멍 (중간)'],v:r=>[f1(r.P),`<b>${r.pn[0]}</b>`,`<b>${r.pn[1]}</b>`,'No. '+r.pn[2],r.hm],n:'십자 구멍붙이 둥근머리(팬, 마루) 작은나사 ISO 7045 (M1.6~M10). KS B 1023·JIS B 1111 냄비머리 작은나사는 머리 치수가 약간 다를 수 있음.'},
+ nut:{c:['호칭','피치 P','맞변 s','높이 m (1종)','대각 e'],v:r=>[f1(r.P),`<b>${r.js}</b>`,`<b>${r.jm}</b>`,r.je],n:'육각 너트 1종 — KS B 1012 · JIS B 1181 부속서(국내 유통 규격). 높이 m ≈ 0.8d. M10·M12·M14·M22는 맞변 s가 ISO와 다름(17·19·22·32).'},
+ ny:{c:['호칭','피치 P','맞변 s','전체 높이 h','금속부 높이 m (min)','대각 e','ISO 7040 h (높은형)'],v:r=>[f1(r.P),`<b>${r.ny[0]}</b>`,`<b>${r.ny[1]}</b>`,r.ny[2],r.ny[3],r.ny[4]!=null?`<span class="g">${r.ny[4]}</span>`:'—'],n:'나일론 너트(나일론 인서트 록 너트) DIN 985 · ISO 10511 — 국내 일반 유통품. 맞변 s는 M10 17, M12 19 (KS·JIS와 같음). 금속부 높이 m은 스패너가 걸리는 육각부 최소 높이. ISO 7040은 높은형(맞변 M10 16, M12 18)으로 회색 비교값. 나일론은 재사용 시 풀림 방지력이 떨어지고 약 120 °C 이상에서는 사용 불가.'},
+ pw:{c:['호칭','안지름 d1','바깥지름 d2','두께 h','볼트 구멍 (중간)'],v:r=>[`<b>${r.wd1}</b>`,`<b>${r.wd2}</b>`,`<b>${r.wh}</b>`,r.hm],n:'평와셔 ISO 7089 (보통형, JIS B 1256 · KS B 1326 대응). 렌치볼트 카운터보어 안에 와셔를 넣을 때는 카운터보어 지름이 d2보다 커야 함.'},
+ sw:{c:['호칭','안지름 d','폭 b','두께 t','바깥지름 D (최대)'],v:r=>[`<b>${r.sw[0]}</b>`,r.sw[1],`<b>${r.sw[2]}</b>`,`<b>${r.sw[3]}</b>`],n:'스프링와셔(스프링 와셔) KS B 1324 · JIS B 1251 일반용(2호), M2~M30. b·t는 단면 최소 치수. 렌치볼트용 카운터보어 깊이는 스프링와셔 두께만큼 더 깊게.'},
+ thread:{c:['호칭','피치 P (보통)','가는 나사 피치','탭 드릴 ø','암나사 안지름 D1','유효단면적 As (mm²)'],v:r=>[f1(r.P),ff(r.fine),`<b>${f1(r.tap)}</b>`,r.D1.toFixed(3),r.As.toFixed(1)],n:'KS B 0201 / JIS B 0205 미터 나사. 탭 드릴 = d − P (보통 나사). D1 = d − 1.0825P, As = π/4 × (d − 0.9382P)² 계산값.'},
+ hole:{c:['호칭','정밀 (fine)','중간 (medium)','거친 (coarse)','카운터보어 d1','D′','H′'],v:r=>[r.hf,`<b>${r.hm}</b>`,r.hc,f(r.cd),f(r.cD),f(r.cH)],n:'볼트 구멍 지름 JIS B 1001 / ISO 273. 카운터보어는 렌치볼트용 참고 치수 (M2.5 이하는 표준값 없음).'}};
+const $=id=>document.getElementById(id);
+const st={t:'hex',sel:8};
+try{Object.assign(st,JSON.parse(localStorage.getItem('bolt2')||'{}'))}catch(e){}
+if(!TB[st.t])st.t='hex';
+const save=()=>{try{localStorage.setItem('bolt2',JSON.stringify(st))}catch(e){}};
+$('mB2').textContent=`육각·렌치·접시·둥근머리 · M1.6~M30`;
+const list=()=>BR.filter(r=>!HAS[st.t]||HAS[st.t](r));
+function chips(){$('bk').innerHTML=Object.entries(TB).map(([k,t])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${st.t===k}">${t}</button>`).join('')}
+function table(){
+  const q=$('bq').value.trim().toUpperCase().replace('M',''),D=DEF[st.t];
+  const L=list().filter(r=>!q||String(r.d).startsWith(q));
+  $('bth').innerHTML='<tr>'+D.c.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  $('bcnt').textContent=`${TB[st.t]} · ${L.length}개 표시 · 행을 누르면 그림이 갱신됩니다`;
+  $('btb').innerHTML=L.length?L.map(r=>`<tr tabindex="0" data-d="${r.d}" aria-selected="${r.d===st.sel}"><td>${r.n}</td>${D.v(r).map(v=>`<td>${v}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="9" class="empty">해당 호칭이 없습니다.</td></tr>`;
+  $('bnote').textContent=D.n;
+}
+const cur=()=>{const L=list();return L.find(r=>r.d===st.sel)||L.find(r=>r.d===8)||L[0]};
+const tx=(x,y,t,k,a)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a||'middle'}" class="${k}">${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${(+a).toFixed(1)}" y1="${(+b).toFixed(1)}" x2="${(+c).toFixed(1)}" y2="${(+d).toFixed(1)}" class="${k}" ${ex||''}/>`;
+const AR='marker-start="url(#bar)" marker-end="url(#bar)"',ME='marker-end="url(#bar)"';
+const dimH=(x1,x2,y)=>Math.abs(x2-x1)>=26?ln(x1,y,x2,y,'dl',AR):ln(x1-18,y,x1,y,'dl',ME)+ln(x2+18,y,x2,y,'dl',ME)+ln(x1,y,x2,y,'xl');
+const dimV=(x,y1,y2)=>Math.abs(y2-y1)>=26?ln(x,y1,x,y2,'dl',AR):ln(x,y1-18,x,y1,'dl',ME)+ln(x,y2+18,x,y2,'dl',ME)+ln(x,y1,x,y2,'xl');
+const vt=(x,y,t)=>`<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-90)" text-anchor="middle" class="dt">${t}</text>`;
+const hexPts=(cx,cy,R,rot)=>Array.from({length:6},(_,i)=>{const a=(i*60+rot)*Math.PI/180;return`${(cx+R*Math.cos(a)).toFixed(1)},${(cy+R*Math.sin(a)).toFixed(1)}`}).join(' ');
+const DEFS=`<defs><marker id="bar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker><pattern id="bht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="hb"/><line x1="0" y1="0" x2="0" y2="9" class="hl"/></pattern></defs>`;
+// 머리 모양: 왼쪽 = 위에서 본 그림, 오른쪽 = 옆에서 본 그림
+function drawHead(r){
+  const t=st.t;let W,K,drv,dname;
+  if(t==='hex'){W=r.e;K=r.k}else if(t==='nut'){W=r.je;K=r.jm}else if(t==='ny'){W=r.ny[3];K=r.ny[1]}else if(t==='shcs'){W=r.dk;K=r.d;drv=r.key}else if(t==='cs'){W=r.cs[0];K=r.cs[1];drv=r.cs[2]}else if(t==='bt'){W=r.bt[0];K=r.bt[1];drv=r.bt[2]}else if(t==='pan'){W=r.pn[0];K=r.pn[1]}else if(t==='pw'){W=r.wd2;K=r.wh}else if(t==='sw'){W=r.sw[3];K=r.sw[2]}else{W=r.e;K=r.m}
+  const WS=t==='pw'||t==='sw',NY_=t==='ny',NS=t==='nut'||WS||NY_,IN=t==='pw'?r.wd1:t==='sw'?r.sw[0]:r.d;
+  const sc=Math.min(150/W,120/Math.max(K,1)*0.9),cx=135,cy=182,hx=392,yT=118;let g='';
+  // 위에서 본 그림
+  if(t==='hex'||t==='nut'||NY_){const SS=t==='nut'?r.js:NY_?r.ny[0]:r.s,EE=t==='nut'?r.je:NY_?r.ny[3]:r.e,R=EE*sc/2,S=SS*sc/2;
+    g+=`<polygon points="${hexPts(cx,cy,R,0)}" class="rgS"/>`+`<circle cx="${cx}" cy="${cy}" r="${S*0.94}" fill="none" class="xl"/>`;
+    if(NY_)g+=`<circle cx="${cx}" cy="${cy}" r="${S*0.8}" fill="light-dark(#ffe1b8,#5a3a10)" class="ol"/>`;
+    if(t==='nut'||NY_)g+=`<circle cx="${cx}" cy="${cy}" r="${r.d*sc/2}" fill="var(--bg)" class="ol"/><circle cx="${cx}" cy="${cy}" r="${r.tap*sc/2}" fill="none" class="xl"/>`;
+    g+=ln(cx-R-14,cy,cx+R+14,cy,'cl')+ln(cx,cy-S-14,cx,cy+S+14,'cl');
+    g+=ln(cx-3,cy-S,cx-R-30,cy-S,'xl')+ln(cx-3,cy+S,cx-R-30,cy+S,'xl')+dimV(cx-R-24,cy-S,cy+S)+vt(cx-R-31,cy,`s ${SS}`);
+    g+=ln(cx-R,cy+3,cx-R,cy+S+40,'xl')+ln(cx+R,cy+3,cx+R,cy+S+40,'xl')+dimH(cx-R,cx+R,cy+S+34)+tx(cx,cy+S+56,`e ${EE}`,'dt');
+  }else if(WS){const R=W*sc/2,ri=IN*sc/2;
+    g+=`<path d="M${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0ZM${cx-ri} ${cy}a${ri} ${ri} 0 1 0 ${2*ri} 0a${ri} ${ri} 0 1 0 ${-2*ri} 0Z" fill-rule="evenodd" class="rgS"/>`;
+    if(t==='sw')g+=`<polygon points="${cx+ri-2},${cy-7} ${cx+R+2},${cy-1} ${cx+R+2},${cy+5} ${cx+ri-2},${cy-1}" fill="var(--bg)"/>`+ln(cx+ri,cy-7,cx+R,cy-2,'ol')+ln(cx+ri,cy-1,cx+R,cy+4,'ol');
+    g+=ln(cx-R-14,cy,cx+R+14,cy,'cl')+ln(cx,cy-R-14,cx,cy+R+14,'cl');
+    g+=ln(cx-R,cy+3,cx-R,cy+R+40,'xl')+ln(cx+R,cy+3,cx+R,cy+R+40,'xl')+dimH(cx-R,cx+R,cy+R+34)+tx(cx,cy+R+56,`${t==='pw'?'d2':'D'} ø${W}`,'dt');
+    g+=ln(cx-ri,cy-3,cx-ri,cy-R-22,'xl')+ln(cx+ri,cy-3,cx+ri,cy-R-22,'xl')+dimH(cx-ri,cx+ri,cy-R-16)+tx(cx,cy-R-24,`${t==='pw'?'d1':'d'} ø${IN}`,'dt');
+  }else{const R=W*sc/2;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R}" class="rgS"/>`;
+    if(drv)g+=`<polygon points="${hexPts(cx,cy,drv*sc/Math.sqrt(3),30)}" fill="var(--bg)" class="ol"/>`;
+    if(t==='pan'){const c=R*0.42,w=R*0.12;g+=`<path d="M${cx-c} ${cy-w}H${cx-w}V${cy-c}H${cx+w}V${cy-w}H${cx+c}V${cy+w}H${cx+w}V${cy+c}H${cx-w}V${cy+w}H${cx-c}Z" fill="var(--bg)" class="ol"/>`}
+    g+=ln(cx-R-14,cy,cx+R+14,cy,'cl')+ln(cx,cy-R-14,cx,cy+R+14,'cl');
+    g+=ln(cx-R,cy+3,cx-R,cy+R+40,'xl')+ln(cx+R,cy+3,cx+R,cy+R+40,'xl')+dimH(cx-R,cx+R,cy+R+34)+tx(cx,cy+R+56,`dk ø${W}`,'dt');
+    if(drv){const ds=drv*sc/2;g+=ln(cx-ds,cy-3,cx-ds,cy-R-22,'xl')+ln(cx+ds,cy-3,cx+ds,cy-R-22,'xl')+dimH(cx-ds,cx+ds,cy-R-16)+tx(cx,cy-R-24,`렌치 ${drv}`,'dt')}
+    if(t==='pan')g+=tx(cx,cy-R-16,`십자 No. ${r.pn[2]}`,'dt');}
+  g+=tx(cx,18,'위에서 본 모양','cap');
+  // 옆에서 본 그림
+  const Wp=W*sc/2,Kp=K*sc,dp=r.d*sc/2,yB=yT+Kp,yS=Math.min(330,yB+120);
+  let head='';
+  if(WS){head=`<rect x="${hx-Wp}" y="${yT}" width="${2*Wp}" height="${Kp}" class="rgS"/>`+(t==='sw'?ln(hx-4,yT,hx-4+Kp*0.8,yB,'ol')+ln(hx+3,yT,hx+3+Kp*0.8,yB,'ol'):'');}
+  else if(NY_){const R=W*sc/2,h=R*0.5,mP=r.ny[2]*sc,cw=r.ny[0]*sc/2*0.92,yM=yB-mP,ch=Math.min(6,(yM-yT)*0.4);head=`<rect x="${hx-R}" y="${yM}" width="${2*R}" height="${mP}" class="rgS"/>`+ln(hx-h,yM,hx-h,yB,'ol')+ln(hx+h,yM,hx+h,yB,'ol')+`<path d="M${hx-R} ${yM}V${yT+ch}L${hx-cw} ${yT}H${hx+cw}L${hx+R} ${yT+ch}V${yM}Z" class="rgS"/>`+`<rect x="${hx-r.d*sc*0.62}" y="${yT+3}" width="${r.d*sc*1.24}" height="${Math.max(4,(yM-yT)*0.55)}" fill="light-dark(#ffcf8f,#7a4e14)" stroke="var(--ink)" stroke-width=".8"/>`;}
+  else if(t==='hex'||t==='nut'){const R=W*sc/2,h=R*0.5;head=`<rect x="${hx-R}" y="${yT}" width="${2*R}" height="${Kp}" class="rgS"/>`+ln(hx-h,yT,hx-h,yB,'ol')+ln(hx+h,yT,hx+h,yB,'ol');}
+  else if(t==='shcs')head=`<rect x="${hx-Wp}" y="${yT}" width="${2*Wp}" height="${Kp}" rx="3" class="rgS"/>`;
+  else if(t==='cs')head=`<path d="M${hx-Wp} ${yT}H${hx+Wp}L${hx+dp} ${yB}H${hx-dp}Z" class="rgS"/>`;
+  else if(t==='bt')head=`<path d="M${hx-Wp} ${yB}V${yB-Kp*0.22}Q${hx-Wp*0.95} ${yT} ${hx} ${yT}Q${hx+Wp*0.95} ${yT} ${hx+Wp} ${yB-Kp*0.22}V${yB}Z" class="rgS"/>`;
+  else{const rr=Math.min(Kp*0.5,Wp*0.35);head=`<path d="M${hx-Wp} ${yB}V${yT+rr}Q${hx-Wp} ${yT} ${hx-Wp+rr} ${yT}H${hx+Wp-rr}Q${hx+Wp} ${yT} ${hx+Wp} ${yT+rr}V${yB}Z" class="rgS"/>`}
+  if(NS){const di=IN*sc/2;g+=head+`<rect x="${hx-di}" y="${yT}" width="${2*di}" height="${Kp}" fill="none" class="xl" stroke-dasharray="5 3"/>`}
+  else g+=`<rect x="${hx-dp}" y="${yB}" width="${2*dp}" height="${yS-yB}" class="ring" style="opacity:.5"/>`+head;
+  g+=ln(hx,yT-14,hx,(NS?yB:yS)+10,'cl');
+  const WW=Wp,lab=(t==='hex'||t==='nut'||NY_)?`e ${W}`:WS?`${t==='pw'?'d2':'D'} ø${W}`:`dk ø${W}`;
+  g+=ln(hx-WW,yT-3,hx-WW,yT-40,'xl')+ln(hx+WW,yT-3,hx+WW,yT-40,'xl')+dimH(hx-WW,hx+WW,yT-34)+tx(hx,yT-42,lab,'dt');
+  const xk=hx+WW+26;g+=ln(hx+3,yT,xk+6,yT,'xl')+ln(hx+WW+3,yB,xk+6,yB,'xl')+dimV(xk,yT,yB)+tx(xk+7,(yT+yB)/2+6,`${t==='nut'?'m':t==='pw'||NY_?'h':t==='sw'?'t':'k'} ${K}`,'dt','start');
+  if(NY_){const yM=yB-r.ny[2]*sc,xm=hx-WW-26;g+=ln(hx-WW-3,yM,xm-6,yM,'xl')+ln(hx-WW-3,yB,xm-6,yB,'xl')+dimV(xm,yM,yB)+tx(xm-7,(yM+yB)/2+6,`m ${r.ny[2]}`,'dt','end')+tx(hx,yT+Math.max(4,(yB-r.ny[2]*sc-yT)*0.55)/2+8,'나일론','cap');}
+  if(t==='cs')g+=tx(hx-Wp-8,yT+Kp/2+6,'90°','dt','end');
+  if(!NS){g+=ln(hx-dp,yS+3,hx-dp,yS+0,'xl');g+=tx(hx,Math.min(yS+20,344),`ø${r.d}`,'dt')}
+  g+=tx(hx,18,'옆에서 본 모양','cap');
+  return g;
+}
+// 나사·탭 / 볼트 구멍 탭: 카운터보어 + 탭 구멍 단면
+function drawHole(r){
+  let g='';const y0=118,y1=290;
+  {const cx=140,cb=r.cD!=null,s=cb?118/r.cD:118/(r.dk*1.35),R=(cb?r.cD:r.hm)*s/2,r1=(cb?r.cd:r.hm)*s/2,h=cb?r.cH*s:0,DK=r.dk*s/2,K=r.d*s,dd=r.d*s/2,xa=30,xb=250;
+    const pl=`M${xa} ${y0}H${cx-R}V${y0+h}H${cx-r1}V${y1}H${xa}Z`,pr=`M${xb} ${y0}H${cx+R}V${y0+h}H${cx+r1}V${y1}H${xb}Z`;
+    g+=`<path d="${pl}" fill="url(#bht)"/><path d="${pr}" fill="url(#bht)"/><path d="${pl}" class="ol"/><path d="${pr}" class="ol"/>`;
+    g+=`<rect x="${cx-dd}" y="${y0+h}" width="${2*dd}" height="${y1-y0-h+22}" class="ring" style="opacity:.55"/><rect x="${cx-DK}" y="${y0+h-K}" width="${2*DK}" height="${K}" rx="2" class="ring"/>`;
+    g+=`<rect x="${cx-r.key*s/2}" y="${y0+h-K}" width="${r.key*s}" height="${Math.min(K*0.6,K-2)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>`;
+    g+=ln(cx,y0-46,cx,y1+30,'cl');
+    if(cb){g+=ln(cx-R,y0-3,cx-R,y0-40,'xl')+ln(cx+R,y0-3,cx+R,y0-40,'xl')+dimH(cx-R,cx+R,y0-34)+tx(cx,y0-42,`D′ ø${r.cD}`,'dt');
+      g+=ln(xb+3,y0,xb+30,y0,'xl')+ln(cx+R+3,y0+h,xb+30,y0+h,'xl')+dimV(xb+22,y0,y0+h)+vt(xb+16,y0+h/2,`H′ ${r.cH}`);}
+    else g+=tx(cx,38,'(M2.5 이하: 카운터보어 표준값 없음)','cap');
+    g+=ln(cx-r1,y1+3,cx-r1,y1+30,'xl')+ln(cx+r1,y1+3,cx+r1,y1+30,'xl')+dimH(cx-r1,cx+r1,y1+24)+tx(cx,y1+46,`d1 ø${cb?r.cd:r.hm}`,'dt');
+    g+=tx(cx,18,'렌치볼트 카운터보어','cap');}
+  {const cx=430,s=104/r.d,rm=r.d*s/2,rd=r.tap*s/2,yT=y0+96,yD=y0+128,cone=rd*Math.tan(31*Math.PI/180),xa=330,xb=530;
+    const pb=`M${xa} ${y0}H${cx-rd}V${yD}L${cx} ${yD+cone}L${cx+rd} ${yD}V${y0}H${xb}V${y1}H${xa}Z`;
+    g+=`<path d="${pb}" fill="url(#bht)"/><path d="${pb}" class="ol"/>`;
+    g+=ln(cx-rm,y0,cx-rm,yT,'xl')+ln(cx+rm,y0,cx+rm,yT,'xl')+ln(cx-rm,yT,cx+rm,yT,'xl')+ln(cx,y0-46,cx,yD+cone+16,'cl');
+    g+=ln(cx-rm,y0-3,cx-rm,y0-40,'xl')+ln(cx+rm,y0-3,cx+rm,y0-40,'xl')+dimH(cx-rm,cx+rm,y0-34)+tx(cx,y0-42,`${r.n} · P ${f1(r.P)}`,'dt');
+    g+=ln(cx-rd,yD+3,cx-rd,y1+30,'xl')+ln(cx+rd,yD+3,cx+rd,y1+30,'xl')+dimH(cx-rd,cx+rd,y1+24)+tx(cx,y1+46,`드릴 ø${f1(r.tap)}`,'dt');
+    g+=tx(cx,18,'탭 구멍 (깊이 비례 아님)','cap');}
+  return g;
+}
+function draw(r){const g=DEFS+((st.t==='thread'||st.t==='hole')?drawHole(r):drawHead(r));$('bsv').innerHTML=window.NUM?NUM(g):g}
+function specs(r){
+  switch(st.t){
+    case'hex':return[['맞변 s (스패너)',r.s],['대각 e (min)',r.e],['머리 높이 k',r.k],['KS·JIS 구 s',JIS[r.d]||'동일'],['볼트 구멍 (중간)',r.hm],['너트 높이 m (1종)',r.jm]];
+    case'shcs':return[['머리 지름 dk',r.dk],['머리 높이 k',r.d],['육각 렌치 s',r.key],['소켓 깊이 t',r.t],['카운터보어 D′ × H′',r.cD!=null?`${r.cD} × ${r.cH}`:'—'],['볼트 구멍 d1',r.cd!=null?r.cd:r.hm]];
+    case'cs':return[['머리 지름 dk',r.cs[0]],['머리 높이 k',r.cs[1]],['육각 렌치 s',r.cs[2]],['접시각',`90°`],['볼트 구멍 (중간)',r.hm],['탭 드릴 ø',f1(r.tap)]];
+    case'bt':return[['머리 지름 dk',r.bt[0]],['머리 높이 k',r.bt[1]],['육각 렌치 s',r.bt[2]],['볼트 구멍 (중간)',r.hm],['탭 드릴 ø',f1(r.tap)],['피치 P',f1(r.P)]];
+    case'pan':return[['머리 지름 dk',r.pn[0]],['머리 높이 k',r.pn[1]],['십자 구멍',`No. ${r.pn[2]}`],['볼트 구멍 (중간)',r.hm],['탭 드릴 ø',f1(r.tap)],['피치 P',f1(r.P)]];
+    case'nut':return[['맞변 s (스패너)',r.js],['높이 m (1종)',r.jm],['대각 e',r.je]];
+    case'ny':return[['맞변 s (스패너)',r.ny[0]],['전체 높이 h',r.ny[1]],['금속부 높이 m',r.ny[2]],['대각 e',r.ny[3]],['ISO 7040 h (높은형)',r.ny[4]??'—'],['일반 너트 높이 m (1종)',r.jm]];
+    case'pw':return[['안지름 d1',r.wd1],['바깥지름 d2',r.wd2],['두께 h',r.wh]];
+    case'sw':return[['안지름 d',r.sw[0]],['바깥지름 D (최대)',r.sw[3]],['두께 t',r.sw[2]],['폭 b',r.sw[1]],['평와셔와 겹칠 때 합계',`${+(r.sw[2]+r.wh).toFixed(1)}`],['너트 높이 m',r.jm]];
+    default:return[['탭 드릴 ø',f1(r.tap)],['유효단면적 As',`${r.As.toFixed(1)} <small>mm²</small>`],['볼트 구멍 (중간)',r.hm],['가는 나사 피치',ff(r.fine)],['카운터보어 D′ × H′',r.cD!=null?`${r.cD} × ${r.cH}`:'—'],['카운터보어 d1',r.cd!=null?r.cd:'—']];
+  }
+}
+function detail(){
+  const r=cur();if(!r)return;st.sel=r.d;
+  $('bdn').innerHTML=`${r.n}<small>${TB[st.t]} · 피치 ${f1(r.P)}</small>`;
+  draw(r);
+  $('bsp').innerHTML=specs(r).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  save();
+}
+function all(){chips();table();detail()}
+$('bk').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.t=b.dataset.t;all()});
+$('bq').addEventListener('input',table);
+$('brst').addEventListener('click',()=>{$('bq').value='';table()});
+const pick=tr=>{if(!tr||!tr.dataset.d)return;st.sel=+tr.dataset.d;for(const x of $('btb').rows)x.setAttribute('aria-selected',x.dataset.d===tr.dataset.d);detail()};
+$('btb').addEventListener('click',e=>pick(e.target.closest('tr')));
+$('btb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+$('bcp').addEventListener('click',async()=>{const r=cur();const t=`${TB[st.t]} ${r.n}: `+specs(r).map(([a,b])=>`${a} ${String(b).replace(/<[^>]+>/g,'')}`).join(', ');try{await navigator.clipboard.writeText(t);$('bcp').textContent='복사됨'}catch(e){$('bcp').textContent='복사 불가'}setTimeout(()=>$('bcp').textContent='치수 복사',1400)});
+all();
+}
+</script>
+<script>
+{
+// KS B 0401 · ISO 286: 치수 구분(초과~이하), IT(µm), 축 기초 편차 es(µm)
+const RG=[3,6,10,18,30,50,80,120];
+const IT={6:[6,8,9,11,13,16,19,22],7:[10,12,15,18,21,25,30,35],8:[14,18,22,27,33,39,46,54],9:[25,30,36,43,52,62,74,87]};
+const ES={f:[-6,-10,-13,-16,-20,-25,-30,-36],g:[-2,-4,-5,-6,-7,-9,-10,-12],h:[0,0,0,0,0,0,0,0]};
+const CL=['f7','g6','h6','h7','h8','h9'];
+const DIA=[3,4,5,6,8,10,12,13,15,16,18,20,22,25,28,30,32,35,38,40,45,50,55,60,65,70,75,80,85,90,95];
+const gi=d=>RG.findIndex(r=>d<=r);
+function tol(d,c){const i=gi(d),l=c[0],n=+c.slice(1),es=ES[l][i],ei=es-IT[n][i];return[es/1000,ei/1000]}
+const H7=d=>[IT[7][gi(d)]/1000,0];
+const $=id=>document.getElementById(id);
+const st={c:'h7',sel:20};
+try{Object.assign(st,JSON.parse(localStorage.getItem('shaft')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('shaft',JSON.stringify(st))}catch(e){}};
+const fd=v=>v===0?'0':(v>0?'+':'−')+Math.abs(v).toFixed(3);
+const kgm=d=>Math.PI*d*d/4*7.85/1000;
+$('mG').textContent=`ø3 ~ ø95 · f7 g6 h6 h7 h8 h9`;
+function chips(){$('gk').innerHTML=CL.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${st.c===c}">${c}</button>`).join('')}
+function table(){
+  const q=$('gq').value.trim();const L=DIA.filter(d=>!q||String(d).startsWith(q));
+  $('gth').innerHTML='<th>지름 d</th>'+CL.map(c=>`<th class="${c===st.c?'on':''}">${c}</th>`).join('')+'<th>단위 중량 (kg/m)</th>';
+  $('gcnt').textContent=`연마봉 ${L.length}종 (ø100 미만) · 선택 등급 ${st.c} · 행을 누르면 그림이 갱신됩니다`;
+  $('gtb').innerHTML=L.length?L.map(d=>`<tr tabindex="0" data-d="${d}" aria-selected="${d===st.sel}"><td>ø${d}</td>${CL.map(c=>{const[u,l]=tol(d,c);return`<td class="tol ${c===st.c?'on':''}">${fd(u)} / ${fd(l)}</td>`}).join('')}<td>${kgm(d).toFixed(3)}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">해당 지름이 없습니다. 이 표는 ø3 ~ ø95 범위입니다.</td></tr>`;
+}
+const tx=(x,y,t,k,a)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a||'middle'}" class="${k}">${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${(+a).toFixed(1)}" y1="${(+b).toFixed(1)}" x2="${(+c).toFixed(1)}" y2="${(+d).toFixed(1)}" class="${k}" ${ex||''}/>`;
+const AR='marker-start="url(#gar)" marker-end="url(#gar)"';
+function draw(d){
+  const[u,l]=tol(d,st.c),R=50,cy=146,x0=262,x1=536,ex=112;
+  let g=`<defs><marker id="gar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker><pattern id="ght" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="hb"/><line x1="0" y1="0" x2="0" y2="9" class="hl"/></pattern><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#e9edf7,#3a4160)"/><stop offset=".3" stop-color="light-dark(#ffffff,#5a6388)"/><stop offset="1" stop-color="light-dark(#b9c0d4,#1c2238)"/></linearGradient></defs>`;
+  // 끝면
+  g+=`<circle cx="${ex}" cy="${cy}" r="${R}" fill="url(#ght)" class="ol"/>`+ln(ex-R-14,cy,ex+R+14,cy,'cl')+ln(ex,cy-R-14,ex,cy+R+14,'cl')+tx(ex,cy+R+34,`ø${d}`,'dt')+tx(ex,22,'끝면','cap');
+  // 측면 + 파단선
+  const zz=x=>{let p=`M${x} ${cy-R}`;for(let i=1;i<=4;i++)p+=`L${x+(i%2?7:-7)} ${cy-R+2*R*i/4}`;return p};
+  g+=`<rect x="${x0}" y="${cy-R}" width="${x1-x0}" height="${2*R}" fill="url(#gsh)"/>`+ln(x0,cy-R,x1,cy-R,'ol')+ln(x0,cy+R,x1,cy+R,'ol')+`<path d="${zz(x0)}" class="bk2"/><path d="${zz(x1)}" class="bk2"/>`+ln(x0-10,cy,x1+12,cy,'cl');
+  g+=tx((x0+x1)/2,22,'측면 (연마면)','cap');
+  // 지름 치수: 왼쪽 바깥
+  const xd=236;
+  g+=ln(x0-4,cy-R,xd-6,cy-R,'xl')+ln(x0-4,cy+R,xd-6,cy+R,'xl')+ln(xd,cy-R,xd,cy+R,'dl',AR);
+  g+=`<text transform="translate(${xd-8} ${cy}) rotate(-90)" text-anchor="middle" class="dt">ø${d} ${st.c}</text>`;
+  // 공차: 위·아래
+  g+=tx(x0+14,cy-R-12,`위 ${fd(u)}`,'dt','start')+tx(x0+14,cy+R+26,`아래 ${fd(l)}`,'dt','start');
+  // 최대·최소
+  g+=tx(x1,cy-R-12,`최대 ${(d+u).toFixed(3)}`,'dt','end')+tx(x1,cy+R+26,`최소 ${(d+l).toFixed(3)}`,'dt','end');
+  g+=tx(x1,cy+R+56,`공차 폭 ${(u-l).toFixed(3)} · 그림은 비례 아님`,'cap','end');
+  $('gsv').innerHTML=window.NUM?NUM(g):g;
+}
+function detail(){
+  const d=DIA.includes(st.sel)?st.sel:20;st.sel=d;const[u,l]=tol(d,st.c),[hu,hl]=H7(d),L=parseFloat($('gl').value)||0;
+  const cmin=hl-u,cmax=hu-l;
+  $('gdn').innerHTML=`ø${d} ${st.c}<small>연마봉 · 치수 구분 ${RG[gi(d)-1]??0} 초과 ~ ${RG[gi(d)]} 이하</small>`;
+  draw(d);
+  const it=[['위 치수 허용차',fd(u)],['아래 치수 허용차',fd(l)],['공차 폭',`${(u-l).toFixed(3)}`],
+    ['최대 지름',(d+u).toFixed(3)],['최소 지름',(d+l).toFixed(3)],[`중량 (L=${L} mm)`,`${(kgm(d)*L/1000).toFixed(2)} <small>kg</small>`],
+    ['H7 구멍',`${fd(hu)} / ${fd(hl)}`],['H7과 틈새 최소',`${cmin>=0?'':'−'}${Math.abs(cmin).toFixed(3)}`],['H7과 틈새 최대',cmax.toFixed(3)]];
+  $('gsp').innerHTML=it.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  save();
+}
+function all(){chips();table();detail()}
+$('gk').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.c=b.dataset.c;all()});
+$('gq').addEventListener('input',table);
+$('gl').addEventListener('input',detail);
+$('grst').addEventListener('click',()=>{$('gq').value='';$('gl').value=1000;table();detail()});
+const pick=tr=>{if(!tr||!tr.dataset.d)return;st.sel=+tr.dataset.d;for(const x of $('gtb').rows)x.setAttribute('aria-selected',x.dataset.d===tr.dataset.d);detail()};
+$('gtb').addEventListener('click',e=>pick(e.target.closest('tr')));
+$('gtb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+$('gcp').addEventListener('click',async()=>{const d=st.sel,[u,l]=tol(d,st.c);const t=`연마봉 ø${d} ${st.c} (${fd(u)} / ${fd(l)}), 최대 ${(d+u).toFixed(3)} · 최소 ${(d+l).toFixed(3)}, ${kgm(d).toFixed(3)} kg/m`;try{await navigator.clipboard.writeText(t);$('gcp').textContent='복사됨'}catch(e){$('gcp').textContent='복사 불가'}setTimeout(()=>$('gcp').textContent='치수 복사',1400)});
+all();
+}
+</script>
+
+
+
+
+<style>
+#sv .rg{fill:url(#ht);stroke:var(--ink);stroke-width:1.4}
+#sv .hb{fill:var(--pale)}#sv .hl{stroke:var(--acc);stroke-width:1;opacity:.55}
+#sv .el{fill:var(--sel);stroke:var(--ink);stroke-width:1.4}
+#sv .cl{stroke:var(--mute);stroke-width:1;stroke-dasharray:14 3 3 3}
+#sv .xl{stroke:var(--mute);stroke-width:.8}
+#sv .dl{stroke:var(--acc);stroke-width:1.1}#sv .ah{fill:var(--acc)}
+#sv .dt{fill:var(--acc);font:600 15px "Space Grotesk",sans-serif}
+#sv .ra{stroke:var(--mute);stroke-width:.9;stroke-dasharray:10 3 2 3}
+#sv .cg{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+#sv .al{stroke:var(--acc);stroke-width:.9;stroke-dasharray:4 3}
+#sv .ld{stroke:var(--mute);stroke-width:.8}#sv .dot{fill:var(--ink)}
+#sv .lb{fill:var(--ink);font:500 13px Inter,"Noto Sans KR",sans-serif}
+#v-snapring .fig{aspect-ratio:560/332}
+.dw .rgS{fill:var(--sel);stroke:var(--ink);stroke-width:1.3}
+.dw .hole{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.dw .hf{fill:url(#sht)}.dw .ol{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.dw .bk2{fill:none;stroke:var(--ink);stroke-width:1.2}
+.dw .bk{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:6 4}
+.dw .ring{fill:light-dark(#8c8c8c,#9aa3b8);stroke:var(--ink);stroke-width:1.4}
+.dw .hb{fill:var(--bg)}.dw .hl{stroke:var(--ink);stroke-width:.7;opacity:.45}
+.dw .cl{stroke:var(--mute);stroke-width:.9;stroke-dasharray:14 3 3 3}
+.dw .xl{stroke:var(--ink);stroke-width:.8}
+.dw .dl{stroke:var(--ink);stroke-width:.9}.dw .ah{fill:var(--ink)}
+.dw .dt{fill:var(--ink);font:500 17px Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.dw .lb{fill:var(--ink);font:500 13px Inter,"Noto Sans KR",sans-serif}
+.dw .cap{fill:var(--mute);font:13px Inter,"Noto Sans KR",sans-serif}.dw .tag{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink)}
+/* 치수: 문자(기호)는 작고 회색, 숫자는 크고 굵은 코발트 */
+#sv .dt,.dw .dt{fill:light-dark(#5a6482,#a3add0);font:500 15px Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#sv .nm,.dw .nm{fill:light-dark(#0a34c8,#8fa8ff);font:700 19px "Space Grotesk",Inter,sans-serif}
+#sv .cap{fill:var(--mute);font:12px Inter,"Noto Sans KR",sans-serif}
+</style>
+</body>
+</html>
