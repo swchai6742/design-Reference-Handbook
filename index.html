@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>설계 자료집</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314213d'/><circle cx='32' cy='32' r='26' fill='%23fff'/><circle cx='32' cy='32' r='21.5' fill='%23f07a14'/><g fill='%23fff'><circle cx='32' cy='16.5' r='4.3'/><circle cx='45.4' cy='24.25' r='4.3'/><circle cx='45.4' cy='39.75' r='4.3'/><circle cx='32' cy='47.5' r='4.3'/><circle cx='18.6' cy='39.75' r='4.3'/><circle cx='18.6' cy='24.25' r='4.3'/></g><circle cx='32' cy='32' r='9.5' fill='%23fff'/><circle cx='32' cy='32' r='5.5' fill='%2314213d'/></svg>">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#14213d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -26,90 +29,166 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="13"/></g></symbol>
+<symbol id="i-bearing" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="7.5"/></g><g fill="currentColor"><circle cx="24" cy="10.8" r="3.6"/><circle cx="35.4" cy="17.4" r="3.6"/><circle cx="35.4" cy="30.6" r="3.6"/><circle cx="24" cy="37.2" r="3.6"/><circle cx="12.6" cy="30.6" r="3.6"/><circle cx="12.6" cy="17.4" r="3.6"/></g></symbol>
+<symbol id="i-snapring" viewBox="0 0 48 48"><path d="M18 9.5A16 16 0 1 0 30 9.5" fill="none" stroke="currentColor" stroke-width="5.5"/><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16.5" cy="9" r="4.2"/><circle cx="31.5" cy="9" r="4.2"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 48 48"><path d="M19 7.6A17 17 0 1 0 29 7.6V15H19Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="19.5" y="3" width="9" height="11" rx="1" fill="currentColor"/><circle cx="24" cy="25" r="3" fill="currentColor"/></symbol>
+<symbol id="i-shaft" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 15h28a5 9 0 0 1 0 18H12"/><ellipse cx="12" cy="24" rx="5" ry="9"/></g><path d="M18 19.5h20" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M13 5h22l3 4v6H10V9Z"/><path d="M17 15h14v28H17Z"/></g><path d="M17 21l14-3M17 27l14-3M17 33l14-3M17 39l14-3" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="i-it" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M5 27h38"/><rect x="9" y="11" width="12" height="11" rx="1.5"/></g><rect x="27" y="30" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M15 22v5M33 27v3" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-motor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="5" y="13" width="26" height="22" rx="3"/><path d="M31 19h5v10h-5M36 24h8M10 35v5M26 35v5"/></g><path d="M18 17l-4 8h5l-2 7 7-10h-5l3-5Z" fill="currentColor"/></symbol>
+<symbol id="i-spring" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h24M12 43h24"/><path d="M15 39l18-4-18-5 18-4-18-5 18-4-18-5 18-3"/></g></symbol>
+<symbol id="i-sites" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-8 6-8 30 0 36M24 6c8 6 8 30 0 36M9 15h30M9 33h30"/></g></symbol>
+</defs></svg>
+<script>
+window.ITEMS={
+ home:{c:'#14213d',cat:''},
+ bearing:{c:'#1f78e0',cat:'s',code:'Br',n:'베어링'},snapring:{c:'#7b5cd6',cat:'s',code:'Sr',n:'스냅링'},key:{c:'#0b9fbd',cat:'s',code:'Ky',n:'키·키홈'},
+ shaft:{c:'#3f56d4',cat:'s',code:'Gb',n:'연마봉'},bolt:{c:'#159a82',cat:'s',code:'Bt',n:'볼트·너트'},it:{c:'#de4f93',cat:'s',code:'Ft',n:'끼워맞춤 공차'},
+ motor:{c:'#f07a14',cat:'c',code:'Mt',n:'모터용량계산'},spring:{c:'#e9a400',cat:'c',code:'Sp',n:'스프링 계산'},
+ sites:{c:'#17a058',cat:'l',code:'Ln',n:'참고 사이트'}};
+window.CATS={s:['규격 자료','#1f5fd6','S'],c:['계산 자료','#ef7a12','C'],l:['참고 사이트','#17a058','L']};
+</script>
 <style>
-.strip{background:var(--cob);color:#fff;padding:18px max(4vw,16px)}
-.strip .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;justify-content:space-between}
-.strip h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.05;font-weight:700}
-.strip p{margin:0;font-size:14px;opacity:.88}
+.strip{background:light-dark(#14213d,#0d1630);color:#fff;padding:16px max(4vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-content:space-between}
+.strip h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.05;font-weight:700}
+.strip p{margin:0;font-size:14px;opacity:.82}
+.hlft{display:flex;align-items:center;gap:14px}
+.hic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ic,#f07a14);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.hic svg{width:28px;height:28px}
+.hcat{display:inline-block;margin-bottom:3px;padding:1px 9px;border-radius:4px;font:700 11.5px/1.6 Inter,"Noto Sans KR",sans-serif;letter-spacing:.02em;background:var(--hc,transparent);color:#fff}
 .crumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.crumb a{color:#fff;text-decoration:none;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:600;font-size:15px;opacity:.85;min-height:32px;display:inline-flex;align-items:center}
+.crumb a{color:#fff;text-decoration:none;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:600;font-size:15px;opacity:.8;min-height:32px;display:inline-flex;align-items:center}
 .crumb a:hover{opacity:1;text-decoration:underline}
-.crumb span{opacity:.6}
+.crumb span{opacity:.5}
 [hidden]{display:none!important}
+.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(20,33,61,.06)}
+.topnav .wrap{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:thin;padding:6px max(4vw,16px)}
+.topnav a{--c:#14213d;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px 0 6px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;border:1.5px solid transparent}
+.topnav a .d{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;transition:transform .15s}
+.topnav a .d svg{width:17px;height:17px}
+.topnav a:hover{color:var(--ink);background:var(--pale)}
+.topnav a:hover .d{transform:scale(1.08)}
+.topnav a[aria-current=page]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.topnav .ng{flex:none;margin:0 4px 0 12px;padding:2px 9px;border-radius:4px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;background:var(--gc)}
+@media(max-width:600px){.topnav a{font-size:13.5px;padding-right:10px}.topnav .ng{margin-left:8px}}
 </style>
 <header class="strip"><div class="wrap">
-  <div class="crumb"><a href="#home" id="hm" hidden>설계 자료집</a><span id="hs" hidden>/</span><h1 id="ht">설계 자료집</h1></div>
+  <div class="hlft"><span class="hic" id="hic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+  <div><span class="hcat" id="hcat" hidden></span><div class="crumb"><a href="#home" id="hm" hidden>설계 자료집</a><span id="hs" hidden>/</span><h1 id="ht">설계 자료집</h1></div></div></div>
   <p id="hp">기구설계용 표준 부품 규격 모음 · 단위 mm</p>
 </div></header>
-<style>
-.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.topnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;padding:0 max(4vw,16px)}
-.topnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 16px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
-.topnav a:hover{color:var(--ink);background:var(--pale)}
-.topnav a[aria-current=page]{color:var(--acc);border-bottom-color:var(--cob)}
-.topnav a.hm{padding:0 12px}
-@media(max-width:600px){.topnav a{padding:0 11px;font-size:14px}}
-</style>
-<nav class="topnav" aria-label="자료 선택"><div class="wrap" style="max-width:none">
-  <a href="#home" data-v="home" class="hm">홈</a>
-  <a href="#bearing" data-v="bearing">베어링</a>
-  <a href="#snapring" data-v="snapring">스냅링</a>
-  <a href="#key" data-v="key">키·키홈</a>
-  <a href="#shaft" data-v="shaft">연마봉</a>
-  <a href="#bolt" data-v="bolt">볼트·너트</a>
-  <a href="#motor" data-v="motor">모터용량계산</a>
-</div></nav>
+<nav class="topnav" aria-label="자료 선택"><div class="wrap" style="max-width:none" id="tnav"></div></nav>
+<script>
+{const I=ITEMS,C=CATS,ic=k=>`<span class="d"><svg aria-hidden="true"><use href="#i-${k}"/></svg></span>`;
+let h=`<a href="#home" data-v="home" style="--c:${I.home.c}">${ic('home')}홈</a>`,last='';
+for(const k in I){if(k==='home')continue;const it=I[k];if(it.cat!==last){last=it.cat;h+=`<span class="ng" style="--gc:${C[last][1]}">${C[last][0]}</span>`}
+h+=`<a href="#${k}" data-v="${k}" style="--c:${it.c}">${ic(k)}${it.n}</a>`}
+document.getElementById('tnav').innerHTML=h}
+</script>
 
 <style>
-.home .wrap{display:grid;gap:18px}
-.home .lead{margin:0;font-size:17px;color:var(--mute);max-width:62ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.tile{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none;min-height:240px;transition:border-color .15s,transform .15s}
-a.tile:hover{border-color:var(--cob);transform:translateY(-2px)}
-.tile .ico{height:96px;background:var(--pale);border-radius:8px;display:grid;place-items:center}
-.tile .ico svg{height:80px;width:auto}
-.tile h2{margin:0;font-size:22px;line-height:1.15}
-.tile p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.tile .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
-.tile .go{color:var(--acc);font-weight:600}
-.tile.soon{opacity:.55;border-style:dashed}
-.ico .s1{fill:none;stroke:var(--ink);stroke-width:3}.ico .s2{fill:var(--sel);stroke:var(--ink);stroke-width:2.5}.ico .s3{fill:var(--cob)}
+.home{--card:light-dark(#fff,#111830)}
+.hero{background:light-dark(linear-gradient(180deg,#fbf8f2,#f6f1e7),linear-gradient(180deg,#0c1224,#0a0d18));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 40px;align-items:center}
+.hero .eb{font:700 12.5px/1 Inter,sans-serif;letter-spacing:.16em;color:#ef7a12;margin:0 0 12px}
+.hero h2{margin:0;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.01em}
+.hero .lead{margin:14px 0 0;font-size:17px;color:var(--mute);max-width:44ch}
+.legend{display:grid;gap:8px;margin-top:22px;max-width:420px}
+.legend a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.legend a:hover{border-color:var(--gc);transform:translateX(3px)}
+.legend b{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;background:var(--gc);font:700 17px "Space Grotesk",sans-serif;flex:none}
+.legend span{flex:1;font-weight:700}.legend small{color:var(--mute);font-size:13.5px;font-weight:500;margin-left:6px}
+.legend i{font-style:normal;font:700 13px Inter,sans-serif;color:var(--gc);white-space:nowrap}
+#hub{width:100%;height:auto;display:block;max-height:560px}
+#hub .ln{fill:none;stroke:light-dark(#14213d,#8d9bc4);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#hub .nd{cursor:pointer}#hub .nd circle{transition:r .15s}
+#hub .nd:hover circle.o,#hub .nd:focus-visible circle.o{r:40}
+#hub .lbl{font:700 15.5px "Noto Sans KR",sans-serif;fill:var(--ink);text-anchor:middle}
+#hub .cl{font:700 17px "Noto Sans KR",sans-serif;fill:#fff;text-anchor:middle}
+#hub .cs{font:600 11px Inter,sans-serif;fill:#fff;opacity:.7;text-anchor:middle;letter-spacing:.12em}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hubw{max-width:560px;margin:0 auto;width:100%}}
+@media(max-width:520px){.hubw{display:none}}
+.boards .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
+.bcol{display:grid;gap:22px}
+.board{border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gc) 35%,var(--line));background:color-mix(in srgb,var(--gc) 5%,var(--bg))}
+.board>header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--gc);color:#fff}
+.board>header b{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif}
+.board>header h2{margin:0;font-size:20px;line-height:1.2}
+.board>header span{margin-left:auto;font-size:13.5px;opacity:.9}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:14px}
+.hcard{--c:#1f78e0;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.hcard:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 18%,transparent)}
+.hcard .ci{grid-row:span 3;width:62px;height:62px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.hcard .ci svg{width:36px;height:36px}
+.hcard h3{margin:2px 44px 0 0;font-size:19px;line-height:1.25}
+.hcard p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+.hcard .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
+.hcard .go{color:var(--c);font-weight:700;white-space:nowrap}
+.hcard .code{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.board.one .blist{grid-template-columns:1fr}
+@media(max-width:860px){.boards .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band home view" id="v-home" aria-label="자료 목록"><div class="wrap">
-  <p class="lead">보려는 자료를 고르세요. 각 규격표는 검색·필터와 치수 그림을 함께 제공합니다.</p>
-  <div class="tiles">
-    <a class="tile" href="#bearing">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="s1"/><circle cx="50" cy="50" r="20" class="s1"/><g id="bl"><circle cx="50" cy="18" r="8" class="s2"/></g><use href="#bl" transform="rotate(60 50 50)"/><use href="#bl" transform="rotate(120 50 50)"/><use href="#bl" transform="rotate(180 50 50)"/><use href="#bl" transform="rotate(240 50 50)"/><use href="#bl" transform="rotate(300 50 50)"/></svg></div>
-      <div><h2>베어링 규격표</h2><p>깊은 홈 볼 · 테이퍼 롤러 · 스러스트 볼. 치수, 정격하중, 단면도, 수명 계산</p></div>
-      <div class="meta"><span id="mB"></span><span class="go">열기 →</span></div>
-    </a>
-    <a class="tile" href="#snapring">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 12 A40 40 0 1 0 62 12" class="s1" style="stroke-width:12;stroke-linecap:butt"/><circle cx="34" cy="16" r="8" class="s2"/><circle cx="66" cy="16" r="8" class="s2"/><circle cx="34" cy="16" r="3" class="s3"/><circle cx="66" cy="16" r="3" class="s3"/></svg></div>
-      <div><h2>스냅링 규격표</h2><p>C형 멈춤링 축용·구멍용, 호칭 ø10~ø100. 링 치수와 홈 가공 치수, 베어링 번호로 찾기</p></div>
-      <div class="meta"><span id="mS"></span><span class="go">열기 →</span></div>
-    </a>
-    <a class="tile" href="#key">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 17.2 A34 34 0 1 0 62 17.2 V30 H38 Z" class="s1"/><rect x="40" y="10" width="20" height="18" class="s2"/></svg></div>
-      <div><h2>키·키홈 규격표</h2><p>평행 키 b×h, 적용 축지름, 축·허브 홈폭과 깊이(t1·t2), 끼워맞춤별 공차</p></div>
-      <div class="meta"><span id="mK"></span><span class="go">열기 →</span></div>
-    </a>
-    <a class="tile" href="#shaft">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="38" width="80" height="24" rx="2" class="s2"/><path d="M10 44h80" class="s1" style="stroke-width:1.5;opacity:.5"/><circle cx="20" cy="50" r="12" class="s1"/></svg></div>
-      <div><h2>연마봉 규격표</h2><p>연마봉 ø3~ø95 공차 f7·g6·h6·h7·h8·h9, 최대·최소 지름, H7 구멍과 틈새, 단위 중량</p></div>
-      <div class="meta"><span id="mG"></span><span class="go">열기 →</span></div>
-    </a>
-    <a class="tile" href="#motor">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="30" width="46" height="40" rx="4" class="s1"/><path d="M60 42h10v16H60M70 50h18" class="s1"/><path d="M22 30v-8h30v8M24 70v8M50 70v8" class="s1"/><circle cx="37" cy="50" r="9" class="s2"/></svg></div>
-      <div><h2>모터용량계산</h2><p>전동 운반구 구동모터 출력·토크 계산기. 주행 저항, 소요 동력, 경사각별 적재 가능 하중</p></div>
-      <div class="meta"><span id="mM"></span><span class="go">열기 →</span></div>
-    </a>
-    <a class="tile" href="#bolt">
-      <div class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 20h40v14H30zM40 34h20v50H40z" class="s1"/><path d="M40 46h20M40 56h20M40 66h20M40 76h20" class="s1" style="stroke-width:2"/></svg></div>
-      <div><h2>볼트·너트 규격표</h2><p>육각·렌치·접시머리·둥근머리 볼트 머리 치수, 너트·와셔, 탭 드릴, 볼트 구멍·카운터보어</p></div>
-      <div class="meta"><span id="mB2"></span><span class="go">열기 →</span></div>
-    </a>
+<section class="home view" id="v-home" aria-label="자료 목록">
+<div class="band hero"><div class="wrap">
+  <div>
+    <p class="eb">DESIGN REFERENCE HANDBOOK</p>
+    <h2>기구설계 참고 자료를<br>한곳에서</h2>
+    <p class="lead">규격표는 검색·필터와 치수 그림을, 계산 자료는 입력 즉시 결과와 계산식을 보여줍니다. 그림의 원이나 아래 목록에서 항목을 고르세요.</p>
+    <div class="legend">
+      <a href="#bearing" style="--gc:#1f5fd6"><b>S</b><span>규격 자료<small>부품 치수·공차 표</small></span><i>6 항목</i></a>
+      <a href="#motor" style="--gc:#ef7a12"><b>C</b><span>계산 자료<small>입력하면 바로 계산</small></span><i>2 항목</i></a>
+      <a href="#sites" style="--gc:#17a058"><b>L</b><span>참고 사이트<small>직접 추가하는 링크</small></span><i>1 항목</i></a>
+    </div>
   </div>
-</div></section>
+  <div class="hubw"><svg id="hub" viewBox="0 0 540 480" role="group" aria-label="자료 구성도"></svg></div>
+</div></div>
+<div class="band boards"><div class="wrap">
+  <div class="board" style="--gc:#1f5fd6"><header><b>S</b><h2>규격 자료</h2><span>부품 치수·공차 표</span></header><div class="blist">
+    <a class="hcard" href="#bearing" style="--c:#1f78e0"><span class="ci"><svg aria-hidden="true"><use href="#i-bearing"/></svg></span><span class="code">Br</span>
+      <h3>베어링 규격표</h3><p>깊은 홈 볼 · 테이퍼 롤러 · 스러스트 볼. 치수, 정격하중, 단면도, 수명 계산</p><div class="meta"><span id="mB"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#snapring" style="--c:#7b5cd6"><span class="ci"><svg aria-hidden="true"><use href="#i-snapring"/></svg></span><span class="code">Sr</span>
+      <h3>스냅링 규격표</h3><p>C형 멈춤링 축용·구멍용, 호칭 ø10~ø100. 링 치수와 홈 가공 치수, 베어링 번호로 찾기</p><div class="meta"><span id="mS"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#key" style="--c:#0b9fbd"><span class="ci"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span class="code">Ky</span>
+      <h3>키·키홈 규격표</h3><p>평행 키 b×h, 적용 축지름, 축·허브 홈폭과 깊이(t1·t2), 끼워맞춤별 공차</p><div class="meta"><span id="mK"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#shaft" style="--c:#3f56d4"><span class="ci"><svg aria-hidden="true"><use href="#i-shaft"/></svg></span><span class="code">Gb</span>
+      <h3>연마봉 규격표</h3><p>연마봉 ø3~ø95 공차 f7·g6·h6·h7·h8·h9, 최대·최소 지름, H7 구멍과 틈새, 단위 중량</p><div class="meta"><span id="mG"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#bolt" style="--c:#159a82"><span class="ci"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="code">Bt</span>
+      <h3>볼트·너트 규격표</h3><p>육각·렌치·접시머리·둥근머리 볼트 머리 치수, 너트·와셔, 나사 피치·정도, 탭 드릴</p><div class="meta"><span id="mB2"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#it" style="--c:#de4f93"><span class="ci"><svg aria-hidden="true"><use href="#i-it"/></svg></span><span class="code">Ft</span>
+      <h3>끼워맞춤 공차</h3><p>용도별 추천 또는 구멍·축 공차역 선택, 치수 허용차와 틈새·죔새를 그림으로 확인 (ø100 이하)</p><div class="meta"><span id="mI"></span><span class="go">열기 →</span></div></a>
+  </div></div>
+  <div class="bcol">
+  <div class="board one" style="--gc:#ef7a12"><header><b>C</b><h2>계산 자료</h2><span>입력하면 바로 계산</span></header><div class="blist">
+    <a class="hcard" href="#motor" style="--c:#f07a14"><span class="ci"><svg aria-hidden="true"><use href="#i-motor"/></svg></span><span class="code">Mt</span>
+      <h3>모터용량계산</h3><p>전동 운반구 구동모터 출력·토크. 주행 저항, 소요 동력, 경사각별 적재 하중</p><div class="meta"><span id="mM"></span><span class="go">열기 →</span></div></a>
+    <a class="hcard" href="#spring" style="--c:#e9a400"><span class="ci"><svg aria-hidden="true"><use href="#i-spring"/></svg></span><span class="code">Sp</span>
+      <h3>스프링 계산</h3><p>압축·인장 코일 스프링 상수, 하중(kg), 전단응력, 변형 한계 길이와 계산식</p><div class="meta"><span id="mSp"></span><span class="go">열기 →</span></div></a>
+  </div></div>
+  <div class="board one" style="--gc:#17a058"><header><b>L</b><h2>참고 사이트</h2><span>직접 추가하는 링크</span></header><div class="blist">
+    <a class="hcard" href="#sites" style="--c:#17a058"><span class="ci"><svg aria-hidden="true"><use href="#i-sites"/></svg></span><span class="code">Ln</span>
+      <h3>참고 사이트</h3><p>자주 보는 규격·기술자료·제조사 사이트를 직접 추가해 모아 두는 링크 모음</p><div class="meta"><span id="mS2"></span><span class="go">열기 →</span></div></a>
+  </div></div>
+  </div>
+</div></div>
+<script>
+{const I=ITEMS,cx=270,cy=228,R=74,r=34;
+const N=[['bearing',70,66,0,190],['snapring',192,50,0,172],['key',348,50,0,172],['shaft',470,66,0,190],
+['bolt',56,238,1,0],['motor',484,238,1,0],['it',96,384,3,0],['spring',444,384,3,0],['sites',270,404,2,0]];
+const rr=14;let L='',G='';
+for(const [k,x,y,t,ty] of N){let d;
+ if(t===1)d=`M${x} ${y}H${cx}`;
+ else if(t===2)d=`M${x} ${y}V${cy}`;
+ else if(t===3){const s=Math.sign(cx-x),X=cx-s*52;d=`M${x} ${y}H${X+s*rr}Q${X} ${y} ${X} ${y-rr}V${cy}`}
+ else{const s=Math.sign(cx-x),v=Math.sign(ty-y),y0=y+r+30;d=`M${x} ${y0}V${ty-v*rr}Q${x} ${ty} ${x+s*rr} ${ty}H${cx}`}
+ L+=`<path class="ln" d="${d}"/>`;
+ G+=`<a class="nd" href="#${k}" aria-label="${I[k].n}"><circle class="o" cx="${x}" cy="${y}" r="${r}" fill="${I[k].c}"/><svg x="${x-19}" y="${y-19}" width="38" height="38" style="color:#fff" aria-hidden="true"><use href="#i-${k}"/></svg><text class="lbl" x="${x}" y="${y+r+21}">${I[k].n}</text></a>`}
+const H=document.getElementById('hub');
+H.innerHTML=L+`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="#f07a14" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#f07a14"/><svg x="${cx-20}" y="${cy-52}" width="40" height="40" style="color:#fff" aria-hidden="true"><use href="#i-home"/></svg><text class="cl" x="${cx}" y="${cy+12}">설계 자료집</text><text class="cs" x="${cx}" y="${cy+32}">DESIGN REF.</text>`+G}
+</script>
+</section>
 
 <div class="view" id="v-bearing" hidden>
 
@@ -155,7 +234,7 @@ td.ser{color:var(--mute);font-size:13px}
 @media(max-width:900px){.detail{position:static}}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--pale);border-bottom:1px solid var(--line)}
 .dh h2{margin:0;font-size:32px;line-height:1.05}.dh small{display:block;font-size:13px;color:var(--mute);font-family:Inter,"Noto Sans KR",sans-serif;font-weight:400}
-.copy{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:14px}
+.copy{white-space:nowrap;flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:14px}
 .fig{position:relative;aspect-ratio:4/3;background:var(--bg)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 .specs div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -534,6 +613,15 @@ td.pf{color:var(--mute);font-weight:500}
       </tbody></table>
     </div>
     <div class="card">
+      <h3>나사의 정도 (공차 등급)</h3>
+      <table><thead><tr><th>정도</th><th>암나사 / 수나사</th><th>KS·JIS 구 등급</th><th>용도</th></tr></thead><tbody>
+        <tr><td>정밀</td><td>4H(5H) / 4h</td><td>1급</td><td>정밀 기기, 측정 기구</td></tr>
+        <tr><td>보통</td><td>6H / 6g</td><td>2급</td><td>일반 기계용 볼트·너트 (기본)</td></tr>
+        <tr><td>거친</td><td>7H / 8g</td><td>3급</td><td>열처리·도금 후 조립, 거친 사용 조건</td></tr>
+      </tbody></table>
+      <p class="note">KS B 0235 · ISO 965-1. 숫자는 공차 등급(작을수록 정밀), H·g는 기초 편차(g는 도금 여유를 위한 틈새). 도면 표기 예: M10×1.25-6H/6g. 등급을 생략하면 보통(6H/6g)으로 봅니다.</p>
+    </div>
+    <div class="card">
       <h3>표기와 규격 차이</h3>
       <table><tbody>
         <tr><td>M8</td><td>미터 보통 나사(피치 생략). 가는 나사는 M8×1</td></tr>
@@ -602,6 +690,293 @@ td.pf{color:var(--mute);font-weight:500}
       <p class="eq" style="font-size:18px">ø20 h7 (<sup>0</sup>/<sub>−0.021</sub>)</p>
       <p>공차 기호와 수치를 함께 적으면 가공·검사에서 혼동이 줄어듭니다. 연마봉을 그대로 쓸 때는 "연마봉 ø20 h7 L=500"처럼 소재 사양으로 표기합니다.</p>
     </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-it" hidden>
+<style>
+.fw .wrap{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr);gap:22px;align-items:start}
+@media(max-width:1000px){.fw .wrap{grid-template-columns:minmax(0,1fr)}}
+.fc{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.fst{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.fst:last-child{border-bottom:0}
+.fst h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.fst h3 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cob);color:#fff;font:700 13px "Space Grotesk",sans-serif}
+.drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drow input{width:120px;height:46px;padding:0 12px;font:700 20px "Space Grotesk",sans-serif;text-align:right;border:1px solid light-dark(#c9b200,#6a5d10);border-radius:8px;background:light-dark(#fffbe0,#2a260c);color:light-dark(#0a34c8,#8fa8ff)}
+.qd{min-height:36px;min-width:44px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font:600 14px "Space Grotesk",sans-serif}
+.qd[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.grp{display:grid;gap:6px}
+.grp>b{font-size:13px;display:flex;align-items:center;gap:6px}
+.grp>b::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--gc)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.pc{display:grid;gap:2px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:6px;background:var(--bg);cursor:pointer;min-height:52px}
+.pc b{font:700 16px "Space Grotesk",sans-serif}.pc span{font-size:12.5px;color:var(--mute);line-height:1.3}
+.pc[aria-pressed=true]{background:light-dark(#eef2ff,#16204a);border-color:var(--cob);border-left-color:var(--gc);box-shadow:0 0 0 1px var(--cob)}
+.pick{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 10px;align-items:center}
+.pick>span{font-size:13px;color:var(--mute);font-weight:600}
+.pick .row{display:flex;flex-wrap:wrap;gap:5px}
+.lt{min-height:36px;min-width:40px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font:600 15px "Space Grotesk",sans-serif}
+.lt[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.lt:disabled{opacity:.3;cursor:not-allowed}
+.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--pale);border-bottom:1px solid var(--line)}
+.rh b{font:700 clamp(30px,3.8vw,40px)/1 "Space Grotesk",sans-serif}
+.ftype{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:#fff}
+.ftype.c{background:#0f9d58}.ftype.t{background:#c88a00}.ftype.i{background:#c8102e}
+.sgh{grid-column:1/-1;padding:8px 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);border-left:4px solid var(--gc);background:var(--pale)}
+.rd{margin:0;padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.fh{margin:0;padding:10px 16px 0;font-size:14px;font-weight:700}
+#fsv .zb{stroke:var(--ink);stroke-width:1.3}
+#fsv .zh{fill:light-dark(rgba(18,64,224,.2),rgba(125,151,255,.32))}
+#fsv .zs{fill:light-dark(rgba(232,89,12,.22),rgba(255,154,90,.32))}
+#fsv .z0{stroke:var(--ink);stroke-width:1.8}
+#fsv .ax{stroke:var(--line)}#fsv .tk{fill:var(--mute);font:11.5px "Space Grotesk",sans-serif}
+#fsv .gd{stroke:var(--mute);stroke-width:.8;stroke-dasharray:4 3}
+#fsv .cA{stroke:#0f9d58;stroke-width:1.6}#fsv .iA{stroke:#c8102e;stroke-width:1.6}
+#fsv .cT{fill:light-dark(#0b7a43,#5fd38a);font:600 13px Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#fsv .iT{fill:light-dark(#b00d27,#ff7a8a);font:600 13px Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#fsv .bl{font:700 14px Inter,"Noto Sans KR",sans-serif;fill:var(--ink)}
+#fas .hub{fill:url(#fht)}#fas .sh{fill:light-dark(#c9ccd6,#5a6080)}
+#fas .gap{fill:light-dark(#e7f7ee,#123a24)}#fas .ovl{fill:light-dark(rgba(200,16,46,.55),rgba(255,90,110,.6))}
+#fas .unk{fill:light-dark(rgba(200,138,0,.45),rgba(255,190,60,.45))}
+#fas .bl{font:700 13px Inter,"Noto Sans KR",sans-serif;fill:var(--ink)}
+</style>
+<section class="band fw"><div class="wrap">
+  <div class="fc">
+    <div class="fst"><h3><i>1</i>기준 치수 d (mm)</h3>
+      <div class="drow"><input id="f_d" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" aria-label="기준 치수"><span class="note" style="margin:0">0 초과 100 이하</span></div>
+      <div class="drow" id="fqd"></div>
+    </div>
+    <div class="fst"><h3><i>2</i>용도로 고르기</h3><div id="fpre" style="display:grid;gap:12px"></div></div>
+    <div class="fst"><h3><i>3</i>직접 고르기 (구멍 · 축)</h3>
+      <div class="pick"><span>구멍</span><div class="row" id="fhl"></div><span>등급</span><div class="row" id="fhg"></div></div>
+      <div class="pick" style="margin-top:6px"><span>축</span><div class="row" id="fsl"></div><span>등급</span><div class="row" id="fsg"></div></div>
+      <p class="note" style="margin:0">규격 계산식이 정해진 조합만 고를 수 있습니다 (흐린 버튼은 선택 불가).</p>
+    </div>
+  </div>
+  <div class="fc" aria-live="polite">
+    <div class="rh"><b id="fname"></b><span class="ftype" id="ftype"></span><button class="copy" id="fcp" type="button">결과 복사</button></div>
+    <p class="rd" id="fdesc"></p>
+    <h4 class="fh">공차역 그림 (굵은 가로선 = 기준 치수, 세로 눈금 µm)</h4>
+    <div class="fig" style="aspect-ratio:560/350"><svg id="fsv" class="dw" viewBox="0 0 560 350" role="img" aria-label="구멍과 축의 공차역 그림"></svg></div>
+    <h4 class="fh">구멍 · 축 부품도 (각각의 치수와 공차)</h4>
+    <div class="fig" style="aspect-ratio:560/240"><svg id="fas" class="dw" viewBox="0 0 560 240" role="img" aria-label="구멍과 축 부품도"></svg></div>
+    <div class="specs" id="fsp"></div>
+  </div>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>끼워맞춤 종류</h3>
+      <table><tbody>
+        <tr><td style="color:#0f9d58">헐거운</td><td>항상 틈새. 회전·미끄럼 축, 손으로 조립·분해</td></tr>
+        <tr><td style="color:#c88a00">중간</td><td>틈새 또는 죔새. 가볍게 두드리거나 프레스로 조립, 위치결정·고정</td></tr>
+        <tr><td style="color:#c8102e">억지</td><td>항상 죔새. 프레스 압입·열박음, 분해 곤란, 토크 전달</td></tr>
+      </tbody></table>
+      <p class="note">구멍 기준식(H 구멍에 축을 맞춤)이 가공·검사가 쉬워 일반적으로 쓰입니다. 연마봉처럼 축 지름이 정해진 경우에는 축 기준식(h 축에 F·D 등 구멍을 맞춤)을 씁니다.</p>
+    </div>
+    <div class="card">
+      <h3>IT 등급별 주 용도</h3>
+      <table><tbody>
+        <tr><td>IT5~IT7</td><td>베어링 끼워맞춤, 정밀 위치결정 (축 IT6 · 구멍 IT7 기본)</td></tr>
+        <tr><td>IT8~IT11</td><td>일반 기계 부품 끼워맞춤, 키홈 폭(IT9)</td></tr>
+        <tr><td>IT12 이상</td><td>끼워맞춤이 없는 외형 치수, 판금·주조</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>가공 방법별 얻을 수 있는 등급 (참고)</h3>
+      <table><tbody>
+        <tr><td>연삭</td><td>IT5 ~ IT7</td></tr>
+        <tr><td>리머 · 정밀 보링</td><td>IT6 ~ IT9</td></tr>
+        <tr><td>선삭 · 보링</td><td>IT7 ~ IT11</td></tr>
+        <tr><td>밀링</td><td>IT8 ~ IT11</td></tr>
+        <tr><td>드릴</td><td>IT10 ~ IT13</td></tr>
+      </tbody></table>
+      <p class="note">현장 기준값이며 장비·소재에 따라 다릅니다.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-sites" hidden>
+<style>
+.sw .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.sw .wrap{grid-template-columns:minmax(0,1fr)}}
+.sfm{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px;display:grid;gap:12px;position:sticky;top:62px}
+@media(max-width:900px){.sfm{position:static}}
+.sfm h3{margin:0;font-size:18px}
+.sfm label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.sfm input,.sfm textarea{width:100%;min-height:46px;padding:8px 12px;font:16px Inter,"Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sfm input:focus,.sfm textarea:focus{border-color:var(--cob)}
+.sfm textarea{min-height:70px;resize:vertical}
+.sbt{display:flex;gap:8px;flex-wrap:wrap}
+.sbt button{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.sbt .pri{background:var(--cob);border-color:var(--cob);color:#fff;flex:1}
+.smsg{font-size:13.5px;min-height:18px;margin:0;color:light-dark(#0b7a43,#5fd38a)}.smsg.err{color:light-dark(#b00d27,#ff7a8a)}
+.stool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.stool input{flex:1 1 240px;height:48px;padding:0 14px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.scat{margin:0 0 26px}
+.scat h3{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.scat h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--cc)}
+.scat h3 span{font:600 14px "Space Grotesk",sans-serif;color:var(--mute);background:var(--pale);padding:2px 9px;border-radius:999px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.sc{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:18px;border:1px solid var(--line);border-top:5px solid var(--cc);border-radius:12px;background:var(--bg);min-height:190px;transition:transform .15s,box-shadow .15s}
+.sc:hover{transform:translateY(-2px);box-shadow:0 8px 22px light-dark(rgba(18,40,120,.12),rgba(0,0,0,.4))}
+.sc .top{display:flex;align-items:center;gap:14px}
+.sc .av{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:700 26px "Space Grotesk","Noto Sans KR",sans-serif;color:#fff;background:var(--cc)}
+.sc .nm{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
+.sc .dm{font:14px "Space Grotesk",sans-serif;color:var(--mute);overflow-wrap:anywhere}
+.sc .mm{font-size:15px;line-height:1.5;color:var(--ink);opacity:.85}
+.sc .go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:8px;background:var(--cc);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.sc .go:hover{filter:brightness(1.08)}
+.sc .ed{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.sc .ed button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;color:var(--mute);font-size:15px;display:grid;place-items:center}
+.sc .ed button:hover{color:var(--ink);border-color:var(--ink)}
+.sc .ed button.sure{width:auto;padding:0 8px;color:#fff;background:#c8102e;border-color:#c8102e;font-size:12.5px}
+.sc .top{padding-right:76px}
+.sadd{display:grid;place-items:center;gap:6px;min-height:190px;border:2px dashed var(--line);border-radius:12px;background:transparent;cursor:pointer;color:var(--mute);font-size:16px;font-weight:600}
+.sadd b{font-size:40px;line-height:1;color:var(--cob);font-weight:400}
+.sadd:hover{border-color:var(--cob);color:var(--acc)}
+.sempty{display:grid;place-items:center;gap:10px;padding:56px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.sempty b{font-size:22px;color:var(--ink)}
+.sempty button{min-height:48px;padding:0 22px;border-radius:8px;border:0;background:var(--cob);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.sx{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px}
+.sx summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px}
+.sx textarea{width:100%;min-height:120px;margin-top:8px;padding:8px;font:12.5px "Space Grotesk",monospace;border:1px solid var(--line);border-radius:6px;background:var(--pale);color:var(--ink)}
+</style>
+<section class="band sw"><div class="wrap">
+  <form class="sfm" id="sform" autocomplete="off">
+    <h3 id="sft">사이트 추가</h3>
+    <label>이름<input id="s_n" required placeholder="예: 미스미 기술자료"></label>
+    <label>주소 (URL)<input id="s_u" required inputmode="url" placeholder="예: www.example.com"></label>
+    <label>분류<input id="s_c" list="s_cl" placeholder="예: 부품 제조사"><datalist id="s_cl"></datalist></label>
+    <label>메모 (선택)<textarea id="s_m" placeholder="무엇을 찾을 때 쓰는지"></textarea></label>
+    <div class="sbt"><button class="pri" type="submit" id="s_ok">추가</button><button type="button" id="s_cancel" hidden>취소</button></div>
+    <p class="smsg" id="s_msg" aria-live="polite"></p>
+    <p class="note" style="margin:0">추가·수정한 목록은 이 브라우저에 저장됩니다. 다른 PC로 옮기려면 아래 "내보내기 · 가져오기"를 쓰세요.</p>
+  </form>
+  <div>
+    <div class="stool"><input id="s_q" type="search" placeholder="이름·주소·메모 검색" aria-label="사이트 검색"><div class="chips" id="s_cat"></div></div>
+    <div id="s_list"></div>
+    <details class="sx"><summary>내보내기 · 가져오기</summary>
+      <p class="note">아래 내용을 복사해 두면 다른 PC에서 "가져오기"로 같은 목록을 만들 수 있습니다. 가져오면 지금 목록이 이 내용으로 바뀝니다.</p>
+      <textarea id="s_json" spellcheck="false" aria-label="사이트 목록 데이터"></textarea>
+      <div class="sbt" style="margin-top:8px"><button type="button" id="s_copy">복사</button><button type="button" id="s_imp">가져오기</button></div>
+      <p class="smsg" id="s_xmsg" aria-live="polite"></p>
+    </details>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="v-spring" hidden>
+<style>
+.spw .wrap{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:1000px){.spw .wrap{grid-template-columns:minmax(0,1fr)}}
+.spl{display:grid;gap:16px}
+.spc{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.spc>h3{margin:0;padding:12px 16px;font-size:16px;background:var(--pale);border-bottom:1px solid var(--line)}
+.spin label{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.spin label i{font-style:normal;font-family:"Space Grotesk",sans-serif;color:var(--mute);margin-left:4px}
+.spin label em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.spin input,.spin select{width:100%;height:40px;padding:0 10px;font:600 16px "Space Grotesk",sans-serif;text-align:right;border:1px solid light-dark(#c9b200,#6a5d10);border-radius:6px;background:light-dark(#fffbe0,#2a260c);color:light-dark(#0a34c8,#8fa8ff)}
+.spin select{text-align:left;font:500 14px Inter,"Noto Sans KR",sans-serif}
+.spin label.sel{grid-template-columns:minmax(0,1fr) 172px}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
+.use label{display:grid;gap:6px;padding:12px;border-radius:8px;border:2px solid var(--uc);font-size:13px;font-weight:700;color:var(--uc)}
+.use label span{font-weight:500;color:var(--mute);font-size:12px}
+.use input{height:46px;padding:0 10px;font:700 20px "Space Grotesk",sans-serif;text-align:right;border:1px solid light-dark(#c9b200,#6a5d10);border-radius:6px;background:light-dark(#fffbe0,#2a260c);color:var(--ink)}
+.spk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px}
+.spk div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.spk div.main{background:var(--cob);border-color:var(--cob);color:#fff}
+.spk div.lim{border:2px solid #c8102e}
+.spk span{display:block;font-size:12.5px;color:var(--mute)}.spk .main span{color:#fff;opacity:.85}
+.spk b{font:700 clamp(20px,2.4vw,25px)/1.15 "Space Grotesk",sans-serif;color:light-dark(#0a34c8,#8fa8ff)}.spk .main b{color:#fff}.spk .lim b{color:light-dark(#b00d27,#ff7a8a)}
+.spk small{font-size:12px;color:var(--mute);margin-left:3px}.spk .main small{color:#fff;opacity:.85}
+@media(max-width:600px){.spk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cmp th{position:static;background:var(--pale);font-size:13px}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--mute);font-weight:500}
+.cmp th.h1{color:#1240e0}.cmp th.h2{color:#e8590c}
+.cmp td{font:700 17px "Space Grotesk",sans-serif}
+.cmp td.ok{color:light-dark(#0b7a43,#5fd38a);font:700 14px Inter,"Noto Sans KR",sans-serif}
+.cmp td.wn{color:light-dark(#8a5d00,#ffd166);font:700 14px Inter,"Noto Sans KR",sans-serif;white-space:normal}
+.cmp td.ng{color:light-dark(#b00d27,#ff7a8a);font:700 14px Inter,"Noto Sans KR",sans-serif;white-space:normal}
+.fm{width:100%;border-collapse:collapse;font-size:14px}
+.fm th,.fm td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal}
+.fm th{position:static;background:var(--pale);font-size:12.5px;color:var(--mute);font-weight:600}
+.fm td:first-child{font-weight:600;color:var(--ink);font-family:inherit;white-space:nowrap}
+.fm td.f{font:600 15px "Space Grotesk","Noto Sans KR",sans-serif;color:var(--ink);white-space:nowrap}
+.fm td.s{font:13px "Space Grotesk",sans-serif;color:var(--mute)}
+.fm td.r{font:700 15px "Space Grotesk",sans-serif;color:light-dark(#0a34c8,#8fa8ff);text-align:right;white-space:nowrap}
+#ssv2 .coil{fill:none;stroke:light-dark(#4a5470,#a9b3cf);stroke-linecap:round;stroke-linejoin:round}
+#ssv2 .plate{fill:light-dark(#c9ccd6,#3a4160);stroke:var(--ink);stroke-width:1.2}
+#ssv2 .ld{stroke-width:2.4}
+#ssv2 .lim{stroke:#c8102e;stroke-width:1.6;stroke-dasharray:7 4}
+#ssv2 .lt{font:700 13.5px Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.pch{position:relative;height:340px}.pch svg{position:absolute;inset:0;width:100%;height:100%}
+.pch .ax{stroke:var(--line)}.pch .tk{fill:var(--mute);font:12px "Space Grotesk",Inter,sans-serif}
+.pch .ttl{fill:var(--mute);font:600 12.5px Inter,"Noto Sans KR",sans-serif}
+.pch .ln{fill:none;stroke:var(--ink);stroke-width:2.6}
+.pch .bad{fill:light-dark(rgba(200,16,46,.08),rgba(255,90,110,.12))}
+.pch .lm{stroke:#c8102e;stroke-width:1.6;stroke-dasharray:6 4}
+.pch .pl{font:700 13px "Space Grotesk",Inter,"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+</style>
+<section class="band ctl" aria-label="스프링 종류"><div class="wrap"><div class="chips" id="spk_t" role="group" aria-label="스프링 종류"></div></div></section>
+<section class="band spw"><div class="wrap">
+  <div class="spl">
+    <div class="spc">
+      <h3>스프링 사양 <span style="font-weight:400;font-size:13px;color:var(--mute)">· 노란 칸 입력</span></h3>
+      <div class="spin" id="spin"></div>
+      <p class="note" style="padding:0 16px 12px">인장강도 σB는 선경에 따라 크게 달라집니다(가는 선일수록 높음). 재료를 고르면 대표값이 들어가니, 정확한 값은 소재 규격이나 성적서로 확인해 넣으세요. 하중 단위 kg = kgf (1 kg = 9.807 N).</p>
+    </div>
+    <div class="spc">
+      <h3 id="use_t">사용 길이 비교</h3>
+      <div class="use" id="use"></div>
+      <p class="note" style="padding:0 16px 12px" id="use_n"></p>
+    </div>
+  </div>
+  <div class="spc" aria-live="polite">
+    <h3 id="sp_title">계산 결과</h3>
+    <div class="spk" id="sp_k"></div>
+    <div class="scroll"><table class="cmp" id="sp_cmp"></table></div>
+    <div class="fig" style="aspect-ratio:560/360"><svg id="ssv2" class="dw" viewBox="0 0 560 360" role="img" aria-label="스프링 자유 상태와 사용 상태 비교"></svg></div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:1240px;margin:0 auto">
+  <div class="spc"><h3 id="pch_t">길이에 따른 하중 P (kg)</h3>
+    <div style="padding:12px 16px"><div class="pch"><svg id="sp_ch" role="img" aria-label="길이에 따른 하중 그래프"></svg></div>
+    <p class="lg"><span><i style="background:var(--ink)"></i>하중 P</span><span><i style="background:#1240e0"></i>H1</span><span><i style="background:#e8590c"></i>H2</span><span><i style="border-top:2px dashed #c8102e;height:0"></i>변형 시작 한계 (허용 응력)</span></p></div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:1240px;margin:0 auto">
+  <div class="spc"><h3>계산식 (H1 기준, 현재 입력값 대입)</h3>
+    <div class="scroll"><table class="fm"><thead><tr><th>항목</th><th>계산식</th><th>대입</th><th style="text-align:right">결과</th></tr></thead><tbody id="sp_fm"></tbody></table></div>
+  </div>
+</div></section>
+<section class="band ref"><div class="wrap">
+  <h2>설계 참고</h2>
+  <div class="grid">
+    <div class="card"><h3>기호</h3><table><tbody>
+      <tr><td>d</td><td>선경 (재료 지름)</td></tr><tr><td>D</td><td>코일 평균 지름 = 바깥지름 − d</td></tr><tr><td>Na</td><td>유효 감김수</td></tr>
+      <tr><td>G</td><td>가로 탄성계수 (N/mm²)</td></tr><tr><td>C · K</td><td>스프링 지수 D/d · 와알 응력 수정계수</td></tr><tr><td>Pi</td><td>인장 스프링 초기 장력 (kg)</td></tr>
+      <tr><td>Hf · H (인장)</td><td>양쪽 훅 안쪽(선경 내측) 사이 거리</td></tr>
+      <tr><td>H 한계</td><td>수정 전단응력이 허용 응력 τa에 닿는 길이 — 이보다 더 늘이면(압축은 더 누르면) 영구 변형이 시작될 수 있음</td></tr>
+    </tbody></table></div>
+    <div class="card"><h3>설계 권장 범위</h3><table><tbody>
+      <tr><td>스프링 지수 C</td><td>4 ~ 15 (가공·성능 무난: 6 ~ 10)</td></tr>
+      <tr><td>유효 감김수 Na</td><td>3 이상</td></tr>
+      <tr><td>압축 사용 처짐</td><td>밀착까지 처짐의 80 % 이하</td></tr>
+      <tr><td>좌굴 (압축)</td><td>Hf / D ≤ 약 4</td></tr>
+      <tr><td>인장 초기 장력</td><td>초기 응력 τi ≈ 40 ~ 160 N/mm²</td></tr>
+    </tbody></table></div>
+    <div class="card"><h3>허용 응력 (정하중, 참고)</h3><table><tbody>
+      <tr><td>압축 스프링</td><td>τa ≈ 0.5 σB</td></tr>
+      <tr><td>인장 스프링</td><td>τa ≈ 0.4 σB (몸체). 훅 부분은 응력 집중이 커서 더 낮게</td></tr>
+      <tr><td>반복 하중</td><td>피로 검토 필요 — 위 값보다 낮게 잡음</td></tr>
+    </tbody></table><p class="note">JIS B 2704 · KS B 2406 계열의 일반 설계 방법을 따른 간이 계산입니다. 중요 부품은 규격 원문과 스프링 제조사 검토를 거치세요.</p></div>
   </div>
 </div></section>
 </div>
@@ -889,12 +1264,14 @@ $('stb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 $('scp').addEventListener('click',async()=>{const r=cur();const t=`C형 멈춤링 ${r.k==='sh'?'축용':'구멍용'} ${r.d1}: 홈지름 ø${r.d2}, 홈폭 ${r.m}, 홈깊이 ${fx(r.h)}, n≥${r.n}, 링두께 ${r.t}`;try{await navigator.clipboard.writeText(t);$('scp').textContent='복사됨'}catch(e){$('scp').textContent='복사 불가'}setTimeout(()=>$('scp').textContent='홈 치수 복사',1400)});
 all();
 // 화면 전환 (#home, #bearing, #snapring)
-const V={home:['설계 자료집','기구설계용 표준 부품 규격 모음 · 단위 mm'],bearing:['베어링 규격표','ISO 15 · ISO 355 · ISO 104 기준 주요 치수 · 단위 mm / kN'],snapring:['스냅링 규격표','JIS B 2804:2010 · KS B 1336 C형 멈춤링 ø10~ø100 · 단위 mm'],key:['키·키홈 규격표','JIS B 1301:1996 · KS B 1311 평행 키 · 축지름 ø6~ø110 · 단위 mm'],motor:['모터용량계산','전동 운반구 구동모터 파워 계산기 · 노란 칸 입력 → 자동 계산'],bolt:['볼트·너트 규격표','육각 ISO 4017 · 렌치 ISO 4762 · 접시 ISO 10642 · 둥근머리 ISO 7380/7045 · 단위 mm'],shaft:['연마봉 규격표','KS B 0401 · ISO 286 축 공차 · ø100 미만 · 단위 mm']};
+const V={home:['설계 자료집','기구설계용 표준 부품 규격 모음 · 단위 mm'],bearing:['베어링 규격표','ISO 15 · ISO 355 · ISO 104 기준 주요 치수 · 단위 mm / kN'],snapring:['스냅링 규격표','JIS B 2804:2010 · KS B 1336 C형 멈춤링 ø10~ø100 · 단위 mm'],key:['키·키홈 규격표','JIS B 1301:1996 · KS B 1311 평행 키 · 축지름 ø6~ø110 · 단위 mm'],motor:['모터용량계산','전동 운반구 구동모터 파워 계산기 · 노란 칸 입력 → 자동 계산'],bolt:['볼트·너트 규격표','육각 ISO 4017 · 렌치 ISO 4762 · 접시 ISO 10642 · 둥근머리 ISO 7380/7045 · 단위 mm'],shaft:['연마봉 규격표','KS B 0401 · ISO 286 축 공차 · ø100 미만 · 단위 mm'],it:['끼워맞춤 공차','KS B 0401 · ISO 286 · 구멍·축 공차역 선택 · 기준 치수 100 mm 이하'],sites:['참고 사이트','설계 참고 링크 모음 · 직접 추가·수정 가능 (이 브라우저에 저장)'],spring:['스프링 계산','압축 · 인장 코일 스프링 · JIS B 2704 · KS B 2406 계열 계산식 · 노란 칸 입력']};
 $('mB').textContent=`${(window.BRG||[]).length}종`;
 function route(){
   const h=location.hash.slice(1),v=V[h]?h:'home';
   for(const el of document.querySelectorAll('.view'))el.hidden=el.id!=='v-'+v;
   $('ht').textContent=V[v][0];$('hp').textContent=V[v][1];
+  {const it=(window.ITEMS||{})[v]||{},ct=(window.CATS||{})[it.cat];const hi=$('hic');if(hi){hi.style.setProperty('--ic',v==='home'?'#f07a14':it.c);hi.innerHTML=`<svg aria-hidden="true"><use href="#i-${v}"/></svg>`}
+   const hc=$('hcat');if(hc){hc.hidden=!ct;if(ct){hc.textContent=ct[0];hc.style.setProperty('--hc',ct[1])}}}
   $('hm').hidden=$('hs').hidden=v==='home';
   for(const l of document.querySelectorAll('.topnav a')){const on=l.dataset.v===v;if(on)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');if(on)l.scrollIntoView({block:'nearest',inline:'nearest'})}
   document.title=v==='home'?'설계 자료집':V[v][0]+' · 설계 자료집';
@@ -1119,8 +1496,10 @@ const SW={2:[2.1,0.9,0.5,4.4],2.5:[2.6,1,0.6,5.2],3:[3.1,1.1,0.7,5.9],4:[4.1,1.4
 // 나일론 너트 DIN 985 (ISO 10511, 국내 일반 유통): 맞변 s, 전체 높이 h, 금속부(렌치 걸림) 높이 m min, 대각 e / ISO 7040 높은형 h
 const NY={3:[5.5,4,2.4,6.01,4.5],4:[7,5,2.9,7.66,6],5:[8,5,3.2,8.79,6.8],6:[10,6,4,11.05,8],8:[13,8,5.5,14.38,9.5],10:[17,10,6.5,18.9,11.9],12:[19,12,8,21.1,14.9],14:[22,14,9.5,24.49,17],16:[24,16,10.5,26.75,19.1],18:[27,18.5,13,29.56,null],20:[30,20,14,32.95,22.8],22:[32,22,15,35.03,null],24:[36,24,15,39.55,27.1],27:[41,27,17,45.2,null],30:[46,30,19,50.85,32.6]};
 const JE={6:11.5,8:15,10:19.6,12:21.9,14:25.4,16:27.7,18:31.2,20:34.6,22:37,24:41.6,27:47.3,30:53.1};
-const BR=BD.split('|').map(r=>{const a=r.split(',');const n=i=>a[i]===''?null:+a[i];const d=+a[0],P=+a[1];return{d,P,fine:a[2],tap:n(3),s:n(4),k:n(5),m:n(6),dk:n(7),key:n(8),hf:n(9),hm:n(10),hc:n(11),cd:n(12),cD:n(13),cH:n(14),wd1:n(15),wd2:n(16),wh:n(17),e:E[d],t:ST[d],jm:JM[d],jm3:JM3[d],js:JIS[d]||+a[4],je:JE[d]||E[d],sw:SW[d],ny:NY[d],cs:CS[d],bt:BT[d],pn:PN[d],D1:d-1.0825*P,As:0.7854*Math.pow(d-0.9382*P,2),n:'M'+d}});
-const TB={hex:'육각볼트',shcs:'렌치볼트',cs:'접시머리 렌치볼트',bt:'둥근머리 렌치볼트 (버튼)',pan:'둥근머리 작은나사 (+, 마루)',nut:'일반 너트',ny:'나일론 너트',pw:'평와셔',sw:'스프링와셔',thread:'나사·탭 드릴',hole:'볼트 구멍·카운터보어'};
+const BR=BD.split('|').map(r=>{const a=r.split(',');const n=i=>a[i]===''?null:+a[i];const d=+a[0],P=+a[1];return{d,P,fine:a[2],tap:n(3),s:n(4),k:n(5),m:n(6),dk:n(7),key:n(8),hf:n(9),hm:n(10),hc:n(11),cd:n(12),cD:n(13),cH:n(14),wd1:n(15),wd2:n(16),wh:n(17),e:E[d],t:ST[d],jm:JM[d],jm3:JM3[d],js:JIS[d]||+a[4],je:JE[d]||E[d],sw:SW[d],ny:NY[d],cs:CS[d],bt:BT[d],pn:PN[d],D1:d-1.082532*P,As:0.7854*Math.pow(d-0.9382*P,2),n:'M'+d}});
+// 가는 나사 피치 ISO 261 · KS B 0204 (1순위 지름)
+const FP={1.6:[0.2],2:[0.25],2.5:[0.35],3:[0.35],4:[0.5],5:[0.5],6:[0.75],8:[1,0.75],10:[1.25,1,0.75],12:[1.5,1.25,1],14:[1.5,1.25,1],16:[1.5,1],18:[2,1.5,1],20:[2,1.5,1],22:[2,1.5,1],24:[2,1.5,1],27:[2,1.5,1],30:[3,2,1.5,1]};
+const TB={hex:'육각볼트',shcs:'렌치볼트',cs:'접시머리 렌치볼트',bt:'둥근머리 렌치볼트 (버튼)',pan:'둥근머리 작은나사 (+, 마루)',nut:'일반 너트',ny:'나일론 너트',pw:'평와셔',sw:'스프링와셔',thread:'나사·탭 드릴',pitch:'나사 피치·정도',hole:'볼트 구멍·카운터보어'};
 const HAS={ny:r=>!!r.ny,sw:r=>!!r.sw,cs:r=>!!r.cs,bt:r=>!!r.bt,pan:r=>!!r.pn};
 const f1=v=>Number.isInteger(+v)?(+v).toFixed(1):String(v),ff=t=>t==='-'?'—':t.split(' / ').map(f1).join(' / '),f=v=>v==null?'—':String(+(+v).toFixed(2));
 const DEF={
@@ -1133,6 +1512,7 @@ const DEF={
  ny:{c:['호칭','피치 P','맞변 s','전체 높이 h','금속부 높이 m (min)','대각 e','ISO 7040 h (높은형)'],v:r=>[f1(r.P),`<b>${r.ny[0]}</b>`,`<b>${r.ny[1]}</b>`,r.ny[2],r.ny[3],r.ny[4]!=null?`<span class="g">${r.ny[4]}</span>`:'—'],n:'나일론 너트(나일론 인서트 록 너트) DIN 985 · ISO 10511 — 국내 일반 유통품. 맞변 s는 M10 17, M12 19 (KS·JIS와 같음). 금속부 높이 m은 스패너가 걸리는 육각부 최소 높이. ISO 7040은 높은형(맞변 M10 16, M12 18)으로 회색 비교값. 나일론은 재사용 시 풀림 방지력이 떨어지고 약 120 °C 이상에서는 사용 불가.'},
  pw:{c:['호칭','안지름 d1','바깥지름 d2','두께 h','볼트 구멍 (중간)'],v:r=>[`<b>${r.wd1}</b>`,`<b>${r.wd2}</b>`,`<b>${r.wh}</b>`,r.hm],n:'평와셔 ISO 7089 (보통형, JIS B 1256 · KS B 1326 대응). 렌치볼트 카운터보어 안에 와셔를 넣을 때는 카운터보어 지름이 d2보다 커야 함.'},
  sw:{c:['호칭','안지름 d','폭 b','두께 t','바깥지름 D (최대)'],v:r=>[`<b>${r.sw[0]}</b>`,r.sw[1],`<b>${r.sw[2]}</b>`,`<b>${r.sw[3]}</b>`],n:'스프링와셔(스프링 와셔) KS B 1324 · JIS B 1251 일반용(2호), M2~M30. b·t는 단면 최소 치수. 렌치볼트용 카운터보어 깊이는 스프링와셔 두께만큼 더 깊게.'},
+ pitch:{c:['호칭','보통 나사 P','가는 나사 P (ISO 261)','유효지름 d2 (보통)','암나사 안지름 D1 (보통)','가는 나사 탭 드릴'],v:r=>[`<b>${f1(r.P)}</b>`,FP[r.d]?FP[r.d].map(p=>`<b>${f1(p)}</b>`).join(' · '):'—',(r.d-0.649519*r.P).toFixed(3),(r.d-1.082532*r.P).toFixed(3),FP[r.d]?FP[r.d].map(p=>f1(+(r.d-p).toFixed(2))).join(' · '):'—'],n:'미터 보통 나사 · 가는 나사 피치 (KS B 0201 · 0204, ISO 261). 가는 나사는 같은 지름에서 피치가 작아 풀림에 강하고 얇은 벽·미세 조정에 쓰입니다. 표기: 보통 나사 M10, 가는 나사 M10×1.25. 오른쪽에서 피치를 골라 기본 치수와 나사산 모양을 확인하세요.'},
  thread:{c:['호칭','피치 P (보통)','가는 나사 피치','탭 드릴 ø','암나사 안지름 D1','유효단면적 As (mm²)'],v:r=>[f1(r.P),ff(r.fine),`<b>${f1(r.tap)}</b>`,r.D1.toFixed(3),r.As.toFixed(1)],n:'KS B 0201 / JIS B 0205 미터 나사. 탭 드릴 = d − P (보통 나사). D1 = d − 1.0825P, As = π/4 × (d − 0.9382P)² 계산값.'},
  hole:{c:['호칭','정밀 (fine)','중간 (medium)','거친 (coarse)','카운터보어 d1','D′','H′'],v:r=>[r.hf,`<b>${r.hm}</b>`,r.hc,f(r.cd),f(r.cD),f(r.cH)],n:'볼트 구멍 지름 JIS B 1001 / ISO 273. 카운터보어는 렌치볼트용 참고 치수 (M2.5 이하는 표준값 없음).'}};
 const $=id=>document.getElementById(id);
@@ -1234,7 +1614,26 @@ function drawHole(r){
     g+=tx(cx,18,'탭 구멍 (깊이 비례 아님)','cap');}
   return g;
 }
-function draw(r){const g=DEFS+((st.t==='thread'||st.t==='hole')?drawHole(r):drawHead(r));$('bsv').innerHTML=window.NUM?NUM(g):g}
+function drawPitch(r){
+  const P=st.p&&[r.P,...(FP[r.d]||[])].includes(st.p)?st.p:r.P,H=0.866025*P,k=96/P,x0=70,yC=110,dep=0.54127*P*k,yR=yC+dep,yP=yC+0.32476*P*k,yB=280,n=4;
+  let g='',pts=[];const cf=P*k/8,fl=0.3125*P*k,rf=P*k/4;
+  for(let i=0;i<n;i++){const x=x0+i*P*k;pts.push([x,yC],[x+cf,yC],[x+cf+fl,yR],[x+cf+fl+rf,yR],[x+P*k,yC])}
+  const xe=x0+n*P*k;
+  g+=`<path d="M${x0} ${yB}L${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}L${xe} ${yB}Z" fill="url(#bht)"/><path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" class="ol"/>`;
+  // 기준선: 바깥지름 d, 유효지름 d2, 골지름 D1
+  const lv=[[yC,'d',r.d],[yP,'d2',r.d-0.649519*P],[yR,'D1',r.d-1.082532*P]];
+  for(const[y,l,v]of lv)g+=ln(x0-20,y,xe+14,y,l==='d2'?'cl':'xl')+tx(xe+20,y+5,`${l} ${v.toFixed(3)}`,'dt','start');
+  // 피치 P
+  const xa=x0+cf/2,xb=xa+P*k;g+=ln(xa,yC-4,xa,yC-34,'xl')+ln(xb,yC-4,xb,yC-34,'xl')+dimH(xa,xb,yC-28)+tx((xa+xb)/2,yC-36,`P ${f1(P)}`,'dt');
+  // 60°
+  const xm=x0+P*k+cf+fl+rf/2;g+=tx(xm,yC-4+dep*0.45,'60°','dt');
+  // 나사산 높이
+  const xh=x0-34;g+=ln(x0-4,yC,xh-6,yC,'xl')+ln(x0-4,yR,xh-6,yR,'xl')+dimV(xh,yC,yR)+`<text transform="translate(${xh-8} ${(yC+yR)/2}) rotate(-90)" text-anchor="middle" class="dt">${(0.54127*P).toFixed(3)}</text>`;
+  g+=tx(280,22,`${r.n}${P===r.P?' (보통 나사)':' × '+f1(P)+' (가는 나사)'} 나사산 기본 모양 · 수나사 단면`,'cap');
+  g+=tx(280,yB+26,'나사산 높이(암나사 물림) = 0.5413P · 비례 그림','cap');
+  return g;
+}
+function draw(r){const g=DEFS+(st.t==='pitch'?drawPitch(r):(st.t==='thread'||st.t==='hole')?drawHole(r):drawHead(r));$('bsv').innerHTML=window.NUM?NUM(g):g}
 function specs(r){
   switch(st.t){
     case'hex':return[['맞변 s (스패너)',r.s],['대각 e (min)',r.e],['머리 높이 k',r.k],['KS·JIS 구 s',JIS[r.d]||'동일'],['볼트 구멍 (중간)',r.hm],['너트 높이 m (1종)',r.jm]];
@@ -1246,21 +1645,24 @@ function specs(r){
     case'ny':return[['맞변 s (스패너)',r.ny[0]],['전체 높이 h',r.ny[1]],['금속부 높이 m',r.ny[2]],['대각 e',r.ny[3]],['ISO 7040 h (높은형)',r.ny[4]??'—'],['일반 너트 높이 m (1종)',r.jm]];
     case'pw':return[['안지름 d1',r.wd1],['바깥지름 d2',r.wd2],['두께 h',r.wh]];
     case'sw':return[['안지름 d',r.sw[0]],['바깥지름 D (최대)',r.sw[3]],['두께 t',r.sw[2]],['폭 b',r.sw[1]],['평와셔와 겹칠 때 합계',`${+(r.sw[2]+r.wh).toFixed(1)}`],['너트 높이 m',r.jm]];
+    case'pitch':{const P=st.p&&[r.P,...(FP[r.d]||[])].includes(st.p)?st.p:r.P;return[['__pick',P],['표기',P===r.P?r.n:`${r.n}×${P}`],['구분',P===r.P?'보통 나사':'가는 나사'],['탭 드릴 ø',f1(+(r.d-P).toFixed(2))],['유효지름 d2',(r.d-0.649519*P).toFixed(3)],['수나사 골지름 d3',(r.d-1.226869*P).toFixed(3)],['암나사 안지름 D1',(r.d-1.082532*P).toFixed(3)],['유효단면적 As',`${(0.7854*Math.pow(r.d-0.9382*P,2)).toFixed(1)} <small>mm²</small>`],['권장 정도 (보통)','6H / 6g'],['나사산 높이',(0.54127*P).toFixed(3)]]}
     default:return[['탭 드릴 ø',f1(r.tap)],['유효단면적 As',`${r.As.toFixed(1)} <small>mm²</small>`],['볼트 구멍 (중간)',r.hm],['가는 나사 피치',ff(r.fine)],['카운터보어 D′ × H′',r.cD!=null?`${r.cD} × ${r.cH}`:'—'],['카운터보어 d1',r.cd!=null?r.cd:'—']];
   }
 }
 function detail(){
   const r=cur();if(!r)return;st.sel=r.d;
-  $('bdn').innerHTML=`${r.n}<small>${TB[st.t]} · 피치 ${f1(r.P)}</small>`;
+  const pp=st.t==='pitch'&&st.p&&[r.P,...(FP[r.d]||[])].includes(st.p)?st.p:r.P;
+  $('bdn').innerHTML=`${pp===r.P?r.n:r.n+'×'+pp}<small>${TB[st.t]} · 피치 ${f1(pp)}${pp===r.P?' (보통)':' (가는 나사)'}</small>`;
   draw(r);
-  $('bsp').innerHTML=specs(r).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('bsp').innerHTML=specs(r).map(([a,b])=>a==='__pick'?`<div style="grid-column:1/-1"><span>피치 선택</span><div class="chips" style="margin-top:6px">${[r.P,...(FP[r.d]||[])].map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${p===b}">${p===r.P?'보통 '+f1(p):'가는 '+f1(p)}</button>`).join('')}</div></div>`:`<div><span>${a}</span><b>${b}</b></div>`).join('');
   save();
 }
 function all(){chips();table();detail()}
 $('bk').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.t=b.dataset.t;all()});
+$('bsp').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;st.p=+b.dataset.p;detail()});
 $('bq').addEventListener('input',table);
 $('brst').addEventListener('click',()=>{$('bq').value='';table()});
-const pick=tr=>{if(!tr||!tr.dataset.d)return;st.sel=+tr.dataset.d;for(const x of $('btb').rows)x.setAttribute('aria-selected',x.dataset.d===tr.dataset.d);detail()};
+const pick=tr=>{if(!tr||!tr.dataset.d)return;st.sel=+tr.dataset.d;st.p=0;for(const x of $('btb').rows)x.setAttribute('aria-selected',x.dataset.d===tr.dataset.d);detail()};
 $('btb').addEventListener('click',e=>pick(e.target.closest('tr')));
 $('btb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
 $('bcp').addEventListener('click',async()=>{const r=cur();const t=`${TB[st.t]} ${r.n}: `+specs(r).map(([a,b])=>`${a} ${String(b).replace(/<[^>]+>/g,'')}`).join(', ');try{await navigator.clipboard.writeText(t);$('bcp').textContent='복사됨'}catch(e){$('bcp').textContent='복사 불가'}setTimeout(()=>$('bcp').textContent='치수 복사',1400)});
@@ -1338,6 +1740,319 @@ $('gcp').addEventListener('click',async()=>{const d=st.sel,[u,l]=tol(d,st.c);con
 all();
 }
 </script>
+<script>
+{
+// KS B 0401 · ISO 286 기본 공차 IT와 기초 편차 (µm). 치수 구분: 초과 ~ 이하
+const R9=[3,6,10,18,30,50,65,80,100];
+const ITg={5:[4,5,6,8,9,11,13,13,15],6:[6,8,9,11,13,16,19,19,22],7:[10,12,15,18,21,25,30,30,35],8:[14,18,22,27,33,39,46,46,54],9:[25,30,36,43,52,62,74,74,87],10:[40,48,58,70,84,100,120,120,140]};
+const ES={d:[-20,-30,-40,-50,-65,-80,-100,-100,-120],e:[-14,-20,-25,-32,-40,-50,-60,-60,-72],f:[-6,-10,-13,-16,-20,-25,-30,-30,-36],g:[-2,-4,-5,-6,-7,-9,-10,-10,-12],h:[0,0,0,0,0,0,0,0,0]};
+const EI={k:[0,1,1,1,2,2,2,2,3],m:[2,4,6,7,8,9,11,11,13],n:[4,8,10,12,15,17,20,20,23],p:[6,12,15,18,22,26,32,32,37],r:[10,15,19,23,28,34,41,43,51],s:[14,19,23,28,35,43,53,59,71]};
+const DL={6:[0,3,3,3,4,5,6,6,7],7:[0,4,6,7,8,9,11,11,13]};
+const HL={D:[8,9,10],F:[6,7,8,9],G:[6,7],H:[6,7,8,9,10],JS:[6,7,8],K:[6,7],M:[6,7],N:[6,7],P:[6,7]};
+const SL={d:[8,9],e:[7,8,9],f:[6,7,8],g:[5,6],h:[5,6,7,8,9],js:[5,6,7],k:[5,6,7],m:[5,6],n:[5,6],p:[5,6],r:[5,6],s:[5,6]};
+const DEFG={D:9,F:7,G:7,H:7,JS:7,K:7,M:7,N:7,P:7,d:9,e:8,f:7,g:6,h:6,js:6,k:6,m:6,n:6,p:6,r:6,s:6};
+const PRE=[['c','헐거운',[['H9','d9','큰 틈새 · 거친 회전'],['H8','f7','일반 회전 · 미끄럼 베어링'],['H7','f7','회전 축 · 윤활 필요'],['H7','g6','정밀 미끄럼 · 안내 축'],['H7','h6','위치결정 · 미끄럼 맞춤'],['F8','h7','축 기준 · 회전 축'],['D10','h9','축 기준 · 큰 틈새']]],
+  ['t','중간',[['H7','js6','가볍게 두드려 조립'],['H7','k6','베어링 내륜 · 기어 고정'],['H7','m6','단단한 고정 · 핀'],['H7','n6','가벼운 압입']]],
+  ['i','억지',[['H7','p6','압입 · 부시'],['H7','r6','강한 압입'],['H7','s6','수축 · 열박음']]]];
+const GC={c:'#0f9d58',t:'#c88a00',i:'#c8102e'};
+const ri=d=>R9.findIndex(b=>d<=b);
+function shaftT(l,n,d){const i=ri(d),T=ITg[n][i];if(l==='js')return[-T/2,T/2];if(ES[l]){const es=ES[l][i];return[es-T,es]}const ei=EI[l][i];return[ei,ei+T]}
+function holeT(l,n,d){const i=ri(d),T=ITg[n][i];if(l==='JS')return[-T/2,T/2];if(l==='H')return[0,T];if(l==='G'||l==='F'||l==='D'){const e=-ES[l.toLowerCase()][i];return[e,e+T]}const es=-EI[l.toLowerCase()][i]+DL[n][i];return[es-T,es]}
+const $=id=>document.getElementById(id);
+const st={d:25,hl:'H',hg:7,sl:'g',sg:6};
+try{Object.assign(st,JSON.parse(localStorage.getItem('fit2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fit2',JSON.stringify(st))}catch(e){}};
+const f3=a=>{const s4=(a/1000).toFixed(4);return s4.endsWith('0')?(a/1000).toFixed(3):s4};
+const mm=v=>v===0?'0':(v>0?'+':'−')+f3(Math.abs(v));
+const mmu=v=>f3(Math.abs(v));
+const dd=v=>(+v.toFixed(4)).toFixed(3);
+const hN=()=>st.hl+st.hg,sN=()=>st.sl+st.sg;
+$('mI').textContent='구멍·축 공차역 선택 · 틈새·죔새 그림';
+function ui(){
+  if(document.activeElement!==$('f_d'))$('f_d').value=st.d;
+  $('fqd').innerHTML=[6,8,10,12,16,20,25,30,35,40,50,60,80,100].map(v=>`<button class="qd" type="button" data-d="${v}" aria-pressed="${st.d===v}">${v}</button>`).join('');
+  $('fpre').innerHTML=PRE.map(([k,t,list])=>`<div class="grp" style="--gc:${GC[k]}"><b>${t} 끼워맞춤</b><div class="pcards">${list.map(([h,s,u])=>`<button class="pc" type="button" style="--gc:${GC[k]}" data-h="${h}" data-s="${s}" aria-pressed="${hN()===h&&sN()===s}"><b>${h}/${s}</b><span>${u}</span></button>`).join('')}</div></div>`).join('');
+  $('fhl').innerHTML=Object.keys(HL).map(l=>`<button class="lt" type="button" data-hl="${l}" aria-pressed="${st.hl===l}">${l}</button>`).join('');
+  $('fhg').innerHTML=[5,6,7,8,9,10].map(n=>`<button class="lt" type="button" data-hg="${n}" aria-pressed="${st.hg===n}" ${HL[st.hl].includes(n)?'':'disabled'}>${n}</button>`).join('');
+  $('fsl').innerHTML=Object.keys(SL).map(l=>`<button class="lt" type="button" data-sl="${l}" aria-pressed="${st.sl===l}">${l}</button>`).join('');
+  $('fsg').innerHTML=[5,6,7,8,9].map(n=>`<button class="lt" type="button" data-sg="${n}" aria-pressed="${st.sg===n}" ${SL[st.sl].includes(n)?'':'disabled'}>${n}</button>`).join('');
+}
+const tx=(x,y,t,k,a)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a||'middle'}" class="${k}">${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${(+a).toFixed(1)}" y1="${(+b).toFixed(1)}" x2="${(+c).toFixed(1)}" y2="${(+d).toFixed(1)}" class="${k}" ${ex||''}/>`;
+function diagram(H,S,d){
+  const lo=Math.min(H[0],S[0],0),hi=Math.max(H[1],S[1],0),pad=(hi-lo)*0.12+2,top=34,bot=314,k=(bot-top)/(hi-lo+2*pad),Y=v=>top+(hi+pad-v)*k,y0=Y(0);
+  let g=`<defs><marker id="fa1" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" fill="#0f9d58"/></marker><marker id="fa2" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" fill="#c8102e"/></marker></defs>`;
+  // 눈금
+  const raw=(hi-lo+2*pad)/6,p10=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(m=>m*p10).find(s=>s>=raw);
+  for(let v=Math.ceil((lo-pad)/step)*step;v<=hi+pad;v+=step)g+=ln(58,Y(v),466,Y(v),'ax')+tx(52,Y(v)+4,v>0?'+'+v:String(v).replace('-','−'),'tk','end');
+  g+=tx(52,22,'µm','tk','end');
+  // 가이드선 (틈새 화살표용)
+  const xa=486,xb=530;
+  g+=ln(250,Y(H[1]),xa+6,Y(H[1]),'gd')+ln(374,Y(S[0]),xa+6,Y(S[0]),'gd')+ln(250,Y(H[0]),xb+6,Y(H[0]),'gd')+ln(374,Y(S[1]),xb+6,Y(S[1]),'gd');
+  // 기준선
+  g+=`<line x1="58" x2="${xb+20}" y1="${y0}" y2="${y0}" class="z0"/>`;
+  // 공차역 상자
+  const box=(x,w,a,b,cls)=>`<rect x="${x}" y="${Y(b).toFixed(1)}" width="${w}" height="${Math.max(2,Y(a)-Y(b)).toFixed(1)}" class="${cls} zb"/>`;
+  g+=box(168,82,H[0],H[1],'zh')+box(292,82,S[0],S[1],'zs');
+  g+=tx(209,Y(H[1])-10,'구멍 '+hN(),'bl')+tx(333,Y(S[1])-10,'축 '+sN(),'bl');
+  g+=tx(162,Y(H[1])+5,`ES ${mm(H[1])}`,'dt','end')+tx(162,Y(H[0])+5,`EI ${mm(H[0])}`,'dt','end');
+  g+=tx(380,Y(S[1])+5,`es ${mm(S[1])}`,'dt','start')+tx(380,Y(S[0])+5,`ei ${mm(S[0])}`,'dt','start');
+  // 최대·최소 틈새(죔새) 화살표
+  const arr=(x,a,b,lab)=>{const c=a>=b,cls=c?'cA':'iA',m=c?'fa1':'fa2',y1=Y(a),y2=Y(b),L=Math.abs(y2-y1);
+    let s=L>=14?ln(x,y1,x,y2,cls,`marker-start="url(#${m})" marker-end="url(#${m})"`):ln(x,Math.min(y1,y2)-12,x,Math.min(y1,y2),cls,`marker-end="url(#${m})"`)+ln(x,Math.max(y1,y2)+12,x,Math.max(y1,y2),cls,`marker-end="url(#${m})"`)+ln(x,y1,x,y2,cls);
+    return s+`<text transform="translate(${x+21} ${((y1+y2)/2).toFixed(1)}) rotate(-90)" text-anchor="middle" class="${c?'cT':'iT'}">${lab} ${mmu(a-b)}</text>`};
+  g+=arr(xa,H[1],S[0],H[1]>=S[0]?'최대 틈새':'최소 죔새')+arr(xb,H[0],S[1],H[0]>=S[1]?'최소 틈새':'최대 죔새');
+  $('fsv').innerHTML=window.NUM?NUM(g):g;
+}
+function assembly(H,S,d,ty){
+  // 구멍 부품과 축 부품을 따로 그림
+  let g=`<defs><pattern id="fht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hb"/><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern><marker id="far" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker></defs>`;
+  const cy=118,R=46,AR='marker-start="url(#far)" marker-end="url(#far)"';
+  // ── 구멍 (허브 단면) ──
+  {const x0=34,x1=244;
+    g+=`<rect x="${x0}" y="${cy-R-38}" width="${x1-x0}" height="38" class="hub"/><rect x="${x0}" y="${cy+R}" width="${x1-x0}" height="38" class="hub"/>`;
+    g+=`<path d="M${x0} ${cy-R-38}H${x1}V${cy-R}H${x0}ZM${x0} ${cy+R}H${x1}V${cy+R+38}H${x0}Z" fill="none" class="ol"/>`+ln(x0-8,cy,x1+8,cy,'cl');
+    const xd=96;g+=ln(xd,cy-R,xd,cy+R,'dl',AR)+`<text transform="translate(${xd-7} ${cy}) rotate(-90)" text-anchor="middle" class="dt">ø${d} ${hN()}</text>`;
+    g+=tx(xd+12,cy-8,`위 ${mm(H[1])}`,'dt','start')+tx(xd+12,cy+16,`아래 ${mm(H[0])}`,'dt','start');
+    g+=tx((x0+x1)/2,22,'구멍 (허브)','bl')+tx((x0+x1)/2,cy+R+60,`최대 ${dd(d+H[1]/1000)} · 최소 ${dd(d+H[0]/1000)}`,'dt');}
+  // ── 축 ──
+  {const x0=318,x1=530;
+    g+=`<rect x="${x0}" y="${cy-R}" width="${x1-x0}" height="${2*R}" class="sh"/>`+`<path d="M${x0} ${cy-R}H${x1}M${x0} ${cy+R}H${x1}M${x0} ${cy-R}V${cy+R}" class="ol"/>`;
+    let zz=`M${x1} ${cy-R}`;for(let i=1;i<=4;i++)zz+=`L${x1+(i%2?6:-6)} ${cy-R+2*R*i/4}`;g+=`<path d="${zz}" class="bk2"/>`+ln(x0-8,cy,x1+10,cy,'cl');
+    const xd=290;g+=ln(x0-3,cy-R,xd-6,cy-R,'xl')+ln(x0-3,cy+R,xd-6,cy+R,'xl')+ln(xd,cy-R,xd,cy+R,'dl',AR)+`<text transform="translate(${xd-7} ${cy}) rotate(-90)" text-anchor="middle" class="dt">ø${d} ${sN()}</text>`;
+    g+=tx(x0+14,cy-8,`위 ${mm(S[1])}`,'dt','start')+tx(x0+14,cy+16,`아래 ${mm(S[0])}`,'dt','start');
+    g+=tx((x0+x1)/2,22,'축','bl')+tx((x0+x1)/2,cy+R+60,`최대 ${dd(d+S[1]/1000)} · 최소 ${dd(d+S[0]/1000)}`,'dt');}
+  $('fas').innerHTML=window.NUM?NUM(g):g;
+}
+function calc(){
+  const d=st.d,i=ri(d);ui();
+  if(!(d>0)||i<0){$('fname').textContent='—';$('fdesc').textContent='기준 치수는 0 초과 100 이하로 입력하세요.';$('fsp').innerHTML='';$('fsv').innerHTML='';$('fas').innerHTML='';$('ftype').textContent='';return}
+  const H=holeT(st.hl,st.hg,d),S=shaftT(st.sl,st.sg,d),cmax=H[1]-S[0],cmin=H[0]-S[1];
+  const ty=cmin>=0?'c':cmax<=0?'i':'t';
+  const T={c:['헐거운 끼워맞춤','항상 틈새가 생깁니다. 회전·미끄럼 운동, 손으로 조립·분해하는 부위.'],t:['중간 끼워맞춤','공차 안에서 틈새 또는 죔새가 생깁니다. 가볍게 두드리거나 프레스로 조립하는 위치결정·고정 부위.'],i:['억지 끼워맞춤','항상 죔새가 생깁니다. 프레스 압입이나 열박음으로 조립하며 분해가 어렵습니다.']}[ty];
+  const pre=PRE.flatMap(p=>p[2]).find(p=>p[0]===hN()&&p[1]===sN());
+  $('fname').textContent=`ø${d} ${hN()}/${sN()}`;$('ftype').textContent=T[0];$('ftype').className='ftype '+ty;
+  $('fdesc').textContent=(pre?pre[2]+' — ':'')+T[1];
+  diagram(H,S,d);assembly(H,S,d,ty);
+  const blk=(t,c,arr)=>`<div class="sgh" style="--gc:${c}">${t}</div>`+arr.map(([x,y])=>`<div><span>${x}</span><b>${y}</b></div>`).join('');
+  $('fsp').innerHTML=blk(`구멍 ${hN()}`,'var(--cob)',[['위 · 아래 허용차',`${mm(H[1])} / ${mm(H[0])}`],['최대 · 최소',`${dd(d+H[1]/1000)} · ${dd(d+H[0]/1000)}`],['공차 (IT'+st.hg+')',`${ITg[st.hg][i]} µm`]])
+   +blk(`축 ${sN()}`,'#e8590c',[['위 · 아래 허용차',`${mm(S[1])} / ${mm(S[0])}`],['최대 · 최소',`${dd(d+S[1]/1000)} · ${dd(d+S[0]/1000)}`],['공차 (IT'+st.sg+')',`${ITg[st.sg][i]} µm`]])
+   +blk(`조립 결과 · ${{c:'헐거운',t:'중간',i:'억지'}[ty]}`,{c:'#0f9d58',t:'#c88a00',i:'#c8102e'}[ty],[[cmax>=0?'최대 틈새':'최소 죔새',mmu(cmax)],[cmin>=0?'최소 틈새':'최대 죔새',mmu(cmin)],['평균 틈새',`${(cmax+cmin)/2<0?'−':''}${mmu((cmax+cmin)/2)}`]]);
+  save();
+}
+$('f_d').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){st.d=v;calc()}});
+document.querySelector('#v-it .fw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.d){st.d=+D.d}else if(D.h){const m=D.h.match(/^([A-Z]+)(\d+)$/),n=D.s.match(/^([a-z]+)(\d+)$/);st.hl=m[1];st.hg=+m[2];st.sl=n[1];st.sg=+n[2]}
+  else if(D.hl){st.hl=D.hl;if(!HL[st.hl].includes(st.hg))st.hg=DEFG[st.hl]}else if(D.hg){st.hg=+D.hg}
+  else if(D.sl){st.sl=D.sl;if(!SL[st.sl].includes(st.sg))st.sg=DEFG[st.sl]}else if(D.sg){st.sg=+D.sg}else return;calc()});
+$('fcp').addEventListener('click',async()=>{const d=st.d,H=holeT(st.hl,st.hg,d),S=shaftT(st.sl,st.sg,d),cmax=H[1]-S[0],cmin=H[0]-S[1];const t=`ø${d} ${hN()}/${sN()}: 구멍 ${mm(H[1])}/${mm(H[0])}, 축 ${mm(S[1])}/${mm(S[0])}, ${cmax>=0?'최대 틈새':'최소 죔새'} ${mmu(cmax)}, ${cmin>=0?'최소 틈새':'최대 죔새'} ${mmu(cmin)}`;try{await navigator.clipboard.writeText(t);$('fcp').textContent='복사됨'}catch(e){$('fcp').textContent='복사 불가'}setTimeout(()=>$('fcp').textContent='결과 복사',1400)});
+calc();
+window.FIT={holeT,shaftT};
+}
+</script>
+<script>
+{
+// 기본 사이트 없음. 이전 버전의 기본 링크가 저장돼 있으면 정리
+const OLD=['https://www.standard.go.kr','https://www.jisc.go.jp','https://www.iso.org','https://kr.misumi-ec.com/tech-info/','https://www.engineeringtoolbox.com','https://www.skf.com','https://www.nsk.com','https://www.thk.com','https://www.mikipulley.co.jp/kr/','https://www.nbk1560.com'];
+const KEY='sites1';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L,cat='전체',edit=-1;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v.filter(x=>!OLD.includes(x.u))}catch(e){}return[]}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+L=load();store();
+const norm=u=>{u=u.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return x.protocol.startsWith('http')&&x.hostname.includes('.')||x.hostname==='localhost'?x.href:null}catch(e){return null}};
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const COL=['#1240e0','#0f9d58','#c88a00','#8b5cf6','#e8590c','#0d7680','#c8102e'];
+const cats=()=>[...new Set(L.map(x=>x.c||'기타'))];
+const colOf=c=>COL[Math.max(0,cats().indexOf(c))%COL.length];
+function render(){
+  const cs=cats();if(cat!=='전체'&&!cs.includes(cat))cat='전체';
+  $('s_cat').innerHTML=cs.length?['전체',...cs].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(''):'';
+  $('s_cl').innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join('');
+  const q=$('s_q').value.trim().toLowerCase();
+  const it=L.map((x,i)=>({...x,i})).filter(x=>(cat==='전체'||(x.c||'기타')===cat)&&(!q||(x.n+' '+x.u+' '+(x.m||'')).toLowerCase().includes(q)));
+  if(!L.length){$('s_list').innerHTML=`<div class="sempty"><b>아직 등록된 사이트가 없습니다</b><span>자주 보는 규격·기술자료·부품 제조사 사이트를 추가해 보세요.</span><button type="button" data-add="1">+ 첫 사이트 추가</button></div>`}
+  else if(!it.length){$('s_list').innerHTML=`<div class="sempty"><b>검색 결과가 없습니다</b></div>`}
+  else $('s_list').innerHTML=(cat==='전체'?cs:[cat]).map((c,ci)=>{const g=it.filter(x=>(x.c||'기타')===c);if(!g.length)return'';const cc=colOf(c);
+    return`<section class="scat" style="--cc:${cc}"><h3>${esc(c)} <span>${g.length}</span></h3><div class="sgrid">${g.map(x=>`<article class="sc" style="--cc:${cc}"><div class="ed"><button type="button" data-e="${x.i}" title="수정" aria-label="${esc(x.n)} 수정">✎</button><button type="button" data-d="${x.i}" title="삭제" aria-label="${esc(x.n)} 삭제">✕</button></div><div class="top"><div class="av">${esc((x.n||'?').trim().charAt(0).toUpperCase())}</div><div><div class="nm">${esc(x.n)}</div><div class="dm">${esc(dom(x.u))}</div></div></div><div class="mm">${esc(x.m||'')}</div><div></div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a></article>`).join('')}${(cat!=='전체'||ci===cs.length-1)?`<button type="button" class="sadd" data-add="${esc(c)}"><b>+</b>사이트 추가</button>`:''}</div></section>`}).join('');
+  $('s_json').value=JSON.stringify(L,null,1);
+  const m=$('mS2');if(m)m.textContent=L.length?`${L.length}개 등록`:'직접 추가해서 쓰는 링크 모음';
+}
+function msg(id,t,err){const e=$(id);e.textContent=t;e.className='smsg'+(err?' err':'');if(t)setTimeout(()=>{if(e.textContent===t)e.textContent=''},3000)}
+function resetForm(){edit=-1;$('sform').reset();$('sft').textContent='사이트 추가';$('s_ok').textContent='추가';$('s_cancel').hidden=true}
+function focusForm(c){resetForm();if(c&&c!=='1')$('s_c').value=c;$('sform').scrollIntoView({block:'start',behavior:'smooth'});$('s_n').focus({preventScroll:true})}
+$('sform').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('s_n').value.trim(),u=norm($('s_u').value),c=$('s_c').value.trim()||'기타',m=$('s_m').value.trim();
+  if(!n){msg('s_msg','이름을 입력하세요.',1);return}if(!u){msg('s_msg','주소 형식을 확인하세요. 예: www.example.com',1);return}
+  if(edit>=0){L[edit]={n,u,c,m};msg('s_msg','수정했습니다.')}else{L.push({n,u,c,m});msg('s_msg','추가했습니다.')}
+  store();resetForm();render()});
+$('s_cancel').addEventListener('click',()=>{resetForm();msg('s_msg','')});
+$('s_q').addEventListener('input',render);
+$('s_cat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;render()});
+$('s_list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add){focusForm(b.dataset.add);return}
+  if(b.dataset.e!=null){const x=L[+b.dataset.e];edit=+b.dataset.e;$('s_n').value=x.n;$('s_u').value=x.u;$('s_c').value=x.c||'';$('s_m').value=x.m||'';$('sft').textContent='사이트 수정';$('s_ok').textContent='저장';$('s_cancel').hidden=false;$('sform').scrollIntoView({block:'start',behavior:'smooth'});$('s_n').focus({preventScroll:true})}
+  else if(b.dataset.d!=null){const i=+b.dataset.d;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='삭제?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='✕'}},3000);return}
+    L.splice(i,1);if(edit===i)resetForm();else if(edit>i)edit--;store();render()}});
+$('s_copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('s_json').value);msg('s_xmsg','복사했습니다.')}catch(e){$('s_json').select();msg('s_xmsg','자동 복사가 막혀 있습니다. 선택된 내용을 Ctrl+C로 복사하세요.',1)}});
+$('s_imp').addEventListener('click',()=>{try{const v=JSON.parse($('s_json').value);if(!Array.isArray(v))throw 0;const ok=v.filter(x=>x&&x.n&&norm(String(x.u||''))).map(x=>({n:String(x.n),u:norm(String(x.u)),c:String(x.c||'기타'),m:String(x.m||'')}));L=ok;store();resetForm();render();msg('s_xmsg',`${ok.length}개를 가져왔습니다.`)}catch(e){msg('s_xmsg','형식이 올바르지 않습니다. 내보내기로 복사한 내용을 그대로 붙여넣으세요.',1)}});
+render();
+}
+</script>
+<script>
+{
+const g0=9.80665;
+// 재료: 이름, G(N/mm²), 대표 인장강도 σB(N/mm²), 밀도(g/cm³)
+const MAT=[['피아노선 SWP-B',78500,2000,7.85],['경강선 SW-C',78500,1700,7.85],['오일템퍼선 SWO-A',78500,1600,7.85],['스테인리스선 SUS304-WPB',68500,1700,7.93],['스테인리스선 SUS631J1-WPC',73500,1850,7.80],['인청동선 C5191W',41200,700,8.80],['황동선 C2700W',39200,550,8.50]];
+const DEF={c:{m:0,d:1.6,D:12,Na:8,Hf:40,H1:32,H2:28,Pi:0,sb:2000},e:{m:0,d:1.2,D:10,Na:15,Hf:30,H1:40,H2:45,Pi:0.5,sb:2000}};
+const $=id=>document.getElementById(id);
+let S={t:'c',c:{...DEF.c},e:{...DEF.e}};
+try{const v=JSON.parse(localStorage.getItem('spring2')||'null');if(v&&v.c&&v.e)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem('spring2',JSON.stringify(S))}catch(e){}};
+const P_=()=>S[S.t];
+const fx=(v,dg=2)=>isFinite(v)?(+v).toFixed(dg):'—';
+const kg=n=>n/g0;
+function inputs(){
+  const p=P_(),c=S.t==='c';
+  const rows=[['d','선경','d',p.d,'mm',0.1],['D','코일 평균 지름','D',p.D,'mm',0.5],['Na','유효 감김수','Na',p.Na,'권',0.5],['Hf',c?'자유 길이':'자유 길이 (훅 내측 거리)','Hf',p.Hf,'mm',0.5]];
+  if(!c)rows.push(['Pi','초기 장력','Pi',p.Pi,'kg',0.05]);
+  rows.push(['sb','인장강도','σB',p.sb,'N/mm²',10]);
+  $('spin').innerHTML=`<label class="sel"><span>재료</span><select id="sp_m">${MAT.map((m,i)=>`<option value="${i}" ${i===p.m?'selected':''}>${m[0]}</option>`).join('')}</select></label>`+
+    rows.map(([k,n,sy,v,u,st])=>`<label><span>${n} <i>${sy}</i></span><input id="sp_${k}" data-k="${k}" type="number" inputmode="decimal" step="${st}" value="${v}"><em>${u}</em></label>`).join('')+
+    `<label><span>바깥지름 · 안지름 <em>(참고)</em></span><span id="sp_od" style="text-align:right;font:600 15px 'Space Grotesk',sans-serif"></span><em>mm</em></label>`;
+  $('use_t').textContent=c?'사용 길이 비교 (압축된 길이)':'사용 길이 비교 (늘어난 길이, 훅 내측)';
+  $('use').innerHTML=[['H1','#1240e0',p.H1],['H2','#e8590c',p.H2]].map(([k,cl,v])=>`<label style="--uc:${cl}">사용 길이 ${k}<span>${c?'자유 길이보다 짧게':'자유 길이보다 길게'}</span><input id="sp_${k}" data-k="${k}" type="number" inputmode="decimal" step="0.5" value="${v}" aria-label="사용 길이 ${k} (mm)"></label>`).join('');
+  $('use_n').textContent='두 길이의 하중·응력을 나란히 비교합니다. 그림과 그래프에 H1(파랑), H2(주황)로 표시됩니다.';
+}
+function base(){
+  const p=P_(),c=S.t==='c',[mn,G,,rho]=MAT[p.m],{d,D,Na,Hf,sb}=p,Pi=c?0:p.Pi*g0;
+  const C=D/d,K=(4*C-1)/(4*C-4)+0.615/C,k=G*d**4/(8*D**3*Na),ta=(c?0.5:0.4)*sb;
+  const Pa=ta*Math.PI*d**3/(8*D*K); // 허용 응력에 닿는 하중 (N)
+  const Hs=(Na+2)*d;
+  let Hlim,limBy;
+  if(c){const Hst=Hf-Pa/k;Hlim=Math.max(Hst,Hs);limBy=Hst>=Hs?'응력':'밀착'}else{Hlim=Hf+Math.max(0,(Pa-Pi))/k;limBy=Pa<=Pi?'초기장력':'응력'}
+  const ti=8*D*Pi/(Math.PI*d**3);
+  const m=rho*1e-6*(Math.PI*d*d/4)*(Math.PI*D*Na),f=0.5*Math.sqrt(k*1000/m);
+  return{c,mn,G,C,K,k,ta,Pa,Hs,Hlim,limBy,Pi,ti,m,f,Do:D+d,Di:D-d,slen:Hf/D};
+}
+function at(b,H){
+  const p=P_(),dl=b.c?p.Hf-H:H-p.Hf,P=b.c?b.k*dl:(dl>=0?b.Pi+b.k*dl:0);
+  const t0=8*p.D*P/(Math.PI*p.d**3),tau=b.K*t0,ratio=tau/b.ta;
+  let lv='ok',ms=[];
+  if(dl<0){lv='ng';ms.push(b.c?'자유 길이보다 김':'자유 길이보다 짧음')}
+  if(ratio>1){lv='ng';ms.push('응력 초과 → 영구 변형 우려')}else if(ratio>0.85&&lv==='ok'){lv='wn';ms.push('응력 85 % 이상')}
+  if(b.c&&H<b.Hs){lv='ng';ms.push('밀착 높이 미만')}else if(b.c&&dl>0.8*(p.Hf-b.Hs)&&lv==='ok'){lv='wn';ms.push('밀착 처짐 80 % 초과')}
+  return{H,dl,P,t0,tau,ratio,lv,ms};
+}
+function render(){
+  const p=P_(),c=S.t==='c',b=base(),A=at(b,p.H1),B=at(b,p.H2);
+  $('spk_t').innerHTML=[['c','압축 스프링'],['e','인장 스프링']].map(([k,t])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${S.t===k}">${t}</button>`).join('');
+  $('sp_od').textContent=`${fx(b.Do,1)} · ${fx(b.Di,1)}`;
+  $('sp_title').textContent=c?'압축 스프링 계산 결과':'인장 스프링 계산 결과';
+  $('sp_k').innerHTML=[['main','스프링 상수 k',fx(kg(b.k),4),'kg/mm'],['lim',c?'변형 시작 한계 길이 (최단)':'변형 시작 한계 길이 (최장)',fx(b.Hlim,1),'mm'],['','한계 하중',fx(kg(c?b.k*(p.Hf-b.Hlim):b.Pi+b.k*(b.Hlim-p.Hf)),2),'kg'],
+    ['','스프링 지수 C',fx(b.C,2),''],['','와알 계수 K',fx(b.K,3),''],['','허용 응력 τa',fx(b.ta,0),'N/mm²'],
+    c?['','밀착 높이 Hs',fx(b.Hs,1),'mm']:['','초기 응력 τi',fx(b.ti,0),'N/mm²'],['','좌굴 지표 Hf/D',fx(b.slen,2),''],['','고유 진동수',fx(b.f,0),'Hz']]
+    .map(([cl,a,v,u])=>`<div class="${cl}"><span>${a}</span><b>${v}<small>${u}</small></b></div>`).join('');
+  const J=x=>x.lv==='ok'?'✓ 적합':(x.lv==='wn'?'△ ':'✕ ')+x.ms.join(', ');
+  $('sp_cmp').innerHTML=`<thead><tr><th>항목</th><th class="h1">H1</th><th class="h2">H2</th></tr></thead><tbody>
+   <tr><td>사용 길이 H (mm)</td><td>${fx(A.H,1)}</td><td>${fx(B.H,1)}</td></tr>
+   <tr><td>${c?'압축량':'늘어난 양'} δ (mm)</td><td>${fx(A.dl,1)}</td><td>${fx(B.dl,1)}</td></tr>
+   <tr><td>하중 P (kg)</td><td>${fx(kg(A.P),2)}</td><td>${fx(kg(B.P),2)}</td></tr>
+   <tr><td>수정 전단응력 τ (N/mm²)</td><td>${fx(A.tau,0)}</td><td>${fx(B.tau,0)}</td></tr>
+   <tr><td>응력비 τ/τa</td><td>${fx(A.ratio*100,0)} %</td><td>${fx(B.ratio*100,0)} %</td></tr>
+   <tr><td>판정</td><td class="${A.lv}">${J(A)}</td><td class="${B.lv}">${J(B)}</td></tr></tbody>`;
+  formulas(b,A);draw(b,A,B);chart(b,A,B);save();
+}
+function formulas(b,A){
+  const p=P_(),c=b.c,{d,D,Na,Hf,sb}=p,H=A.H;
+  const F=[['스프링 지수','C = D / d',`${D} / ${d}`,fx(b.C,2),''],
+    ['와알 수정계수','K = (4C−1)/(4C−4) + 0.615/C',`C = ${fx(b.C,2)}`,fx(b.K,3),''],
+    ['스프링 상수','k = G·d⁴ / (8·D³·Na)',`${b.G.toLocaleString()} × ${d}⁴ / (8 × ${D}³ × ${Na}) = ${fx(b.k,3)} N/mm`,fx(kg(b.k),4),'kg/mm'],
+    ['처짐',c?'δ = Hf − H1':'δ = H1 − Hf',c?`${Hf} − ${H}`:`${H} − ${Hf}`,fx(A.dl,2),'mm'],
+    ['하중',c?'P = k·δ':'P = Pi + k·δ',c?`${fx(kg(b.k),4)} × ${fx(A.dl,2)}`:`${p.Pi} + ${fx(kg(b.k),4)} × ${fx(A.dl,2)}`,fx(kg(A.P),3),'kg'],
+    ['전단응력 (수정 전)','τ₀ = 8·D·P / (π·d³)',`8 × ${D} × ${fx(A.P,2)} N / (π × ${d}³)`,fx(A.t0,1),'N/mm²'],
+    ['수정 전단응력','τ = K·τ₀',`${fx(b.K,3)} × ${fx(A.t0,1)}`,fx(A.tau,1),'N/mm²'],
+    ['허용 전단응력',c?'τa ≈ 0.5·σB':'τa ≈ 0.4·σB',`${c?0.5:0.4} × ${sb}`,fx(b.ta,0),'N/mm²'],
+    ['한계 하중','Pa = τa·π·d³ / (8·D·K)',`${fx(b.ta,0)} × π × ${d}³ / (8 × ${D} × ${fx(b.K,3)})`,fx(kg(b.Pa),3),'kg'],
+    ['변형 시작 한계 길이',c?'H = max(Hf − Pa/k, Hs)':'H = Hf + (Pa − Pi)/k',c?`max(${Hf} − ${fx(kg(b.Pa),3)}/${fx(kg(b.k),4)}, ${fx(b.Hs,1)})`:`${Hf} + (${fx(kg(b.Pa),3)} − ${p.Pi}) / ${fx(kg(b.k),4)}`,fx(b.Hlim,2),'mm']];
+  if(c)F.push(['밀착 높이','Hs = (Na + 2)·d',`(${Na} + 2) × ${d}`,fx(b.Hs,2),'mm']);else F.push(['초기 응력','τi = 8·D·Pi / (π·d³)',`Pi = ${p.Pi} kg = ${fx(b.Pi,2)} N`,fx(b.ti,1),'N/mm²']);
+  F.push(['고유 진동수 (양끝 고정)','f = ½·√(k / m)',`m = ${fx(b.m*1000,2)} g (유효부)`,fx(b.f,0),'Hz']);
+  $('sp_fm').innerHTML=F.map(([a,f,s2,r,u])=>`<tr><td>${a}</td><td class="f">${f}</td><td class="s">${s2}</td><td class="r">${r} <span style="font-weight:500;color:var(--mute);font-size:12.5px">${u}</span></td></tr>`).join('');
+}
+const tx=(x,y,t,k,a,st)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a||'middle'}" class="${k}" ${st?`style="${st}"`:''}>${t}</text>`;
+const ln=(a,b,c,d,k,ex)=>`<line x1="${(+a).toFixed(1)}" y1="${(+b).toFixed(1)}" x2="${(+c).toFixed(1)}" y2="${(+d).toFixed(1)}" class="${k}" ${ex||''}/>`;
+const AR='marker-start="url(#spar)" marker-end="url(#spar)"';
+function coil(cx,yb,len,W,turns,sw){const n=Math.min(Math.max(Math.round(turns),2),26);let pts=[];for(let i=0;i<=2*n;i++){const y=yb-len*i/(2*n),x=cx+(i%2?W/2:-W/2);pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`)}return`<path d="M${pts.join('L')}" class="coil" style="stroke-width:${sw.toFixed(1)}"/>`}
+function draw(b,A,B){
+  const p=P_(),c=b.c,yb=318,top=c?70:100;
+  const Lmax=Math.max(p.Hf,p.H1,p.H2,b.Hlim,1),s=(yb-top)/Lmax,W=Math.max(38,Math.min(90,p.D*s)),sw=Math.max(1.4,Math.min(8,W*p.d/p.D));
+  let g=`<defs><marker id="spar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.4L8 4L0 6.6z" class="ah"/></marker>${['#c8102e','#1240e0','#e8590c'].map((cl,i)=>`<marker id="spl${i}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="${cl}"/></marker>`).join('')}</defs>`;
+  const cols=[null,'#1240e0','#e8590c'],xs=[120,300,470],labs=['자유 상태','H1','H2'],Ls=[p.Hf,p.H1,p.H2],Ps=[null,A.P,B.P];
+  const yib=c?yb:yb-8;
+  // 변형 시작 한계선
+  const yl=yib-b.Hlim*s;
+  g+=ln(40,yl,548,yl,'lim')+`<line x1="14" x2="40" y1="${c?40:62}" y2="${c?40:62}" class="lim"/>`+tx(46,c?45:67,`변형 시작 한계 H ${fx(b.Hlim,1)} mm (${b.limBy})`,'lt','start','fill:#c8102e');
+  xs.forEach((cx,i)=>{const L=Ls[i]*s,cl=cols[i];
+    if(c){const yt=yb-L;g+=`<rect x="${cx-W/2-12}" y="${yb}" width="${W+24}" height="9" class="plate"/>`+coil(cx,yb-sw/2,L-sw,W,p.Na+2,sw);
+      if(i){g+=`<rect x="${cx-W/2-12}" y="${yt-9}" width="${W+24}" height="9" class="plate" style="stroke:${cl}"/>`+ln(cx,yt-46,cx,yt-12,'ld',`style="stroke:${cl}" marker-end="url(#spl${i})"`)+tx(cx+8,yt-30,`P ${fx(kg(Ps[i]),2)} kg`,'lt','start',`fill:${cl}`)}
+      const xd=cx-W/2-24;g+=ln(cx-W/2-14,yb,xd-6,yb,'xl')+ln(cx-W/2-4,yt,xd-6,yt,'xl')+ln(xd,yt,xd,yb,'dl',AR)+`<text transform="translate(${xd-7} ${(yt+yb)/2}) rotate(-90)" text-anchor="middle" class="dt">${i?'H'+i:'Hf'} ${Ls[i]}</text>`;}
+    else{const hk=Math.min(15,W*0.3),pr=Math.max(2.6,sw*0.7),yit=yib-L,cyb=yib-hk+sw/2,cyt=yit+hk-sw/2,bl=(cyb-hk)-(cyt+hk);
+      g+=`<rect x="${cx-W/2-12}" y="${yb}" width="${W+24}" height="9" class="plate"/><rect x="${cx-3}" y="${yib-pr}" width="6" height="${yb-yib+pr}" class="plate"/>`;
+      g+=`<circle cx="${cx}" cy="${cyb}" r="${hk}" class="coil" style="stroke-width:${sw.toFixed(1)}"/>`+coil(cx,cyb-hk,Math.max(bl,4),W,p.Na,sw)+`<circle cx="${cx}" cy="${cyt}" r="${hk}" class="coil" style="stroke-width:${sw.toFixed(1)}"/>`;
+      g+=`<circle cx="${cx}" cy="${yib-pr}" r="${pr}" class="plate"/><circle cx="${cx}" cy="${yit+pr}" r="${pr}" class="plate"/>`;
+      if(i)g+=ln(cx,yit+pr,cx,yit-40,'ld',`style="stroke:${cl}" marker-end="url(#spl${i})"`)+tx(cx+8,yit-24,`P ${fx(kg(Ps[i]),2)} kg`,'lt','start',`fill:${cl}`);
+      const xd=cx-W/2-26;g+=ln(cx-2,yib,xd-6,yib,'xl')+ln(cx-2,yit,xd-6,yit,'xl')+ln(xd,yit,xd,yib,'dl',AR)+`<circle cx="${cx}" cy="${yib}" r="3" fill="#c8102e"/><circle cx="${cx}" cy="${yit}" r="3" fill="#c8102e"/>`;
+      g+=`<text transform="translate(${xd-7} ${(yit+yib)/2}) rotate(-90)" text-anchor="middle" class="dt">${i?'H'+i:'Hf'} ${Ls[i]}</text>`;}
+    g+=tx(cx,yb+28,labs[i],'cap','middle',cl?`fill:${cl};font-weight:700`:'');
+  });
+  g+=tx(14,22,`선경 d ${p.d} · D ${p.D} · Na ${p.Na}권`,'dt','start');
+  if(!c)g+=tx(14,44,'● 측정점 = 훅 안쪽(선경 내측)','lt','start','fill:#c8102e');
+  $('ssv2').innerHTML=window.NUM?NUM(g):g;
+}
+let CH=null;
+function chart(b,A,B){
+  CH=[b,A,B];const sv=$('sp_ch'),Wd=sv.clientWidth,Ht=sv.clientHeight;if(!Wd)return;
+  const p=P_(),c=b.c,pl=58,pr=18,pt=16,pb=44;
+  let x0,x1;if(c){x0=Math.min(b.Hs,p.H1,p.H2)*0.95;x1=p.Hf*1.03}else{x0=p.Hf*0.97;x1=Math.max(b.Hlim,p.H1,p.H2)*1.06}
+  const PofH=H=>c?(H<=p.Hf?b.k*(p.Hf-H):0):(H>=p.Hf?b.Pi+b.k*(H-p.Hf):0);
+  const ymax=Math.max(kg(PofH(c?x0:x1)),kg(b.Pa),0.01)*1.1;
+  const step=(()=>{const r=ymax/5,p10=Math.pow(10,Math.floor(Math.log10(r)));return[1,2,2.5,5,10].map(m=>m*p10).find(s=>s>=r)})();
+  const X=H=>pl+(Wd-pl-pr)*(H-x0)/(x1-x0),Y=v=>pt+(Ht-pt-pb)*(1-v/ymax);
+  let g='';
+  for(let v=0;v<=ymax+1e-9;v+=step)g+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" class="tk">${+v.toFixed(3)}</text>`;
+  const xs=(x1-x0)/6,p10=Math.pow(10,Math.floor(Math.log10(xs))),xst=[1,2,2.5,5,10].map(m=>m*p10).find(s=>s>=xs);
+  for(let v=Math.ceil(x0/xst)*xst;v<=x1;v+=xst)g+=`<text x="${X(v)}" y="${Ht-pb+18}" text-anchor="middle" class="tk">${+v.toFixed(2)}</text>`;
+  g+=`<text x="${(pl+Wd-pr)/2}" y="${Ht-6}" text-anchor="middle" class="ttl">${c?'압축된 길이 H (mm)':'늘어난 길이 H — 훅 내측 (mm)'}</text><text transform="translate(14 ${(pt+Ht-pb)/2}) rotate(-90)" text-anchor="middle" class="ttl">하중 P (kg)</text>`;
+  // 한계 너머 영역
+  const xl=X(b.Hlim);g+=c?`<rect x="${pl}" y="${pt}" width="${Math.max(0,xl-pl)}" height="${Ht-pt-pb}" class="bad"/>`:`<rect x="${xl}" y="${pt}" width="${Math.max(0,Wd-pr-xl)}" height="${Ht-pt-pb}" class="bad"/>`;
+  g+=`<line x1="${xl}" x2="${xl}" y1="${pt}" y2="${Ht-pb}" class="lm"/><text x="${xl+(c?6:-6)}" y="${pt+14}" text-anchor="${c?'start':'end'}" class="pl" style="fill:#c8102e">변형 시작 한계 ${fx(b.Hlim,1)} mm · ${fx(kg(PofH(b.Hlim)),2)} kg</text>`;
+  // P 선
+  const N=60;let d='';for(let i=0;i<=N;i++){const H=x0+(x1-x0)*i/N;d+=(i?'L':'M')+X(H).toFixed(1)+' '+Y(kg(PofH(H))).toFixed(1)}
+  g+=`<path d="${d}" class="ln"/>`;
+  if(!c&&b.Pi>0)g+=`<circle cx="${X(p.Hf)}" cy="${Y(kg(b.Pi))}" r="4" fill="var(--ink)"/><text x="${X(p.Hf)+8}" y="${Y(kg(b.Pi))-8}" class="pl" style="fill:var(--ink)">초기 장력 ${p.Pi} kg</text>`;
+  [[A,'#1240e0','H1'],[B,'#e8590c','H2']].forEach(([q,cl,nm],j)=>{const x=X(q.H),y=Y(kg(q.P));if(x<pl-1||x>Wd-pr+1)return;
+    g+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${Ht-pb}" stroke="${cl}" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="6" fill="${cl}" stroke="var(--bg)" stroke-width="2"/>`+
+      `<text x="${x+(c?10:-10)}" y="${y+(j?22:-12)}" text-anchor="${c?'start':'end'}" class="pl" style="fill:${cl}">${nm} ${fx(q.H,1)} mm → ${fx(kg(q.P),2)} kg</text>`});
+  sv.innerHTML=g;
+}
+new ResizeObserver(()=>{if(CH)chart(...CH)}).observe($('sp_ch'));
+addEventListener('hashchange',()=>{if(location.hash==='#spring')requestAnimationFrame(()=>CH&&chart(...CH))});
+function all(){inputs();render()}
+document.querySelector('#v-spring').addEventListener('input',e=>{const t=e.target;if(t.id==='sp_m')return;if(!t.dataset.k)return;const v=parseFloat(t.value);if(isFinite(v)&&v>=0){P_()[t.dataset.k]=v;render()}});
+document.querySelector('#v-spring').addEventListener('change',e=>{if(e.target.id==='sp_m'){const m=+e.target.value;P_().m=m;P_().sb=MAT[m][2];all()}});
+$('spk_t').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=b.dataset.t;all()});
+all();
+const mm=$('mSp');if(mm)mm.textContent='압축 · 인장 · 두 길이 비교 · 하중 그래프';
+}
+</script>
+
+
+
+
+
+
+
 
 
 
