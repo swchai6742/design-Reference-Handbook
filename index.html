@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>설계 자료집</title>
+<script id="bom-data">/*BOMDATA:START*/window.BOM_EMBED=null;/*BOMDATA:END*/</script>
 <script id="acct-data">/*ACCT:START*/window.ACCT_EMBED={"v": 1797926857061, "users": [{"id": "관리자", "name": "관리자", "role": "admin", "salt": "a5a87e621ff3a633", "h": "42e466925250f907284f2fc3eec6e679b1ee097de1da2187bd984b22250a53c9", "off": false}, {"id": "사용자1", "name": "사용자1", "role": "user", "salt": "18a4f874ba728966", "h": "714700e6ef9e00038ccd68f155a93e80d197326e9e8f45874e72f76092c92698", "off": false}, {"id": "사용자2", "name": "사용자2", "role": "user", "salt": "5811cc2feefdbf36", "h": "45ed0097a6dfa8380a025cc00a74ca4db1b819b6bf4df1d7f1101a7706330c10", "off": false}, {"id": "사용자3", "name": "사용자3", "role": "user", "salt": "7a62f7957b946da3", "h": "89c782455ce284a0b9714f967eae6733c2d4975d74be0e49155207cc9cc7e187", "off": false}, {"id": "사용자4", "name": "사용자4", "role": "user", "salt": "17d73f8144ec0c7c", "h": "2b5c7a610f2933ddf1b9e2a9eafd6b86ca7a05287e16ca30be66afbcdd79d1b8", "off": false}, {"id": "사용자5", "name": "사용자5", "role": "user", "salt": "48489d5815aa6bdd", "h": "599490b354d95fec54718f65e56b2440587a7d352b925ec986658bd233cb8a84", "off": false}, {"id": "사용자6", "name": "사용자6", "role": "user", "salt": "3cf983440defc81f", "h": "4c43674a4d48d21d03ddffc26d4d37390f84ad3a48e9972f47b52a2a7c104802", "off": false}, {"id": "사용자7", "name": "사용자7", "role": "user", "salt": "ef9babb962ddd6b4", "h": "b948c339d448ab4834e9084bb96e8cc461eff1752deb9b390622f217d731e885", "off": false}, {"id": "사용자8", "name": "사용자8", "role": "user", "salt": "e27e186c0df510b9", "h": "cde0eded6385ce0933ef756d147184f46baf56e55737af44de16d06085aeee53", "off": false}, {"id": "사용자9", "name": "사용자9", "role": "user", "salt": "934e2c757a48c386", "h": "833ceadac0f0268524022f4894e1ba55986bdbd15d7ffb6221594339a1462238", "off": false}]};/*ACCT:END*/</script>
 <script>
 /* 로그인 전에는 내용을 가림 (깜빡임 방지) */
@@ -1049,6 +1050,8 @@ html.pv-open{overflow:hidden}
 .bm-gap{width:1px;height:26px;background:var(--line);margin:0 10px}
 .bm-tool .xls{border-color:#1d7a46!important;color:#1d7a46;font-weight:700}
 .bm-tool .xls:hover{background:#1d7a46;color:#fff}
+.bm-tool .hsave{border-color:#14213d!important;color:#14213d;font-weight:700}
+.bm-tool .hsave:hover{background:#14213d;color:#fff}
 .pv-stage{flex:1;overflow:auto;padding:24px;display:flex;justify-content:center;align-items:flex-start}
 .pv-paper{background:#fff;color:#1b2233;color-scheme:light;box-shadow:0 6px 30px rgba(0,0,0,.35);padding:10mm;font:10.5px/1.4 "Noto Sans KR",sans-serif;flex:none}
 .pv-paper.land{width:297mm;min-height:210mm}.pv-paper.port{width:210mm;min-height:297mm}
@@ -1221,6 +1224,10 @@ html.pv-open{overflow:hidden}
     <button type="button" id="bm_new">새 BOM</button>
     <span class="bm-gap" aria-hidden="true"></span>
     <button type="button" id="bm_xls" class="xls">엑셀로 저장</button>
+    <span class="bm-gap" aria-hidden="true"></span>
+    <button type="button" id="bm_html" class="hsave" title="지금 BOM 원가표와 단가 관리 내용을 넣은 HTML 파일 저장">데이터 포함 HTML 저장</button>
+    <button type="button" id="bm_jx" title="BOM·단가 데이터를 JSON 파일로 백업">백업</button>
+    <button type="button" id="bm_jib" title="JSON 백업 파일 불러오기">백업 불러오기</button><input type="file" id="bm_ji" accept=".json,application/json" hidden>
     <span class="bm-msg" id="bm_msg" aria-live="polite"></span>
   </div>
   <h2 class="bm-ptitle">BOM 원가표</h2>
@@ -1262,7 +1269,14 @@ const DEF={
  cat:[['감속모터','GM 0.4kW 1/30','예시 제조사','EA',520000,'예시'],['베어링 유닛','UCP206','예시 제조사','EA',18000,'예시'],['공압 실린더','ø32×100 ST','예시 제조사','EA',95000,'예시'],['근접 센서','M12 PNP NO','예시 제조사','EA',28000,'예시'],['인버터','0.4kW 단상 220V','예시 제조사','EA',230000,'예시']].map((a,i)=>({id:uid(),k:['구동부','구동부','공압','센서','전장'][i],n:a[0],s:a[1],mk:a[2],u:a[3],p:a[4],r:a[5]}))
 };
 let db={mat:DEF.mat,pmat:null,lab:DEF.lab,cat:DEF.cat,cur:null,saved:[]};
+const hadLocal=!!localStorage.getItem(KEY);
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)db=Object.assign(db,s)}catch(e){}
+/* HTML 파일에 들어 있는 BOM·단가 데이터 적용 (파일이 더 새것일 때만) */
+{const EM=window.BOM_EMBED;if(EM&&EM.v&&EM.db&&EM.v>(db.embv||0)){
+ if(!hadLocal){db=Object.assign(db,JSON.parse(JSON.stringify(EM.db)))}
+ else{for(const k of ['mat','pmat','lab','cat'])if(Array.isArray(EM.db[k]))db[k]=JSON.parse(JSON.stringify(EM.db[k]));
+  const kk=x=>[x.no,x.eq,x.proj,x.date].join('|'),have=new Set((db.saved||[]).map(kk));for(const x of EM.db.saved||[])if(!have.has(kk(x)))db.saved.push(JSON.parse(JSON.stringify(x)))}
+ db.embv=EM.v;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}}
 if(!Array.isArray(db.pmat)){const re=/각관|원관|파이프|형강|강관|pipe/i,mv=db.mat.filter(m=>re.test(m.n));db.mat=db.mat.filter(m=>!re.test(m.n));
  db.pmat=mv.concat(DEF.pmat.filter(d=>!mv.some(m=>m.n.includes(d.n.split(' ')[0]))))}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
@@ -1517,6 +1531,21 @@ async function xlsSave(){const m=$('bm_msg'),say=(t,bad)=>{clearTimeout(msg.t);m
  catch(err){if(err&&(err.name==='AbortError'||err.code==='declined'))say('저장을 취소했습니다',1);else say('저장하지 못했습니다'+(err&&err.code?` (${err.code})`:''),1)}}
 $('bm_print').addEventListener('click',pvOpen);
 $('bm_xls').addEventListener('click',xlsSave);
+async function saveAny(fn,data,type,desc,ext){if(DL){await DL.save({filename:fn,data});return'저장했습니다'}
+ if(window.claude)throw new Error('이 화면에서는 파일 저장을 쓸 수 없습니다');
+ if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:fn,types:[{description:desc,accept:{[type]:[ext]}}]});const w=await h.createWritable();await w.write(new Blob([data],{type}));await w.close();return'저장했습니다'}
+ const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return'다운로드 폴더에 저장했습니다'}
+const tmsg=(t,bad)=>{const m=$('bm_msg');clearTimeout(msg.t);m.textContent=t;m.style.color=bad?'#c8102e':'';msg.t=setTimeout(()=>{m.textContent='';m.style.color=''},6000)};
+const dataNow=()=>{refresh();const d=JSON.parse(JSON.stringify(db));d.cur=b;return d};
+$('bm_html').addEventListener('click',async()=>{try{let t;try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw 0;t=await r.text()}catch(_){throw new Error('이 화면에서는 원본 파일을 읽을 수 없습니다. "백업"으로 JSON을 저장해 주세요')}
+ const re=/\/\*BOMDATA:START\*\/[\s\S]*?\/\*BOMDATA:END\*\//;if(!re.test(t))throw new Error('원본 파일에서 데이터 위치를 찾지 못했습니다');
+ const v=Date.now(),d=dataNow();d.embv=v;const js=JSON.stringify({v,db:d}).replace(/</g,'\\u003c');t=t.replace(re,()=>`/*BOMDATA:START*/window.BOM_EMBED=${js};/*BOMDATA:END*/`);
+ db.embv=v;save();tmsg(await saveAny('index.html',t,'text/html','HTML 문서','.html')+' · BOM '+db.saved.length+'건, 구성품 '+db.cat.length+'종 포함')}
+ catch(err){tmsg(err&&err.name==='AbortError'?'저장을 취소했습니다':(err.message||'저장하지 못했습니다'),1)}});
+$('bm_jx').addEventListener('click',async()=>{try{tmsg(await saveAny('BOM_단가_백업_'+today()+'.json',JSON.stringify({type:'bom-backup',v:Date.now(),db:dataNow()},null,1),'application/json','JSON','.json'))}catch(err){tmsg(err&&err.name==='AbortError'?'저장을 취소했습니다':(err.message||'저장하지 못했습니다'),1)}});
+$('bm_jib').addEventListener('click',()=>$('bm_ji').click());
+$('bm_ji').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const j=JSON.parse(t),d=j.db||j;if(!Array.isArray(d.cat)||!Array.isArray(d.mat))throw 0;
+ const keep=db.embv;db=Object.assign({mat:[],pmat:[],lab:[],cat:[],saved:[],cur:null},d);db.embv=keep;db.saved.forEach(norm);b=norm(db.cur||blank());save();all();tmsg(`백업을 불러왔습니다 · BOM ${db.saved.length}건, 구성품 ${db.cat.length}종`)}).catch(()=>tmsg('올바른 BOM 백업 파일이 아닙니다',1))});
 
 
 // ── 단가 관리 ──
