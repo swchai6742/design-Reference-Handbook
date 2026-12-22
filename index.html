@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>설계 자료집</title>
+<script id="acct-data">/*ACCT:START*/window.ACCT_EMBED={"v": 1797926857061, "users": [{"id": "관리자", "name": "관리자", "role": "admin", "salt": "a5a87e621ff3a633", "h": "42e466925250f907284f2fc3eec6e679b1ee097de1da2187bd984b22250a53c9", "off": false}, {"id": "사용자1", "name": "사용자1", "role": "user", "salt": "18a4f874ba728966", "h": "714700e6ef9e00038ccd68f155a93e80d197326e9e8f45874e72f76092c92698", "off": false}, {"id": "사용자2", "name": "사용자2", "role": "user", "salt": "5811cc2feefdbf36", "h": "45ed0097a6dfa8380a025cc00a74ca4db1b819b6bf4df1d7f1101a7706330c10", "off": false}, {"id": "사용자3", "name": "사용자3", "role": "user", "salt": "7a62f7957b946da3", "h": "89c782455ce284a0b9714f967eae6733c2d4975d74be0e49155207cc9cc7e187", "off": false}, {"id": "사용자4", "name": "사용자4", "role": "user", "salt": "17d73f8144ec0c7c", "h": "2b5c7a610f2933ddf1b9e2a9eafd6b86ca7a05287e16ca30be66afbcdd79d1b8", "off": false}, {"id": "사용자5", "name": "사용자5", "role": "user", "salt": "48489d5815aa6bdd", "h": "599490b354d95fec54718f65e56b2440587a7d352b925ec986658bd233cb8a84", "off": false}, {"id": "사용자6", "name": "사용자6", "role": "user", "salt": "3cf983440defc81f", "h": "4c43674a4d48d21d03ddffc26d4d37390f84ad3a48e9972f47b52a2a7c104802", "off": false}, {"id": "사용자7", "name": "사용자7", "role": "user", "salt": "ef9babb962ddd6b4", "h": "b948c339d448ab4834e9084bb96e8cc461eff1752deb9b390622f217d731e885", "off": false}, {"id": "사용자8", "name": "사용자8", "role": "user", "salt": "e27e186c0df510b9", "h": "cde0eded6385ce0933ef756d147184f46baf56e55737af44de16d06085aeee53", "off": false}, {"id": "사용자9", "name": "사용자9", "role": "user", "salt": "934e2c757a48c386", "h": "833ceadac0f0268524022f4894e1ba55986bdbd15d7ffb6221594339a1462238", "off": false}]};/*ACCT:END*/</script>
+<script>
+/* 로그인 전에는 내용을 가림 (깜빡임 방지) */
+(function(){try{const s=JSON.parse(localStorage.getItem('auth1')||sessionStorage.getItem('auth1')||'null');if(!s||!s.id)document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}})();
+</script>
+<style>
+html.locked body>*:not(#login){display:none!important}
+html:not(.locked) #login{display:none!important}
+</style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314213d'/><circle cx='32' cy='32' r='26' fill='%23fff'/><circle cx='32' cy='32' r='21.5' fill='%23f07a14'/><g fill='%23fff'><circle cx='32' cy='16.5' r='4.3'/><circle cx='45.4' cy='24.25' r='4.3'/><circle cx='45.4' cy='39.75' r='4.3'/><circle cx='32' cy='47.5' r='4.3'/><circle cx='18.6' cy='39.75' r='4.3'/><circle cx='18.6' cy='24.25' r='4.3'/></g><circle cx='32' cy='32' r='9.5' fill='%23fff'/><circle cx='32' cy='32' r='5.5' fill='%2314213d'/></svg>">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="theme-color" content="#14213d">
@@ -28,6 +37,51 @@ button,input,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lg_t">
+ <div class="lg-card">
+  <div class="lg-brand"><span class="lg-logo"><svg aria-hidden="true"><use href="#i-home"/></svg></span><div><b>설계 자료집</b><small>Design Reference Handbook</small></div></div>
+  <h2 id="lg_t">로그인</h2>
+  <p class="lg-sub" id="lg_sub">계정 아이디와 비밀번호를 입력하세요.</p>
+  <form id="lg_form" autocomplete="on">
+   <label id="lg_namew" hidden>이름<input id="lg_name" autocomplete="name"></label>
+   <label>아이디<input id="lg_id" autocomplete="username" required></label>
+   <label>비밀번호<input id="lg_pw" type="password" autocomplete="current-password" required></label>
+   <label id="lg_pw2w" hidden>비밀번호 확인<input id="lg_pw2" type="password" autocomplete="new-password"></label>
+   <label class="lg-chk" id="lg_remw"><input type="checkbox" id="lg_rem" checked> 이 컴퓨터에서 로그인 유지</label>
+   <p class="lg-err" id="lg_err" aria-live="polite"></p>
+   <button type="submit" id="lg_btn">로그인</button>
+  </form>
+  <p class="lg-foot">계정이 없으면 관리자에게 요청하세요.</p>
+ </div>
+</div>
+<style>
+#login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#24365f,#14213d 55%,#0c1428)}
+.lg-card{width:min(400px,100%);background:#fff;color:#1b2233;border-radius:16px;padding:28px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4);color-scheme:light}
+.lg-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.lg-logo{width:46px;height:46px;border-radius:50%;background:#f07a14;color:#fff;display:grid;place-items:center}.lg-logo svg{width:28px;height:28px}
+.lg-brand b{display:block;font-size:20px}.lg-brand small{color:#6b7385;font-size:12px;letter-spacing:.06em}
+#login h2{margin:0;font-size:22px}.lg-sub{margin:4px 0 16px;color:#5b6477;font-size:14px}
+#lg_form{display:grid;gap:12px}
+#lg_form label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#4a5368}
+#lg_form input:not([type=checkbox]){min-height:44px;border:1.5px solid #cfd5e2;border-radius:9px;padding:0 12px;font-size:16px;background:#fff;color:#1b2233}
+#lg_form input:focus{outline:2px solid #1f5fd6;outline-offset:0;border-color:#1f5fd6}
+#lg_form .lg-chk{display:flex;align-items:center;gap:8px;font-weight:600}
+#lg_form .lg-chk input{width:18px;height:18px}
+.lg-err{margin:0;min-height:18px;color:#c8102e;font-size:13.5px;font-weight:600}
+#lg_btn{min-height:46px;border:0;border-radius:10px;background:#1f5fd6;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+#lg_btn:hover{background:#1a4fb8}
+.lg-foot{margin:14px 0 0;text-align:center;color:#8a92a3;font-size:12.5px}
+/* 상단 사용자 표시 */
+.usr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.usr .who{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff}
+.usr .who i{font-style:normal;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
+.usr .role{font-size:11px;font-weight:800;padding:1px 7px;border-radius:4px;background:#f5a524;color:#14213d}
+.usr .role.u{background:rgba(255,255,255,.22);color:#fff}
+.usr a,.usr button{min-height:32px;padding:0 12px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.usr a:hover,.usr button:hover{background:rgba(255,255,255,.12)}
+.strip .hright{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+@media(max-width:700px){.strip .hright{align-items:flex-start}}
+</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="13"/></g></symbol>
@@ -39,16 +93,19 @@ button,input,select{font:inherit;color:inherit}
 <symbol id="i-it" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M5 27h38"/><rect x="9" y="11" width="12" height="11" rx="1.5"/></g><rect x="27" y="30" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M15 22v5M33 27v3" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="i-motor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="5" y="13" width="26" height="22" rx="3"/><path d="M31 19h5v10h-5M36 24h8M10 35v5M26 35v5"/></g><path d="M18 17l-4 8h5l-2 7 7-10h-5l3-5Z" fill="currentColor"/></symbol>
 <symbol id="i-spring" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h24M12 43h24"/><path d="M15 39l18-4-18-5 18-4-18-5 18-4-18-5 18-3"/></g></symbol>
+<symbol id="i-bom" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M11 5h19l8 8v30H11Z"/><path d="M30 5v8h8"/></g><path d="M17 20h15M17 26h15M17 32h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="35" r="5" fill="currentColor"/></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="18" cy="17" r="7"/><path d="M5 40c1-8 6-12 13-12s12 4 13 12"/><circle cx="34" cy="19" r="5.5"/><path d="M31 29c6 0 10 3 12 10"/></g></symbol>
 <symbol id="i-sites" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-8 6-8 30 0 36M24 6c8 6 8 30 0 36M9 15h30M9 33h30"/></g></symbol>
 </defs></svg>
 <script>
 window.ITEMS={
  home:{c:'#14213d',cat:''},
- bearing:{c:'#1f78e0',cat:'s',code:'Br',n:'베어링'},snapring:{c:'#7b5cd6',cat:'s',code:'Sr',n:'스냅링'},key:{c:'#0b9fbd',cat:'s',code:'Ky',n:'키·키홈'},
- shaft:{c:'#3f56d4',cat:'s',code:'Gb',n:'연마봉'},bolt:{c:'#159a82',cat:'s',code:'Bt',n:'볼트·너트'},it:{c:'#de4f93',cat:'s',code:'Ft',n:'끼워맞춤 공차'},
- motor:{c:'#f07a14',cat:'c',code:'Mt',n:'모터용량계산'},spring:{c:'#e9a400',cat:'c',code:'Sp',n:'스프링 계산'},
- sites:{c:'#17a058',cat:'l',code:'Ln',n:'참고 사이트'}};
-window.CATS={s:['규격 자료','#1f5fd6','S'],c:['계산 자료','#ef7a12','C'],l:['참고 사이트','#17a058','L']};
+ bearing:{c:'#1f5fd6',cat:'s',code:'Br',n:'베어링'},snapring:{c:'#2f74e8',cat:'s',code:'Sr',n:'스냅링'},key:{c:'#1a4fb8',cat:'s',code:'Ky',n:'키·키홈'},
+ shaft:{c:'#3b82f6',cat:'s',code:'Gb',n:'연마봉'},bolt:{c:'#2563c9',cat:'s',code:'Bt',n:'볼트·너트'},it:{c:'#4a6fe3',cat:'s',code:'Ft',n:'끼워맞춤 공차'},
+ motor:{c:'#ea7012',cat:'c',code:'Mt',n:'모터용량계산'},spring:{c:'#f59e0b',cat:'c',code:'Sp',n:'스프링 계산'},
+ sites:{c:'#17a058',cat:'l',code:'Ln',n:'참고 사이트'},
+ bom:{c:'#d64541',cat:'q',code:'Bm',n:'BOM 원가표'}};
+window.CATS={s:['규격 자료','#1f5fd6','S'],c:['계산 자료','#ea7012','C'],l:['참고 사이트','#17a058','L'],q:['업무 도구','#d64541','Q']};
 </script>
 <style>
 .strip{background:light-dark(#14213d,#0d1630);color:#fff;padding:16px max(4vw,16px)}
@@ -72,8 +129,17 @@ window.CATS={s:['규격 자료','#1f5fd6','S'],c:['계산 자료','#ef7a12','C']
 .topnav a:hover{color:var(--ink);background:var(--pale)}
 .topnav a:hover .d{transform:scale(1.08)}
 .topnav a[aria-current=page]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
-.topnav .ng{flex:none;margin:0 4px 0 12px;padding:2px 9px;border-radius:4px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;background:var(--gc)}
-@media(max-width:600px){.topnav a{font-size:13.5px;padding-right:10px}.topnav .ng{margin-left:8px}}
+.topnav .wrap{gap:8px!important}
+.topnav .ngrp{flex:none;display:flex;align-items:center;gap:1px;padding:3px 4px 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--gc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--gc) 38%,var(--bg))}
+.topnav .ngrp a{min-height:36px;padding:0 10px 0 4px}
+.topnav .ngrp a .d{width:26px;height:26px}
+.topnav .ngrp a:hover{background:color-mix(in srgb,var(--gc) 16%,var(--bg))}
+.topnav .ngrp a[aria-current=page]{background:var(--gc);color:#fff;border-color:var(--gc)}
+.topnav .ngrp a[aria-current=page] .d{background:#fff;color:var(--gc)}
+.topnav .ng{flex:none;display:inline-flex;align-items:center;gap:5px;margin-right:3px;padding:0 10px 0 3px;min-height:30px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;background:var(--gc)}
+.topnav .ng b{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 12px "Space Grotesk",sans-serif}
+.topnav a.hm{border-color:var(--line)}
+@media(max-width:600px){.topnav a{font-size:13.5px}.topnav .ng{font-size:11px}}
 </style>
 <header class="strip"><div class="wrap">
   <div class="hlft"><span class="hic" id="hic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
@@ -83,9 +149,9 @@ window.CATS={s:['규격 자료','#1f5fd6','S'],c:['계산 자료','#ef7a12','C']
 <nav class="topnav" aria-label="자료 선택"><div class="wrap" style="max-width:none" id="tnav"></div></nav>
 <script>
 {const I=ITEMS,C=CATS,ic=k=>`<span class="d"><svg aria-hidden="true"><use href="#i-${k}"/></svg></span>`;
-let h=`<a href="#home" data-v="home" style="--c:${I.home.c}">${ic('home')}홈</a>`,last='';
-for(const k in I){if(k==='home')continue;const it=I[k];if(it.cat!==last){last=it.cat;h+=`<span class="ng" style="--gc:${C[last][1]}">${C[last][0]}</span>`}
-h+=`<a href="#${k}" data-v="${k}" style="--c:${it.c}">${ic(k)}${it.n}</a>`}
+let h=`<a href="#home" data-v="home" class="hm" style="--c:${I.home.c}">${ic('home')}홈</a>`;
+for(const ck in C){const ks=Object.keys(I).filter(k=>I[k].cat===ck);if(!ks.length)continue;
+ h+=`<div class="ngrp" style="--gc:${C[ck][1]}" role="group" aria-label="${C[ck][0]}"><span class="ng"><b>${C[ck][2]}</b>${C[ck][0]}</span>`+ks.map(k=>`<a href="#${k}" data-v="${k}" style="--c:${I[k].c}">${ic(k)}${I[k].n}</a>`).join('')+'</div>'}
 document.getElementById('tnav').innerHTML=h}
 </script>
 
@@ -105,8 +171,10 @@ document.getElementById('tnav').innerHTML=h}
 #hub{width:100%;height:auto;display:block;max-height:560px}
 #hub .ln{fill:none;stroke:light-dark(#14213d,#8d9bc4);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #hub .nd{cursor:pointer}#hub .nd circle{transition:r .15s}
-#hub .nd:hover circle.o,#hub .nd:focus-visible circle.o{r:40}
-#hub .lbl{font:700 15.5px "Noto Sans KR",sans-serif;fill:var(--ink);text-anchor:middle}
+#hub .nd:hover circle.o,#hub .nd:focus-visible circle.o{r:35}
+#hub .lbl{font:700 14px "Noto Sans KR",sans-serif;fill:var(--ink);text-anchor:middle}
+#hub .zc{font:800 12px "Space Grotesk",sans-serif;fill:#fff;text-anchor:middle}
+#hub .zt{font:800 12.5px "Noto Sans KR",sans-serif;fill:#fff}
 #hub .cl{font:700 17px "Noto Sans KR",sans-serif;fill:#fff;text-anchor:middle}
 #hub .cs{font:600 11px Inter,sans-serif;fill:#fff;opacity:.7;text-anchor:middle;letter-spacing:.12em}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hubw{max-width:560px;margin:0 auto;width:100%}}
@@ -139,54 +207,61 @@ document.getElementById('tnav').innerHTML=h}
     <p class="lead">규격표는 검색·필터와 치수 그림을, 계산 자료는 입력 즉시 결과와 계산식을 보여줍니다. 그림의 원이나 아래 목록에서 항목을 고르세요.</p>
     <div class="legend">
       <a href="#bearing" style="--gc:#1f5fd6"><b>S</b><span>규격 자료<small>부품 치수·공차 표</small></span><i>6 항목</i></a>
-      <a href="#motor" style="--gc:#ef7a12"><b>C</b><span>계산 자료<small>입력하면 바로 계산</small></span><i>2 항목</i></a>
+      <a href="#motor" style="--gc:#ea7012"><b>C</b><span>계산 자료<small>입력하면 바로 계산</small></span><i>2 항목</i></a>
       <a href="#sites" style="--gc:#17a058"><b>L</b><span>참고 사이트<small>직접 추가하는 링크</small></span><i>1 항목</i></a>
+      <a href="#bom" style="--gc:#d64541"><b>Q</b><span>업무 도구<small>BOM 원가표 · 단가 관리</small></span><i>1 항목</i></a>
     </div>
   </div>
   <div class="hubw"><svg id="hub" viewBox="0 0 540 480" role="group" aria-label="자료 구성도"></svg></div>
 </div></div>
 <div class="band boards"><div class="wrap">
   <div class="board" style="--gc:#1f5fd6"><header><b>S</b><h2>규격 자료</h2><span>부품 치수·공차 표</span></header><div class="blist">
-    <a class="hcard" href="#bearing" style="--c:#1f78e0"><span class="ci"><svg aria-hidden="true"><use href="#i-bearing"/></svg></span><span class="code">Br</span>
+    <a class="hcard" href="#bearing" style="--c:#1f5fd6"><span class="ci"><svg aria-hidden="true"><use href="#i-bearing"/></svg></span><span class="code">Br</span>
       <h3>베어링 규격표</h3><p>깊은 홈 볼 · 테이퍼 롤러 · 스러스트 볼. 치수, 정격하중, 단면도, 수명 계산</p><div class="meta"><span id="mB"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#snapring" style="--c:#7b5cd6"><span class="ci"><svg aria-hidden="true"><use href="#i-snapring"/></svg></span><span class="code">Sr</span>
+    <a class="hcard" href="#snapring" style="--c:#2f74e8"><span class="ci"><svg aria-hidden="true"><use href="#i-snapring"/></svg></span><span class="code">Sr</span>
       <h3>스냅링 규격표</h3><p>C형 멈춤링 축용·구멍용, 호칭 ø10~ø100. 링 치수와 홈 가공 치수, 베어링 번호로 찾기</p><div class="meta"><span id="mS"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#key" style="--c:#0b9fbd"><span class="ci"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span class="code">Ky</span>
+    <a class="hcard" href="#key" style="--c:#1a4fb8"><span class="ci"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span class="code">Ky</span>
       <h3>키·키홈 규격표</h3><p>평행 키 b×h, 적용 축지름, 축·허브 홈폭과 깊이(t1·t2), 끼워맞춤별 공차</p><div class="meta"><span id="mK"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#shaft" style="--c:#3f56d4"><span class="ci"><svg aria-hidden="true"><use href="#i-shaft"/></svg></span><span class="code">Gb</span>
+    <a class="hcard" href="#shaft" style="--c:#3b82f6"><span class="ci"><svg aria-hidden="true"><use href="#i-shaft"/></svg></span><span class="code">Gb</span>
       <h3>연마봉 규격표</h3><p>연마봉 ø3~ø95 공차 f7·g6·h6·h7·h8·h9, 최대·최소 지름, H7 구멍과 틈새, 단위 중량</p><div class="meta"><span id="mG"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#bolt" style="--c:#159a82"><span class="ci"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="code">Bt</span>
+    <a class="hcard" href="#bolt" style="--c:#2563c9"><span class="ci"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="code">Bt</span>
       <h3>볼트·너트 규격표</h3><p>육각·렌치·접시머리·둥근머리 볼트 머리 치수, 너트·와셔, 나사 피치·정도, 탭 드릴</p><div class="meta"><span id="mB2"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#it" style="--c:#de4f93"><span class="ci"><svg aria-hidden="true"><use href="#i-it"/></svg></span><span class="code">Ft</span>
+    <a class="hcard" href="#it" style="--c:#4a6fe3"><span class="ci"><svg aria-hidden="true"><use href="#i-it"/></svg></span><span class="code">Ft</span>
       <h3>끼워맞춤 공차</h3><p>용도별 추천 또는 구멍·축 공차역 선택, 치수 허용차와 틈새·죔새를 그림으로 확인 (ø100 이하)</p><div class="meta"><span id="mI"></span><span class="go">열기 →</span></div></a>
   </div></div>
   <div class="bcol">
-  <div class="board one" style="--gc:#ef7a12"><header><b>C</b><h2>계산 자료</h2><span>입력하면 바로 계산</span></header><div class="blist">
-    <a class="hcard" href="#motor" style="--c:#f07a14"><span class="ci"><svg aria-hidden="true"><use href="#i-motor"/></svg></span><span class="code">Mt</span>
+  <div class="board one" style="--gc:#ea7012"><header><b>C</b><h2>계산 자료</h2><span>입력하면 바로 계산</span></header><div class="blist">
+    <a class="hcard" href="#motor" style="--c:#ea7012"><span class="ci"><svg aria-hidden="true"><use href="#i-motor"/></svg></span><span class="code">Mt</span>
       <h3>모터용량계산</h3><p>전동 운반구 구동모터 출력·토크. 주행 저항, 소요 동력, 경사각별 적재 하중</p><div class="meta"><span id="mM"></span><span class="go">열기 →</span></div></a>
-    <a class="hcard" href="#spring" style="--c:#e9a400"><span class="ci"><svg aria-hidden="true"><use href="#i-spring"/></svg></span><span class="code">Sp</span>
+    <a class="hcard" href="#spring" style="--c:#f59e0b"><span class="ci"><svg aria-hidden="true"><use href="#i-spring"/></svg></span><span class="code">Sp</span>
       <h3>스프링 계산</h3><p>압축·인장 코일 스프링 상수, 하중(kg), 전단응력, 변형 한계 길이와 계산식</p><div class="meta"><span id="mSp"></span><span class="go">열기 →</span></div></a>
   </div></div>
   <div class="board one" style="--gc:#17a058"><header><b>L</b><h2>참고 사이트</h2><span>직접 추가하는 링크</span></header><div class="blist">
     <a class="hcard" href="#sites" style="--c:#17a058"><span class="ci"><svg aria-hidden="true"><use href="#i-sites"/></svg></span><span class="code">Ln</span>
       <h3>참고 사이트</h3><p>자주 보는 규격·기술자료·제조사 사이트를 직접 추가해 모아 두는 링크 모음</p><div class="meta"><span id="mS2"></span><span class="go">열기 →</span></div></a>
   </div></div>
+  <div class="board one" style="--gc:#d64541"><header><b>Q</b><h2>업무 도구</h2><span>BOM · 원가 관리</span></header><div class="blist">
+    <a class="hcard" href="#bom" style="--c:#d64541"><span class="ci"><svg aria-hidden="true"><use href="#i-bom"/></svg></span><span class="code">Bm</span>
+      <h3>BOM 원가표</h3><p>철판·파이프·주요구성품·기타·인건비·운반비와 운영관리비·기업이윤까지 원가 합계. 구성품 단가 목록에서 골라 넣기</p><div class="meta"><span id="mQ"></span><span class="go">열기 →</span></div></a>
+  </div></div>
   </div>
 </div></div>
 <script>
-{const I=ITEMS,cx=270,cy=228,R=74,r=34;
-const N=[['bearing',70,66,0,190],['snapring',192,50,0,172],['key',348,50,0,172],['shaft',470,66,0,190],
-['bolt',56,238,1,0],['motor',484,238,1,0],['it',96,384,3,0],['spring',444,384,3,0],['sites',270,404,2,0]];
-const rr=14;let L='',G='';
-for(const [k,x,y,t,ty] of N){let d;
- if(t===1)d=`M${x} ${y}H${cx}`;
- else if(t===2)d=`M${x} ${y}V${cy}`;
- else if(t===3){const s=Math.sign(cx-x),X=cx-s*52;d=`M${x} ${y}H${X+s*rr}Q${X} ${y} ${X} ${y-rr}V${cy}`}
- else{const s=Math.sign(cx-x),v=Math.sign(ty-y),y0=y+r+30;d=`M${x} ${y0}V${ty-v*rr}Q${x} ${ty} ${x+s*rr} ${ty}H${cx}`}
- L+=`<path class="ln" d="${d}"/>`;
- G+=`<a class="nd" href="#${k}" aria-label="${I[k].n}"><circle class="o" cx="${x}" cy="${y}" r="${r}" fill="${I[k].c}"/><svg x="${x-19}" y="${y-19}" width="38" height="38" style="color:#fff" aria-hidden="true"><use href="#i-${k}"/></svg><text class="lbl" x="${x}" y="${y+r+21}">${I[k].n}</text></a>`}
-const H=document.getElementById('hub');
-H.innerHTML=L+`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="#f07a14" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#f07a14"/><svg x="${cx-20}" y="${cy-52}" width="40" height="40" style="color:#fff" aria-hidden="true"><use href="#i-home"/></svg><text class="cl" x="${cx}" y="${cy+12}">설계 자료집</text><text class="cs" x="${cx}" y="${cy+32}">DESIGN REF.</text>`+G}
+{const I=ITEMS,C=CATS,cx=280,cy=290,R=58,r=30;
+const P=[{c:'s',x:8,y:8,w:544,h:178,cn:[280,186],nodes:[['bearing',62,104],['snapring',149,104],['key',236,104],['shaft',324,104],['bolt',411,104],['it',498,104]]},
+ {c:'c',x:8,y:374,w:176,h:138,cn:[128,374],nodes:[['motor',52,444],['spring',140,444]]},
+ {c:'l',x:192,y:374,w:168,h:138,cn:[312,374],nodes:[['sites',276,444]]},
+ {c:'q',x:376,y:374,w:176,h:138,cn:[500,374],nodes:[['bom',464,444]]}];
+let Z='',L='',G='';
+for(const p of P){const col=C[p.c][1];
+ Z+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="16" fill="${col}" fill-opacity=".08" stroke="${col}" stroke-opacity=".45" stroke-width="1.6"/>`+
+  `<g><rect x="${p.x+10}" y="${p.y+10}" rx="11" height="22" width="${C[p.c][0].length*13+34}" fill="${col}"/><text class="zc" x="${p.x+21}" y="${p.y+25.5}">${C[p.c][2]}</text><text class="zt" x="${p.x+34}" y="${p.y+25.5}">${C[p.c][0]}</text></g>`;
+ for(const [k,x,y] of p.nodes)G+=`<a class="nd" href="#${k}" aria-label="${I[k].n}"><circle class="o" cx="${x}" cy="${y}" r="${r}" fill="${I[k].c}"/><svg x="${x-17}" y="${y-17}" width="34" height="34" style="color:#fff" aria-hidden="true"><use href="#i-${k}"/></svg><text class="lbl" x="${x}" y="${y+r+19}">${I[k].n}</text></a>`}
+L+=`<path class="ln" d="M${cx} ${cy-R}V186"/>`;
+L+=`<path class="ln" d="M${cx} ${cy+R}V352M128 374V366Q128 352 142 352H486Q500 352 500 366V374M312 352V374"/>`;
+for(const p of P){const col=C[p.c][1];L+=`<circle cx="${p.cn[0]}" cy="${p.cn[1]}" r="4.5" fill="${col}"/>`}
+const H=document.getElementById('hub');H.setAttribute('viewBox','0 0 560 520');
+H.innerHTML=Z+L+`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="#14213d" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#14213d" stroke="#f5a524" stroke-width="3"/><svg x="${cx-17}" y="${cy-44}" width="34" height="34" style="color:#f5a524" aria-hidden="true"><use href="#i-home"/></svg><text class="cl" x="${cx}" y="${cy+10}">설계 자료집</text><text class="cs" x="${cx}" y="${cy+28}">DESIGN REF.</text>`+G}
 </script>
 </section>
 
@@ -800,6 +875,800 @@ td.pf{color:var(--mute);font-weight:500}
 </div></section>
 </div>
 
+<script id="mkt-data">
+/* MARKET-DATA:START — 매월 시세 갱신 시 이 블록만 바꿉니다 */
+window.MKT={
+ base:'2026-12-04',updated:'2026-12-22',
+ items:[
+  {id:'hr',n:'열연강판 유통가',t:91,d:0,note:'SS400 박판(약 6t 미만) 기준값'},
+  {id:'pl',n:'후판 유통가',t:100,d:1,note:'두께 6t 이상 SS400 후판'},
+  {id:'cr',n:'냉연강판 유통가',t:96,d:0,note:'SPCC 기준값'},
+  {id:'hb',n:'H형강 유통가',t:120,d:-1,note:''},
+  {id:'sh',n:'STS 열연 유통가',t:345,d:0,note:'STS304 두꺼운 판(No.1)'},
+  {id:'sc',n:'STS 냉연 유통가',t:350,d:0,note:'STS304 냉연(2B)'}],
+ rules:[
+  {k:'mat',re:'SPCC|냉연',id:'cr'},
+  {k:'mat',re:'SUS\\s*304|STS\\s*304',id:'sc'},
+  {k:'mat',re:'SS400|열연|일반\\s*강판',id:'hr',alt:'pl'},
+  {k:'pmat',re:'H\\s*형강',id:'hb'}],
+ none:'아연도강판(SGCC), SM45C, SUS316, 알루미늄 판재, 각관·원관·강관, ㄱ·ㄷ형강은 이번 달 공개 자료에서 국내 유통가를 찾지 못했습니다.',
+ src:[
+  {t:'하나증권 철강금속 Weekly 2026.12.07 (국내 철강 유통가, 12/04 기준)',u:'https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%B2%A0%EA%B0%95%EA%B8%88%EC%86%8D%E2%80%9827%EB%85%8420261207%ED%95%98%EB%82%98%EC%A6%9D%EA%B6%8C.pdf'},
+  {t:'아이뉴스24 · 후판 유통가격 기사 (2026.11.20)',u:'https://inews24.com/view/2028638'}]
+};
+/* MARKET-DATA:END */
+</script>
+<div class="view" id="v-bom" hidden>
+<style>
+.bm{--r:#d64541}
+.bm-band{background:light-dark(#f3f4f7,#0c1122)}
+.bm .wrap{display:grid;gap:16px}
+.bm table{font-size:13.5px}
+.bm th,.bm td{padding:4px 5px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line);font-family:inherit;font-weight:inherit;color:inherit;vertical-align:middle}
+.bm thead th{position:static;background:var(--pale);font-weight:700;font-size:12.5px;color:var(--mute);padding:7px 5px;text-align:center}
+.bm tbody tr{cursor:default}.bm tbody tr:hover{background:transparent}
+.bm td.r,.bm th.r{text-align:right}
+.bm td.c{text-align:center}
+.bm td.am{text-align:right;font:600 14px "Space Grotesk",sans-serif;padding-right:10px}
+.bm td.mu{color:var(--mute);font:500 13px "Space Grotesk",sans-serif;text-align:right}
+.bm input,.bm select{width:100%;min-height:32px;border:1px solid transparent;border-radius:5px;background:light-dark(#fffbe6,#2a2610);padding:3px 6px;font-size:13.5px}
+.bm input:hover,.bm select:hover{border-color:var(--line)}
+.bm input:focus,.bm select:focus{outline:2px solid var(--r);outline-offset:-1px;background:var(--bg)}
+.bm input.n{text-align:right;font-family:"Space Grotesk",sans-serif}
+.bm-sec td input.n{width:100%;min-width:72px}.bm-sec td select{min-width:120px}
+.bm ::placeholder{color:var(--mute);opacity:.55}
+.bm-sec input[data-f=u]{width:64px;text-align:center}
+.bm-sec td select.ss{min-width:0!important;width:70px}
+tbody[data-tb=plate] select[data-f=m],tbody[data-tb=shp] select[data-f=m]{min-width:100px!important}
+tbody[data-tb=plate] td.sh{min-width:42px}
+tbody[data-tb=plate] input.n{width:100%!important;min-width:64px}
+tbody[data-tb=plate] td.bm-spc{min-width:0}
+.bm td.sh{color:color-mix(in srgb,var(--sc) 75%,var(--ink));font-weight:700}
+.bm .cc{display:grid;gap:3px;min-width:270px}
+.bm .ro{background:transparent;color:var(--mute)}
+.bm-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.bm-tabs button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.bm-tabs button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+.bm-tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bm-tool button{min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.bm-tool button:hover{border-color:var(--r)}.bm-tool .pri{background:var(--r);border-color:var(--r);color:#fff}
+.bm-tool .sp{flex:1}.bm-msg{font-size:13.5px;color:#17a058}
+.bm-msg .undo{min-height:0!important;padding:2px 10px!important;margin-left:6px;font-size:12.5px!important;border-radius:6px;border:1px solid #17a058!important;color:#17a058;background:var(--bg)}
+.bm-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bm-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.bm-info{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.bm-info label{display:grid;gap:3px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.bm-info label.w{grid-column:1/-1}
+.bm-info h3{grid-column:1/-1;margin:0;font-size:18px}
+.bm-sum{padding:16px}
+.bm-sum h3{margin:0 0 10px;font-size:18px}
+.bm-sum table td{padding:6px 6px;font-size:14px}
+.bm-sum td.am{font-size:15px}
+.bm-sum tr.st td{border-top:2px solid var(--ink);font-weight:700}
+.bm-sum tr.tot td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:17px;color:var(--r);font-weight:700}
+.bm-sum tr.tot td.am{font-size:19px}
+.bm-sum .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+.bm-sum input.rt{width:64px;min-height:28px;display:inline-block;margin-left:6px}
+.bm-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;margin:4px 0 12px;background:var(--pale)}
+.bm-bar span{display:block;height:100%}
+.bm-sec>header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--sc) 7%,var(--bg))}
+.bm-sec>header b{width:28px;height:28px;border-radius:7px;background:var(--sc);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;flex:none}
+.bm-sec>header h3{margin:0;font-size:17px}
+.bm-sec>header .hint{font-size:12.5px;color:var(--mute)}
+.bm-sec>header .stt{margin-left:auto;font:700 17px "Space Grotesk",sans-serif;color:var(--sc);white-space:nowrap}
+.bm-sec>header .stt small{font:600 12px "Noto Sans KR",sans-serif;color:var(--mute);margin-right:6px}
+.bm-sec .scroll{overflow-x:auto}
+.bm-sec table{min-width:860px}
+.bm-sec .ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 12px}
+.bm-add{border:1px dashed var(--line);background:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;color:var(--mute)}
+.bm-add:hover{border-color:var(--sc);color:var(--sc)}
+.bm .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;width:28px;height:30px;opacity:.6}
+.bm .x:hover{color:var(--r);opacity:1}
+.bm .ft label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.bm .ft label input{width:70px}
+.bm .lnk{font-size:13px;color:var(--acc);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+.bm .tag{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--sc) 15%,var(--bg));color:var(--sc);margin-left:4px}
+.bm-cat .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid color-mix(in srgb,var(--sc) 22%,var(--line))}
+.bm-cat .bar input[type=search]{max-width:260px}
+.bm-cat .bar button{min-height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:13.5px;cursor:pointer}
+.bm-cat .bar .pri{background:var(--sc);color:#fff;border-color:var(--sc)}
+.bm-cat .cnt{font-size:13px;color:var(--mute);margin-left:auto}
+.bm-list table td{padding:7px 10px}.bm-list button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px;margin-left:4px}
+.bm .em{text-align:center;color:var(--mute);padding:16px}
+.bm-ptitle{display:none}
+#bm_secs table{table-layout:fixed;min-width:1000px!important}
+#bm_secs tbody td input,#bm_secs tbody td select{width:100%!important;min-width:0!important}
+#bm_secs td .cc,#bm_secs td .cc select{width:100%!important;min-width:0!important}
+#bm_secs table.t-plate thead th:nth-child(1){width:28px}
+#bm_secs table.t-plate thead th:nth-child(2){width:118px}
+#bm_secs table.t-plate thead th:nth-child(4){width:72px}
+#bm_secs table.t-plate thead th:nth-child(8){width:56px}
+#bm_secs table.t-plate thead th:nth-child(9){width:78px}
+#bm_secs table.t-plate thead th:nth-child(10){width:72px}
+#bm_secs table.t-sqp thead th:nth-child(1){width:28px}
+#bm_secs table.t-sqp thead th:nth-child(2){width:130px}
+#bm_secs table.t-sqp thead th:nth-child(6){width:48px}
+#bm_secs table.t-sqp thead th:nth-child(9){width:50px}
+#bm_secs table.t-sqp thead th:nth-child(10){width:56px}
+#bm_secs table.t-rdp thead th:nth-child(1){width:28px}
+#bm_secs table.t-rdp thead th:nth-child(2){width:130px}
+#bm_secs table.t-rdp thead th:nth-child(5){width:48px}
+#bm_secs table.t-rdp thead th:nth-child(8){width:50px}
+#bm_secs table.t-rdp thead th:nth-child(9){width:56px}
+#bm_secs table.t-shp thead th:nth-child(1){width:28px}
+#bm_secs table.t-shp thead th:nth-child(2){width:200px}
+#bm_secs table.t-shp thead th:nth-child(3){width:120px}
+#bm_secs table.t-shp thead th:nth-child(7){width:50px}
+#bm_secs table.t-shp thead th:nth-child(8){width:56px}
+#bm_secs table.t-comp thead th:nth-child(1){width:28px}
+#bm_secs table.t-comp thead th:nth-child(2){width:240px}
+#bm_secs table.t-comp thead th:nth-child(4){width:120px}
+#bm_secs table.t-comp thead th:nth-child(5){width:76px}
+#bm_secs table.t-comp thead th:nth-child(6){width:50px}
+#bm_secs table.t-comp thead th:nth-child(7){width:96px}
+#bm_secs table.t-etc thead th:nth-child(1){width:28px}
+#bm_secs table.t-etc thead th:nth-child(4){width:86px}
+#bm_secs table.t-etc thead th:nth-child(5){width:60px}
+#bm_secs table.t-etc thead th:nth-child(6){width:104px}
+#bm_secs table.t-pnt thead th:nth-child(1){width:28px}
+#bm_secs table.t-pnt thead th:nth-child(3){width:96px}
+#bm_secs table.t-pnt thead th:nth-child(4){width:116px}
+#bm_secs table.t-lab thead th:nth-child(1){width:28px}
+#bm_secs table.t-lab thead th:nth-child(3){width:86px}
+#bm_secs table.t-lab thead th:nth-child(4){width:86px}
+#bm_secs table.t-lab thead th:nth-child(5){width:56px}
+#bm_secs table.t-lab thead th:nth-child(6){width:84px}
+#bm_secs table.t-trn thead th:nth-child(1){width:28px}
+#bm_secs table.t-trn thead th:nth-child(3){width:86px}
+#bm_secs table.t-trn thead th:nth-child(4){width:116px}
+.bm-band.bm{padding-left:max(1.5vw,12px);padding-right:max(1.5vw,12px)}
+.bm-lab{padding:12px 10px!important}.bm-lab h3{font-size:16.5px!important}
+@media print{#bm_secs table{min-width:0!important}}
+
+#bm_cat td input.n{width:100%!important;min-width:96px;font-size:14px;padding-right:8px}
+#bm_cat td:has(> input[data-cf=p]){width:132px}
+#bm_cat td:has(> input[data-cf=rho]){width:96px}
+#bm_cat td:has(> input[data-cf=u]){width:70px}
+#bm_cat .bc-form input#bf_p{font-size:14px}
+
+#pv_wrap{position:fixed;inset:0;z-index:100;background:rgba(15,20,35,.62);display:flex;flex-direction:column}
+#pv_wrap[hidden]{display:none!important}
+html.pv-open{overflow:hidden}
+.pv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px max(2vw,12px);background:#14213d;color:#fff}
+.pv-bar>b{font-size:16px;margin-right:8px}
+.pv-bar .sp{flex:1}
+.pv-bar button{min-height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.pv-bar button:hover{background:rgba(255,255,255,.12)}
+.pv-bar .pri{background:#d64541;border-color:#d64541}
+.pv-or{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
+.pv-or button{border:0;border-radius:0;min-height:34px}
+.pv-or button[aria-pressed=true]{background:#fff;color:#14213d}
+.pv-msg{font-size:13px;font-weight:600;background:#fff;border-radius:6px;padding:2px 8px}
+.pv-msg:empty{display:none}
+.pv-note{font-size:12.5px;opacity:.75;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 8px}
+.bm-gap{width:1px;height:26px;background:var(--line);margin:0 10px}
+.bm-tool .xls{border-color:#1d7a46!important;color:#1d7a46;font-weight:700}
+.bm-tool .xls:hover{background:#1d7a46;color:#fff}
+.pv-stage{flex:1;overflow:auto;padding:24px;display:flex;justify-content:center;align-items:flex-start}
+.pv-paper{background:#fff;color:#1b2233;color-scheme:light;box-shadow:0 6px 30px rgba(0,0,0,.35);padding:10mm;font:10.5px/1.4 "Noto Sans KR",sans-serif;flex:none}
+.pv-paper.land{width:297mm;min-height:210mm}.pv-paper.port{width:210mm;min-height:297mm}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b2233;padding-bottom:6px;margin-bottom:10px}
+.pv-head h1{margin:0;font-size:22px;letter-spacing:.06em}
+.pv-tot{text-align:right}.pv-tot span{display:block;font-size:10px;color:#555}.pv-tot b{font:700 18px "Space Grotesk","Noto Sans KR",sans-serif;color:#c0392b}
+.pv-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;align-items:start}
+.pv-paper.port .pv-top{grid-template-columns:1fr 1fr}
+.pv-info{display:grid;grid-template-columns:1fr;gap:0;border:1px solid #c8cdd8}
+.pv-info div{display:grid;grid-template-columns:92px 1fr;border-bottom:1px solid #e1e4eb}
+.pv-info span{background:#f2f4f8;padding:3px 6px;color:#4a5368;font-weight:600}.pv-info b{padding:3px 6px;font-weight:500;overflow-wrap:anywhere}
+.pv-paper table{border-collapse:collapse;width:100%;font-size:inherit}
+.pv-paper th,.pv-paper td{border:1px solid #c8cdd8;padding:2px 5px;text-align:left;white-space:normal;font-family:inherit;font-weight:inherit;color:inherit;vertical-align:middle;position:static;background:none}
+.pv-paper tbody tr:hover{background:none}
+.pv-sum td{padding:1.5px 6px;font-size:10px}.pv-sum tr.st td{background:#f2f4f8;font-weight:700}.pv-sum tr.tot td{background:#fdecec;font-weight:700;color:#c0392b}
+.pv-det th{background:#e6eaf3;text-align:center;font-weight:700;font-size:10.5px}
+.pv-det td.g{font-size:10px;background:color-mix(in srgb,var(--gc) 14%,#fff);font-weight:700;text-align:center;border-left:3px solid var(--gc)}
+.pv-det td.sp{color:#444;font-size:9.8px}
+.pv-det tr.sub td{background:#f2f4f8;font-weight:700;text-align:right}
+
+.pv-paper .r{text-align:right;font-family:"Space Grotesk","Noto Sans KR",sans-serif;white-space:nowrap}.pv-paper .c{text-align:center}.pv-paper .b{font-weight:700}
+
+.pv-paper,.pv-paper .r,.pv-tot b,.pv-paper td.c{font-family:"Noto Sans KR","Malgun Gothic",sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+.pv-paper .r{font-size:10.5px;padding-right:6px!important}
+.pv-det{table-layout:fixed}
+.pv-det td,.pv-det th,.pv-sum td,.pv-info b,.pv-info span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.pv-det td.r{white-space:nowrap}
+.pv-det th{padding:4px 4px!important}
+.pv-det tr.sub td{background:#dfe5f0!important;border-top:1.5px solid #8892a8!important;font-size:11px;padding:3px 6px!important;color:#14213d}
+.pv-det tr.sub td.r{font-size:11.5px}
+.pv-det tfoot tr.grand td{background:#fbe3e3!important;border-top:2px solid #c0392b!important;border-bottom:2px solid #c0392b!important;color:#b0281c;font-weight:800;font-size:12.5px;text-align:right;padding:5px 6px!important}
+.pv-det tfoot tr.grand td.r{font-size:14px}
+.pv-det tr.sub td,.pv-det tfoot td,.pv-sum td{overflow:visible!important;text-overflow:clip!important}
+.pv-sum tr.st td{background:#dfe5f0!important;font-weight:700;color:#14213d}
+.pv-sum tr.tot td{background:#fbe3e3!important;font-weight:800;color:#b0281c;font-size:11.5px;border-top:1.5px solid #c0392b!important;border-bottom:1.5px solid #c0392b!important}
+.pv-sum tr.tot td.r{font-size:12.5px}
+.pv-sum td.r{width:38%}
+.pv-foot{margin:6px 0 0;text-align:right;font-size:9.5px;color:#777}
+@media print{
+ html.pv-printing body>*:not(#pv_wrap){display:none!important}
+ html.pv-printing #pv_wrap{position:static;background:none;display:block}
+ html.pv-printing .pv-bar{display:none!important}
+ html.pv-printing .pv-stage{padding:0;overflow:visible;display:block}
+ html.pv-printing .pv-paper{box-shadow:none;width:auto;min-height:0;padding:0}
+ html.pv-printing .pv-paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html.pv-printing .pv-det tr{break-inside:avoid}
+}
+
+#bm_sheet{grid-template-columns:204px minmax(0,1fr);align-items:start}
+.bm-mainc{display:grid;gap:16px;min-width:0}
+.bm-side{position:sticky;top:72px;max-height:calc(100vh - 90px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bm-side .sh{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px;background:color-mix(in srgb,#d64541 8%,var(--bg));border-bottom:1px solid var(--line)}
+.bm-side .sh b{font-size:16px}.bm-side .sh span{font-size:12.5px;color:var(--mute)}
+.bm-side>input{margin:10px 10px 4px;width:auto;background:var(--pale)}
+.bm-side .sl{overflow-y:auto;padding:6px 10px 10px;display:grid;gap:8px;align-content:start}
+.bm-side .si{border:1px solid var(--line);border-radius:9px;padding:9px 10px;display:grid;gap:4px;background:var(--bg)}
+.bm-side .si.on{border-color:#d64541;box-shadow:inset 3px 0 0 #d64541}
+.bm-side .si .t b{display:block;font-size:14px;line-height:1.3}.bm-side .si .t span{font-size:12.5px;color:var(--mute)}
+.bm-side .si .m{display:flex;justify-content:space-between;font:500 11.5px "Space Grotesk",sans-serif;color:var(--mute)}
+.bm-side .si .f{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bm-side .si .f b{font:700 14px "Space Grotesk",sans-serif;color:#d64541}
+.bm-side .si button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px;margin-left:3px}
+.bm-side .si button:hover{border-color:#d64541}
+.bm-side .em{font-size:13px;color:var(--mute);text-align:center;padding:14px 4px;margin:0}
+.bm .wrap{max-width:1560px}
+@media(max-width:1100px){#bm_sheet{grid-template-columns:1fr}.bm-side{position:static;max-height:340px}}
+@media print{#bm_sheet{grid-template-columns:1fr}}
+
+.bc-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;padding:12px;border-bottom:2px solid color-mix(in srgb,var(--sc) 30%,var(--line));background:color-mix(in srgb,var(--sc) 12%,var(--bg))}
+.bc-form .fh{flex-basis:100%;font-weight:700;font-size:14px;color:color-mix(in srgb,var(--sc) 75%,var(--ink))}
+.bc-form label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute);width:96px}
+.bc-form label.w2{width:140px}.bc-form select{min-height:32px;border:1px solid color-mix(in srgb,var(--sc) 28%,var(--line));border-radius:5px;background:var(--bg);padding:3px 4px;font-size:13.5px}.bc-form #bf_kn{margin-top:3px}.bc-form label.sm{width:58px}
+.bc-form button{min-height:34px;padding:0 16px;border-radius:7px;border:1px solid var(--sc);background:var(--sc);color:#fff;font-weight:700;cursor:pointer}
+.bm-cat tr.bc-grp td{background:color-mix(in srgb,var(--sc) 20%,var(--bg))!important;padding:6px 10px;border-bottom:1px solid color-mix(in srgb,var(--sc) 35%,var(--line))}
+.bm-cat tr.bc-grp b{font-size:14px;color:color-mix(in srgb,var(--sc) 80%,var(--ink))}.bm-cat tr.bc-grp span{margin-left:8px;font-size:12px;color:var(--mute)}
+.bm-cat tr.flash td{animation:bcf 1.6s ease-out}
+@keyframes bcf{from{background:color-mix(in srgb,#f2b400 45%,var(--bg))}}
+
+.bm .pu{display:flex;gap:4px;align-items:center}.bm .pu select{min-width:70px!important;width:70px}
+.bm .kgb{border:1px solid color-mix(in srgb,var(--sc) 45%,var(--line));background:var(--bg);color:color-mix(in srgb,var(--sc) 75%,var(--ink));border-radius:5px;font-size:12px;font-weight:700;padding:4px 7px;cursor:pointer;white-space:nowrap}
+
+#bm_secs thead th:nth-last-child(1){width:38px}
+#bm_secs thead th:nth-last-child(2){width:110px}
+#bm_secs thead th:nth-last-child(3){width:110px;text-align:right;padding-right:8px}
+#bm_secs tbody td:nth-last-child(3){width:110px;text-align:right}
+#bm_secs th,#bm_secs td{padding-left:4px;padding-right:4px}
+#bm_secs thead th{white-space:normal;line-height:1.25}
+#bm_secs td.am{padding-right:8px}
+#bm_secs table{min-width:880px}
+@media print{#bm_secs table{min-width:0}}
+
+.bm-sub+.bm-sub{border-top:2px solid color-mix(in srgb,var(--sc) 35%,var(--line))}
+.bm-sub .sh{display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:color-mix(in srgb,var(--sc) 13%,var(--bg))}
+.bm-sub .sh b{font-size:15px;color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
+.bm-sub .sh span{font-size:12.5px;color:var(--mute)}
+.bm-sub .sh .sst{margin-left:auto;font:700 15px "Space Grotesk",sans-serif;color:color-mix(in srgb,var(--sc) 75%,var(--ink))}
+.bm-sub .ft{padding:6px 12px}
+@media print{.bm-sub.bm-empty{display:none}.bm-sub .sh{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.bm-mkt{padding:0;border-color:color-mix(in srgb,#d64541 35%,var(--line))}
+.bm-mkt .mh{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:color-mix(in srgb,#d64541 7%,var(--bg));border-bottom:1px solid var(--line)}
+.bm-mkt .mh>b{width:34px;height:34px;border-radius:8px;background:#d64541;color:#fff;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;flex:none}
+.bm-mkt h3{margin:0;font-size:18px}.bm-mkt h3 small{font-size:12.5px;color:var(--mute);font-weight:500;margin-left:6px}
+.bm-mkt .mh p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.bm-mkt table td{padding:7px 10px}.bm-mkt thead th{padding:7px 10px}
+.bm-mkt .mn{margin:0;padding:8px 16px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
+.bm-mkt .mn a{color:var(--acc)}
+.bm .mk{white-space:nowrap}
+.bm .mk .mv{font:600 14px "Space Grotesk",sans-serif;margin-right:6px}
+.bm .mk .ap{border:1px solid #d64541;background:var(--bg);color:#d64541;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700;cursor:pointer;margin-right:4px}
+.bm .mk .ap:hover{background:#d64541;color:#fff}
+.bm .mk .ap.alt{border-color:var(--line);color:var(--mute);font-weight:600}
+.bm .mk .ok{font-size:12px;color:#17a058;font-weight:700;margin-right:4px}
+
+.bm-pf td{border-bottom:1px solid color-mix(in srgb,var(--sc) 22%,var(--line));padding:5px 6px;background:color-mix(in srgb,var(--sc) 10%,var(--bg))}
+.bm-pf tr:first-child td{border-top:2px solid color-mix(in srgb,var(--sc) 45%,var(--line))}
+.bm-pf .lb{text-align:left!important;font-weight:600;font-size:13.5px;padding-left:10px!important}
+.bm-pf .lb>b{display:inline-block;min-width:64px}
+.bm-pf .inl{display:inline-flex;align-items:center;gap:5px;margin:0 6px;font-weight:600;color:var(--mute)}
+.bm-pf .inl input{width:72px!important;min-width:0!important}
+.bm-pf tr.cut td{background:color-mix(in srgb,var(--sc) 16%,var(--bg))}
+.bm-pf tr.cut b{color:color-mix(in srgb,var(--sc) 75%,var(--ink))}
+.bm-pf td.bendc{padding-right:0!important}
+.bm-pf input.bendi{width:96px!important;text-align:right;font-weight:700}
+.bm-pf .fx{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--sc);color:#fff;margin-left:4px;vertical-align:1px}
+@media print{.bm-pf .inl input{width:34px}.bm-pf td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.bm-sec.side{display:grid;grid-template-columns:118px minmax(0,1fr);border-color:color-mix(in srgb,var(--sc) 40%,var(--line))}
+.bm-lab{background:var(--sc);color:#fff;padding:14px 14px;display:flex;flex-direction:column;gap:6px}
+.bm-lab b{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.24);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.bm-lab h3{margin:2px 0 0;font-size:19px;line-height:1.2;color:#fff;word-break:keep-all}
+.bm-lab .stt{font:700 18px "Space Grotesk",sans-serif;color:#fff}
+.bm-lab .stt small{display:block;font:600 11.5px "Noto Sans KR",sans-serif;opacity:.85}
+.bm-lab .hint{margin-top:auto;font-size:11.5px;line-height:1.45;opacity:.88}
+.bm-main{min-width:0;background:color-mix(in srgb,var(--sc) 7%,var(--bg))}
+.bm-sec.side thead th{background:color-mix(in srgb,var(--sc) 18%,var(--bg));color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
+.bm-sec.side tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sc) 5%,transparent)}
+.bm-sec.side td{border-bottom-color:color-mix(in srgb,var(--sc) 22%,var(--line))}
+.bm-sec.side .bm-add{background:var(--bg)}
+.bm-sec.side input,.bm-sec.side select{background:var(--bg);border-color:color-mix(in srgb,var(--sc) 28%,var(--line))}
+@media(max-width:760px){.bm-sec.side{grid-template-columns:1fr}.bm-lab{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}.bm-lab .stt{margin-left:auto;text-align:right}.bm-lab .hint{flex-basis:100%;margin-top:0}}
+@media print{.bm-sec.side{grid-template-columns:132px minmax(0,1fr)}.bm-lab{padding:10px}.bm-lab h3{font-size:15px}.bm-sec .ft{padding:4px 10px}.bm-sec .ft{display:none}.bm-lab,.bm-main,.bm-sec.side thead th,.bm-sec.side td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bm-lab .hint{display:none}}
+
+@media(max-width:900px){.bm-top{grid-template-columns:1fr}}
+@media(max-width:560px){.bm-info{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:10mm}
+ .strip,.topnav,.bm-tabs,.bm-tool,.bm-add,.bm .x,.bm-list,.bm .ft .lnk,.bm-noprint{display:none!important}
+ .bm-band{padding:0!important;background:#fff}
+ .bm input,.bm select{background:transparent!important;border:0!important;appearance:none;-webkit-appearance:none;padding:0 2px;min-height:0}
+ .bm ::placeholder{color:transparent}
+ .bm-sec table{min-width:0}.bm-box{break-inside:avoid-page;border-color:#bbb}
+ .bm-ptitle{display:block;margin:0 0 6px;font-size:22px}
+ .bm-sec.bm-empty{display:none}
+ .bm select.bm-man{display:none}
+ .bm ::-webkit-calendar-picker-indicator{display:none}
+ .bm,.bm *{color-scheme:light}
+}
+</style>
+<section class="band bm-band bm"><div class="wrap">
+  <div class="bm-tabs" role="group" aria-label="화면 선택"><button type="button" data-pg="sheet" aria-pressed="true">BOM 원가표</button><button type="button" data-pg="cat" aria-pressed="false">단가 관리 (철판 · 파이프 · 구성품 · 인건비)</button></div>
+
+  <div id="bm_sheet" style="display:grid;gap:16px">
+  <aside class="bm-side bm-noprint"><div class="sh"><b>저장된 BOM</b><span id="bm_scnt"></span></div><input type="search" id="bm_sq" placeholder="번호 · 프로젝트 · 장비 검색"><div id="bm_saved" class="sl"></div></aside>
+  <div class="bm-mainc">
+  <div class="bm-tool">
+    <button class="pri" type="button" id="bm_print">인쇄</button>
+    <button type="button" id="bm_save">BOM 저장</button>
+    <button type="button" id="bm_copy">복사해서 새로</button>
+    <button type="button" id="bm_new">새 BOM</button>
+    <span class="bm-gap" aria-hidden="true"></span>
+    <button type="button" id="bm_xls" class="xls">엑셀로 저장</button>
+    <span class="bm-msg" id="bm_msg" aria-live="polite"></span>
+  </div>
+  <h2 class="bm-ptitle">BOM 원가표</h2>
+  <div class="bm-top">
+    <div class="bm-box bm-info"><h3>기본 정보</h3>
+      <label>BOM 번호<input id="b_no"></label>
+      <label>작성일<input id="b_date" type="date"></label>
+      <label class="w">프로젝트 · 고객<input id="b_proj" placeholder="예: ○○산업 2호기 라인"></label>
+      <label class="w">장비명<input id="b_eq" placeholder="예: 벨트 컨베이어 3000L"></label>
+      <label>작성자<input id="b_auth"></label>
+      <label>제작 수량 (세트)<input id="b_sets" class="n" inputmode="numeric"></label>
+      <label class="w">메모<input id="b_memo" placeholder="도면 번호, 사양 변경 이력 등"></label>
+    </div>
+    <div class="bm-box bm-sum"><h3>원가 요약 <span style="font-size:13px;color:var(--mute);font-weight:500">· 1세트 기준</span></h3>
+      <div class="bm-bar" id="bm_bar" aria-hidden="true"></div>
+      <table><tbody id="bm_sumtb"></tbody></table>
+    </div>
+  </div>
+  <div id="bm_secs" style="display:grid;gap:16px"></div>
+  </div>
+  </div>
+
+  <div id="bm_cat" hidden style="display:grid;gap:16px"></div>
+  <p class="note bm-noprint">모든 내용은 이 브라우저에 저장됩니다. 단가 관리의 값은 예시이므로 실제 거래 단가로 바꿔 쓰세요. 단가 관리에서 값을 바꾸면 그 품목을 고른 BOM의 금액도 함께 바뀝니다.</p>
+</div></section>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='bom1';
+const num=v=>{const x=parseFloat(String(v??'').replace(/[,\s원₩%]/g,''));return isFinite(x)?x:0};
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const f1=n=>n?(+n.toFixed(n<10?2:1)).toLocaleString('ko-KR'):'';
+const esc=s=>String(s??'').replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const DEF={
+ mat:[['SS400 (일반 강판)',7.85,1300],['SPCC (냉연 강판)',7.85,1450],['SGCC (아연도 강판)',7.85,1550],['SM45C',7.85,1700],['SUS304',7.93,4800],['SUS316',7.98,7200],['AL5052',2.68,7000],['AL6061',2.70,7500]].map(a=>({id:uid(),n:a[0],rho:a[1],p:a[2]})),
+ pmat:[['STKR400 각관 · 흑관',7.85,1450],['STKR400 각관 · 칼라각관',7.85,1650],['STK400 원관 (일반)',7.85,1500],['SPP 배관용 강관',7.85,1450],['SUS304 각관',7.93,5200],['SUS304 원관',7.93,5200],['AL6063 압출 각관',2.70,8000],['SS400 ㄱ형강 (앵글)',7.85,1350],['SS400 ㄷ형강 (찬넬)',7.85,1350],['SS400 H형강',7.85,1400],['SS400 C형강 (립찬넬)',7.85,1450]].map(a=>({id:uid(),n:a[0],rho:a[1],p:a[2]})),
+ lab:[['설계',380000],['기계 가공',320000],['용접 · 제관',320000],['조립',300000],['도장',280000],['전기 배선 · 제어',330000],['시운전 · 설치',330000]].map(a=>({id:uid(),n:a[0],p:a[1]})),
+ cat:[['감속모터','GM 0.4kW 1/30','예시 제조사','EA',520000,'예시'],['베어링 유닛','UCP206','예시 제조사','EA',18000,'예시'],['공압 실린더','ø32×100 ST','예시 제조사','EA',95000,'예시'],['근접 센서','M12 PNP NO','예시 제조사','EA',28000,'예시'],['인버터','0.4kW 단상 220V','예시 제조사','EA',230000,'예시']].map((a,i)=>({id:uid(),k:['구동부','구동부','공압','센서','전장'][i],n:a[0],s:a[1],mk:a[2],u:a[3],p:a[4],r:a[5]}))
+};
+let db={mat:DEF.mat,pmat:null,lab:DEF.lab,cat:DEF.cat,cur:null,saved:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)db=Object.assign(db,s)}catch(e){}
+if(!Array.isArray(db.pmat)){const re=/각관|원관|파이프|형강|강관|pipe/i,mv=db.mat.filter(m=>re.test(m.n));db.mat=db.mat.filter(m=>!re.test(m.n));
+ db.pmat=mv.concat(DEF.pmat.filter(d=>!mv.some(m=>m.n.includes(d.n.split(' ')[0]))))}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const SEC=[
+ {k:'plate',t:'철판 자재',c:'#1f78e0',h:'원장 단가 = 원장 무게 × kg 단가 (단가 관리) · 금액 = 원장 단가 × 원장 수량'},
+ {k:'pipe',t:'파이프 · 형강',c:'#0b9fbd',h:'사각·원형은 치수로 kg/m 자동 계산 · 중량 = kg/m × 길이 × 수량',subs:[['sqp','사각 파이프','가로 A × 세로 B × 두께 t · kg/m = 2t(A+B−3.287t)×비중÷1000 (JIS G 3466)'],['rdp','원형 파이프','외경 D × 두께 t · kg/m = πt(D−t)×비중÷1000 (JIS G 3444)'],['shp','형강','ㄷ형강 · C형강 · 앵글 규격을 고르면 kg/m 자동 · 길이만 입력 (그 외는 ✎ 직접 입력)']]},
+ {k:'comp',t:'주요 구성품',c:'#7b5cd6',h:'단가 관리 목록에서 고르면 규격 · 단가가 따라옵니다'},
+ {k:'etc',t:'기타',c:'#159a82',h:'볼트류, 소모품, 외주 가공품 등'},
+ {k:'pnt',t:'도장',c:'#a65d2e',h:'금액 = 수량 × 단가'},
+ {k:'lab',t:'인건비',c:'#f07a14',h:'금액 = 인원 × 일수 × 공종별 일당'},
+ {k:'trn',t:'운반비',c:'#e9a400',h:'차량, 포장, 크레인 등'}];
+const KEYS=SEC.flatMap(s=>s.subs?s.subs.map(x=>x[0]):[s.k]);
+const pmBy=re=>(db.pmat.find(m=>re.test(m.n))||db.pmat[0])?.id;
+function norm(x){if(!x)return x;if(x.pipe&&!x.shp){x.shp=x.pipe.map(r=>({sp:r.sp||'',m:r.m,kgm:r.kgm||'',len:r.len||'',q:r.q||'',r:r.r||''}))}delete x.pipe;
+ x.sqp??=[{m:pmBy(/각관/),a:'',bb:'',t:'',len:'',q:'1',r:''}];x.rdp??=[{m:pmBy(/원관|강관/),d:'',t:'',len:'',q:'1',r:''}];x.shp??=[{sk:'',sp:'',m:pmBy(/형강/),kgm:'',len:'',q:'1',r:''}];x.pnt??=[{n:'',u:'m²',q:'',p:'',r:''}];return x}
+const RATE=[{k:'oh',t:'운영관리비',c:'#de4f93'},{k:'pf',t:'기업이윤',c:'#d64541'}];
+function newNo(){const d=today().replace(/-/g,'');return`BOM-${d}-${String(db.saved.filter(b=>(b.no||'').includes(d)).length+1).padStart(2,'0')}`}
+function blank(){return norm({no:newNo(),date:today(),proj:'',eq:'',auth:'',sets:'1',memo:'',loss:'0',cut:'0',bend:'',oh:'10',pf:'10',
+ plate:[{m:db.mat[0]?.id,t:'',w:'',l:'',q:'1',r:''}],
+ comp:[{cid:'',q:'1',r:''}],etc:[{n:'',s:'',q:'',u:'EA',p:'',r:''}],lab:[{lid:db.lab[0]?.id,pp:'1',d:'',r:''}],trn:[{n:'',q:'1',p:'',r:''}]})}
+if(!db.cv4){if(Array.isArray(db.pmat)&&!db.pmat.some(m=>/C형강/.test(m.n)))db.pmat.push({id:uid(),n:'SS400 C형강 (립찬넬)',rho:7.85,p:'1450'});db.cv4=1}
+if(!db.kv3){(db.cat||[]).forEach(c=>{if(/^(구동|동력전달)$/.test((c.k||'').trim()))c.k='구동부'});db.kv3=1}
+if(!db.sqv2){const i=db.pmat.findIndex(m=>/STKR400/.test(m.n)&&/각관/.test(m.n)&&!/흑관|칼라/.test(m.n));
+ if(i>=0){const o=db.pmat[i];o.n='STKR400 각관 · 흑관';if(!db.pmat.some(m=>/칼라/.test(m.n)))db.pmat.splice(i+1,0,{id:uid(),n:'STKR400 각관 · 칼라각관',rho:o.rho??7.85,p:String(Math.round(num(o.p)*1.14/10)*10||1650)})}
+ db.sqv2=1}
+db.pmat.forEach(m=>{if(m.rho==null||m.rho==='')m.rho=/SUS|STS/i.test(m.n)?7.93:/AL|알루/i.test(m.n)?2.70:7.85});
+db.saved.forEach(norm);
+let b=norm(db.cur||blank());
+const M=id=>db.mat.find(m=>m.id===id),PM=id=>db.pmat.find(m=>m.id===id),L=id=>db.lab.find(m=>m.id===id),CI=id=>db.cat.find(m=>m.id===id);
+const matOpts=(sel,src=db.mat)=>src.map(m=>`<option value="${m.id}"${m.id===sel?' selected':''}>${esc(m.n)}</option>`).join('');
+const labOpts=sel=>db.lab.map(m=>`<option value="${m.id}"${m.id===sel?' selected':''}>${esc(m.n)}</option>`).join('');
+function catOpts(sel){const g={};for(const c of db.cat)(g[c.k||'기타']??=[]).push(c);
+ let h=`<option value="">— 목록에서 선택 —</option>`;for(const k of Object.keys(g).sort((a,b)=>{const ia=KORD.indexOf(a),ib=KORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'ko')}))h+=`<optgroup label="${esc(k)}">`+g[k].slice().sort((x,y)=>(x.n||'').localeCompare(y.n||'','ko',{numeric:true})).map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.n)} · ${esc(c.s)} (${fmt(c.p)}원)</option>`).join('')+'</optgroup>';
+ return h+`<option value="_"${sel==='_'?' selected':''}>✎ 직접 입력</option>`}
+const I=(f,v,cls='',ph='')=>`<input data-f="${f}" value="${esc(v)}"${cls?` class="${cls}"`:''}${cls==='n'?' inputmode="decimal"':''}${ph?` placeholder="${ph}"`:''}>`;
+const X=i=>`<td><button class="x" type="button" data-del="${i}" aria-label="${i+1}번 행 삭제">×</button></td>`;
+const SHEET={'4x8':['4×8 (1219×2438)',1219,2438],'5x10':['5×10 (1524×3048)',1524,3048]};
+const sh1=v=>v?(Math.round(v*100)/100).toFixed(2):'';
+const LC=(H,B,C,t)=>Math.round((t*(H+2*B+2*C)-6.574*t*t)*7.85/1000*100)/100;
+const SHAPES=[{k:'ch',g:'ㄷ형강 (H×B×t1×t2)',n:'ㄷ형강',re:/ㄷ형강|찬넬/,l:[['75×40×5×7',6.92],['100×50×5×7.5',9.36],['125×65×6×8',13.4],['150×75×6.5×10',18.6],['200×80×7.5×11',24.6],['250×90×9×13',34.6],['300×90×9×13',38.1],['380×100×10.5×16',54.5]]},
+ {k:'lc',g:'C형강 (H×B×C×t)',n:'C형강',re:/C형강|립/,l:[[60,30,10],[75,45,15],[100,50,20],[125,50,20],[150,50,20],[200,75,20]].flatMap(([H,B,C])=>[2.3,3.2].map(t=>[`${H}×${B}×${C}×${t}`,LC(H,B,C,t)]))},
+ {k:'an',g:'등변 앵글 (A×B×t)',n:'앵글',re:/ㄱ형강|앵글/,l:[['25×25×3',1.12],['30×30×3',1.36],['40×40×3',1.83],['50×50×4',3.06],['50×50×6',4.43],['65×65×6',5.91],['75×75×6',6.85],['75×75×9',9.96],['90×90×7',9.59],['100×100×10',14.9],['130×130×9',17.9]]}];
+const shpFind=sk=>{const [k,sp]=String(sk||'').split('|');const g=SHAPES.find(x=>x.k===k);const it=g&&g.l.find(x=>x[0]===sp);return it?{g,sp:it[0],w:it[1]}:null};
+const shpMan=r=>r.sk==='_'||(r.sk==null&&(String(r.sp||'').trim()||String(r.kgm||'').trim()));
+const shpOpts=sel=>`<option value=""${!sel?' selected':''}>— 규격 선택 —</option>`+SHAPES.map(g=>`<optgroup label="${g.g}">`+g.l.map(([sp,w])=>{const v=g.k+'|'+sp;return`<option value="${v}"${v===sel?' selected':''}>${g.n} ${sp} · ${w} kg/m</option>`}).join('')+'</optgroup>').join('')+`<option value="_"${sel==='_'?' selected':''}>✎ 직접 입력</option>`;
+// 행 계산
+function rowCalc(k,r){
+ if(k==='plate'){const m=M(r.m)||{rho:0,p:0};const w1=num(r.t)*num(r.w)*num(r.l)*(num(m.rho)||0)/1e6,wt=w1*num(r.q);const sa=SHEET[r.ss||'4x8'][1]*SHEET[r.ss||'4x8'][2];const sh=num(r.w)*num(r.l)*num(r.q)/sa,shr=Math.round(sh*100)/100;const skg=num(r.t)*sa*(num(m.rho)||0)/1e6,sp=Math.round(skg*num(m.p)),a=sp*shr,q=num(r.q);return{w1,wt,sh,skg,sp,p:num(m.p),up:q?a/q:0,a}}
+ if(k==='sqp'||k==='rdp'||k==='shp'){const m=PM(r.m)||{p:0,rho:7.85};const rho=num(m.rho)||7.85,t=num(r.t);let kgm;
+  if(k==='sqp'){const A=num(r.a),B=num(r.bb);kgm=A&&B&&t?2*t*(A+B-3.287*t)*rho/1000:0}
+  else if(k==='rdp'){const D=num(r.d);kgm=D&&t&&t<D/2?Math.PI*t*(D-t)*rho/1000:0}else kgm=num(r.kgm);
+  const wt=kgm*num(r.len)/1000*num(r.q);return{kgm,wt,p:num(m.p),a:wt*num(m.p)}}
+ if(k==='comp'){const c=r.cid&&r.cid!=='_'?CI(r.cid):null;const p=c?num(c.p):num(r.p);return{c,p,a:p*num(r.q)}}
+ if(k==='etc'||k==='trn'||k==='pnt')return{a:num(r.p)*num(r.q)}
+ if(k==='lab'){const l=L(r.lid);const p=l?num(l.p):0;const md=num(r.pp)*num(r.d);return{p,md,a:md*p}}}
+function rowHTML(k,r,i){const c=rowCalc(k,r);
+ if(k==='plate')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><select data-f="m">${matOpts(r.m)}</select></td><td>${I('t',r.t,'n','t')}</td><td><select data-f="ss" class="ss">${Object.entries(SHEET).map(([v,x])=>`<option value="${v}"${(r.ss||'4x8')===v?' selected':''}>${x[0].split(' ')[0]}</option>`).join('')}</select></td><td>${I('w',r.w,'n')}</td><td>${I('l',r.l,'n')}</td><td>${I('q',r.q,'n')}</td><td class="mu sh" data-o="sh">${sh1(c.sh)}</td><td class="mu bm-spc" data-o="sp" title="원장 무게 × kg 단가">${c.sp?fmt(c.sp):''}</td><td class="mu" data-o="up">${c.up?fmt(c.up):''}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='sqp')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><select data-f="m">${matOpts(r.m,db.pmat)}</select></td><td>${I('a',r.a,'n','A')}</td><td>${I('bb',r.bb,'n','B')}</td><td>${I('t',r.t,'n','t')}</td><td class="mu" data-o="kgm">${f1(c.kgm)}</td><td>${I('len',r.len,'n')}</td><td>${I('q',r.q,'n')}</td><td class="mu" data-o="wt">${f1(c.wt)}</td><td class="mu" data-o="p">${fmt(c.p)}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='rdp')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><select data-f="m">${matOpts(r.m,db.pmat)}</select></td><td>${I('d',r.d,'n','D')}</td><td>${I('t',r.t,'n','t')}</td><td class="mu" data-o="kgm">${f1(c.kgm)}</td><td>${I('len',r.len,'n')}</td><td>${I('q',r.q,'n')}</td><td class="mu" data-o="wt">${f1(c.wt)}</td><td class="mu" data-o="p">${fmt(c.p)}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='shp'){const man=shpMan(r);return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><div class="cc" style="min-width:0;width:190px"><select data-f="sk" style="min-width:0;width:190px">${shpOpts(man?'_':(r.sk||''))}</select>${man?I('sp',r.sp,'','규격 입력 (예: H 150×150×7×10)'):''}</div></td><td><select data-f="m">${matOpts(r.m,db.pmat)}</select></td><td>${man?I('kgm',r.kgm,'n'):`<span class="mu" data-o="kgm" style="display:block">${r.kgm?f1(num(r.kgm)):''}</span>`}</td><td>${I('len',r.len,'n')}</td><td>${I('q',r.q,'n')}</td><td class="mu" data-o="wt">${f1(c.wt)}</td><td class="mu" data-o="p">${fmt(c.p)}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;}
+ if(k==='comp'){const man=r.cid==='_',cc=c.c;
+  return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><div class="cc"><select data-f="cid"${man?' class="bm-man"':''}>${catOpts(r.cid)}</select>${man?I('n',r.n,'','품명 입력'):''}</div></td><td>${man?I('s',r.s,'','규격 · 모델'):`<span class="mu" style="text-align:left;display:block">${esc(cc?.s||'')}</span>`}</td><td>${man?I('mk',r.mk,'','제조사'):`<span class="mu" style="text-align:left;display:block">${esc(cc?.mk||'')}</span>`}</td><td>${I('q',r.q,'n')}</td><td class="c mu">${esc(man?(r.u||'EA'):(cc?.u||''))}</td><td>${man?I('p',r.p,'n'):`<span class="mu" data-o="p" style="display:block">${cc?fmt(c.p):''}</span>`}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`}
+ if(k==='etc')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td>${I('n',r.n)}</td><td>${I('s',r.s)}</td><td>${I('q',r.q,'n')}</td><td>${I('u',r.u)}</td><td>${I('p',r.p,'n')}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='pnt')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td>${I('n',r.n,'','예: 분체도장 · 우레탄 2코트')}</td><td>${I('q',r.q,'n')}</td><td>${I('p',r.p,'n')}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='lab')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td><select data-f="lid">${labOpts(r.lid)}</select></td><td>${I('pp',r.pp,'n')}</td><td>${I('d',r.d,'n')}</td><td class="mu" data-o="md">${f1(c.md)}</td><td class="mu" data-o="p">${fmt(c.p)}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`;
+ if(k==='trn')return`<tr data-i="${i}"><td class="c mu">${i+1}</td><td>${I('n',r.n,'','예: 5톤 화물차')}</td><td>${I('q',r.q,'n')}</td><td>${I('p',r.p,'n')}</td><td class="am" data-o="a">${c.a?fmt(c.a):''}</td><td>${I('r',r.r)}</td>${X(i)}</tr>`}
+const HEAD={plate:['No','재질','두께 t (mm)','원장','가로 (mm)','세로 (mm)','수량','원장 수량','원장 단가 (원/장)','개당 단가','금액','비고',''],
+ sqp:['No','재질','가로 A (mm)','세로 B (mm)','두께 t (mm)','kg/m','길이 (mm)','수량','총 kg','kg 단가','금액','비고',''],
+ rdp:['No','재질','외경 D (mm)','두께 t (mm)','kg/m','길이 (mm)','수량','총 kg','kg 단가','금액','비고',''],
+ shp:['No','규격','재질','단위중량 (kg/m)','길이 (mm)','수량','총 kg','kg 단가','금액','비고',''],
+ comp:['No','품명 (단가 관리 목록)','규격 · 모델','제조사','수량','단위','단가','금액','비고',''],
+ etc:['No','품명','규격','수량','단위','단가','금액','비고',''],
+ pnt:['No','도장 종류','수량','단가','금액','비고',''],
+ lab:['No','공종','인원','일수','인·일','일당','금액','비고',''],
+ trn:['No','항목','횟수','단가','금액','비고','']};
+const NEWROW={plate:()=>({m:b.plate.at(-1)?.m||db.mat[0]?.id,ss:b.plate.at(-1)?.ss||'4x8',t:'',w:'',l:'',q:'1',r:''}),sqp:()=>({m:b.sqp.at(-1)?.m||pmBy(/각관/),a:'',bb:'',t:'',len:'',q:'1',r:''}),rdp:()=>({m:b.rdp.at(-1)?.m||pmBy(/원관|강관/),d:'',t:'',len:'',q:'1',r:''}),shp:()=>({sk:'',sp:'',m:b.shp.at(-1)?.m||pmBy(/형강/),kgm:'',len:'',q:'1',r:''}),comp:()=>({cid:'',q:'1',r:''}),etc:()=>({n:'',s:'',q:'',u:'EA',p:'',r:''}),pnt:()=>({n:'',u:b.pnt.at(-1)?.u||'m²',q:'',p:'',r:''}),lab:()=>({lid:db.lab[0]?.id,pp:'1',d:'',r:''}),trn:()=>({n:'',q:'1',p:'',r:''})};
+function secs(){$('bm_secs').innerHTML=SEC.map((s,n)=>`<div class="bm-box bm-sec side" data-k="${s.k}" style="--sc:${s.c}"><aside class="bm-lab"><b>${n+1}</b><h3>${s.t}</h3><span class="stt"><small>소계</small><span data-st="${s.k}">0</span></span><span class="hint">${s.h}</span></aside>
+ <div class="bm-main">${s.subs?s.subs.map(([k,t,h])=>`<div class="bm-sub" data-sub="${k}"><div class="sh"><b>${t}</b><span>${h}</span><span class="sst" data-sst="${k}">0</span></div><div class="scroll"><table class="t-${k}"><thead><tr>${HEAD[k].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody data-tb="${k}">${b[k].map((r,i)=>rowHTML(k,r,i)).join('')}</tbody></table></div><div class="ft"><button class="bm-add" type="button" data-add="${k}">+ ${t} 추가</button></div></div>`).join('')+`</div></div>`:`<div class="scroll"><table class="t-${s.k}"><thead><tr>${HEAD[s.k].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody data-tb="${s.k}">${b[s.k].map((r,i)=>rowHTML(s.k,r,i)).join('')}</tbody>${s.k==='plate'?`<tfoot class="bm-pf">
+ <tr class="cut"><td class="c mu">✂</td><td colspan="9" class="lb"><b>컷팅 비용</b> <span class="fx">고정</span><label class="inl">= 철판 자재 금액 ×<input data-top="cut" class="n" value="${esc(b.cut??'0')}" aria-label="컷팅 비용 비율">%</label></td><td class="am" id="bm_pcut">0</td><td colspan="2"></td></tr>
+ <tr class="cut bend"><td class="c mu">∠</td><td colspan="9" class="lb"><b>절곡비</b> <span class="fx">고정</span><span class="inl">직접 입력</span></td><td class="am bendc"><input data-top="bend" class="n bendi" inputmode="numeric" value="${esc(b.bend?fmt(num(b.bend)):'')}" placeholder="0" aria-label="절곡비 금액"></td><td colspan="2"></td></tr>
+ </tfoot>`:''}</table></div>
+ <div class="ft"><button class="bm-add" type="button" data-add="${s.k}">+ 행 추가</button></div></div></div>`}`).join('')}
+function sums(){const S={};for(const k of KEYS)S[k]=(b[k]||[]).reduce((t,r)=>t+rowCalc(k,r).a,0);S.pipe=S.sqp+S.rdp+S.shp;
+ S.plateRaw=S.plate;S.plateMat=S.plate;S.cut=S.plateMat*num(b.cut)/100;S.bend=num(b.bend);S.plate=S.plateMat+S.cut+S.bend;
+ S.mat=S.plate+S.pipe+S.comp+S.etc;S.dir=S.mat+S.pnt+S.lab+S.trn;S.oh=S.dir*num(b.oh)/100;S.pf=(S.dir+S.oh)*num(b.pf)/100;S.tot=S.dir+S.oh+S.pf;return S}
+function refresh(){const S=sums();
+ for(const k of KEYS){const tb=document.querySelector(`[data-tb="${k}"]`);if(!tb)continue;
+  b[k].forEach((r,i)=>{const c=rowCalc(k,r),tr=tb.rows[i];if(!tr)return;for(const o of tr.querySelectorAll('[data-o]')){const v=c[o.dataset.o];o.textContent=o.dataset.o==='a'?(v?fmt(v):''):(o.dataset.o==='p'||o.dataset.o==='up'||o.dataset.o==='sp')?(v?fmt(v):''):o.dataset.o==='sh'?sh1(v):f1(v)}});
+  const ss=document.querySelector(`[data-sst="${k}"]`);if(ss){ss.textContent=fmt(S[k]);tb.closest('.bm-sub').classList.toggle('bm-empty',!S[k])}}
+ for(const s of SEC){const st=document.querySelector(`[data-st="${s.k}"]`);if(!st)continue;st.textContent=fmt(S[s.k]);st.closest('.bm-sec').classList.toggle('bm-empty',!S[s.k])}
+ {const a=$('bm_pmat'),c=$('bm_pcut');if(a)a.textContent=fmt(S.plateMat);if(c)c.textContent=S.cut?fmt(S.cut):'0'}
+ const parts=[...SEC.map(s=>[s.t+(s.k==='plate'?' (컷팅 · 절곡 포함)':''),s.c,S[s.k]]),...RATE.map(r=>[r.t,r.c,S[r.k]])];
+ $('bm_bar').innerHTML=S.tot?parts.map(p=>`<span title="${esc(p[0])} ${(p[2]/S.tot*100).toFixed(1)}%" style="width:${p[2]/S.tot*100}%;background:${p[1]}"></span>`).join(''):'';
+ const pc=v=>S.tot?`<span style="color:var(--mute);font-size:12.5px;margin-left:6px">${(v/S.tot*100).toFixed(1)}%</span>`:'';
+ const row=(p,v,cls='')=>`<tr class="${cls}"><td><span class="dot" style="background:${p[1]}"></span>${p[0]}</td><td class="am">${fmt(v)}${pc(v)}</td></tr>`;
+ const sets=Math.max(1,num(b.sets)||1);
+ $('bm_sumtb').innerHTML=parts.slice(0,4).map((p,i)=>row(p,p[2])).join('')+
+  `<tr class="st"><td>재료비 합계</td><td class="am">${fmt(S.mat)}${pc(S.mat)}</td></tr>`+row(parts[4],parts[4][2])+row(parts[5],parts[5][2])+row(parts[6],parts[6][2])+
+  `<tr class="st"><td>직접 원가 (재료비 + 도장 + 인건비 + 운반비)</td><td class="am">${fmt(S.dir)}</td></tr>`+
+  `<tr><td><span class="dot" style="background:${RATE[0].c}"></span>운영관리비<input class="n rt" data-top="oh" value="${esc(b.oh)}" aria-label="운영관리비율"> % <span class="mu" style="font-size:12px">× 직접 원가</span></td><td class="am">${fmt(S.oh)}</td></tr>`+
+  `<tr><td><span class="dot" style="background:${RATE[1].c}"></span>기업이윤<input class="n rt" data-top="pf" value="${esc(b.pf)}" aria-label="기업이윤율"> % <span class="mu" style="font-size:12px">× (직접 원가 + 관리비)</span></td><td class="am">${fmt(S.pf)}</td></tr>`+
+  `<tr class="tot"><td>총 금액 (1세트, VAT 별도)</td><td class="am">${fmt(S.tot)}</td></tr>`+
+  (sets>1?`<tr><td>${sets}세트 합계</td><td class="am">${fmt(S.tot*sets)}</td></tr>`:'')+
+  `<tr><td class="mu" style="text-align:left">부가세 10% 포함 ${sets>1?'('+sets+'세트)':''}</td><td class="am" style="color:var(--mute)">${fmt(S.tot*sets*1.1)}</td></tr>`;
+ b._tot=S.tot;db.cur=b;save();
+ const mq=$('mQ');if(mq)mq.textContent=db.saved.length?`저장된 BOM ${db.saved.length}건 · 구성품 ${db.cat.length}종`:`구성품 단가 ${db.cat.length}종 등록`}
+const TOPF=['no','date','proj','eq','auth','sets','memo'];
+function loadTop(){for(const f of TOPF)$('b_'+f).value=b[f]??''}
+for(const f of TOPF)$('b_'+f).addEventListener('input',e=>{b[f]=e.target.value;refresh()});
+function all(){loadTop();secs();refresh();list()}
+const sheet=$('bm_sheet');
+sheet.addEventListener('input',e=>{const t=e.target;if(t.dataset.top){const nm=t.dataset.top,pos=t.selectionStart;b[nm]=t.value;refresh();
+ const n=document.querySelector(`#bm_sumtb [data-top="${nm}"]`);if(n&&n!==t){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}return}
+ const f=t.dataset.f;if(!f)return;const tb=t.closest('[data-tb]');if(!tb)return;const k=tb.dataset.tb,i=+t.closest('tr').dataset.i;b[k][i][f]=t.value;
+ if(k==='shp'&&f==='sk'){const r=b[k][i],h=shpFind(t.value);if(h){r.sp=h.g.n+' '+h.sp;r.kgm=String(h.w);const m=db.pmat.find(x=>h.g.re.test(x.n));if(m)r.m=m.id}else if(t.value==='_'){r.sp=r.sp||'';}else{r.sp='';r.kgm=''}}
+ if(t.tagName==='SELECT'){if(k==='comp'&&t.value==='_'){const r=b[k][i];r.n??='';r.s??='';r.mk??='';r.p??='';r.u??='EA'}tb.rows[i].outerHTML=rowHTML(k,b[k][i],i)}
+ refresh()});
+sheet.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.f){/* handled in input */}});
+sheet.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.top==='bend'){const v=num(t.value);t.value=v?fmt(v):'';b.bend=v?String(v):'';save();return}if(t.dataset&&t.dataset.f==='p'&&t.value){const v=num(t.value);if(v){t.value=fmt(v);const tr=t.closest('tr'),k=t.closest('[data-tb]').dataset.tb;b[k][+tr.dataset.i].p=t.value;save()}}});
+const totKg=()=>['plate','sqp','rdp','shp'].reduce((t,k)=>t+(b[k]||[]).reduce((u,r)=>u+(rowCalc(k,r).wt||0),0),0);
+sheet.addEventListener('click',e=>{const kb=e.target.closest('[data-kg]');if(kb){const i=+kb.dataset.kg,v=Math.round(totKg()*10)/10;b.pnt[i].q=v?String(v):'';const tb=document.querySelector('[data-tb="pnt"]');tb.rows[i].outerHTML=rowHTML('pnt',b.pnt[i],i);refresh();return}
+ const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]'),g=e.target.closest('[data-goto]');
+ if(a){const k=a.dataset.add;b[k].push(NEWROW[k]());const tb=document.querySelector(`[data-tb="${k}"]`);tb.insertAdjacentHTML('beforeend',rowHTML(k,b[k].at(-1),b[k].length-1));refresh();const el=tb.rows[tb.rows.length-1].querySelector('input,select');el&&el.focus()}
+ if(d){const k=d.closest('[data-tb]').dataset.tb;b[k].splice(+d.dataset.del,1);if(!b[k].length)b[k].push(NEWROW[k]());const tb=document.querySelector(`[data-tb="${k}"]`);tb.innerHTML=b[k].map((r,i)=>rowHTML(k,r,i)).join('');refresh()}
+ if(g)page('cat')});
+const msg=t=>{$('bm_msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('bm_msg').textContent='',1800)};
+function list(){const q=(($('bm_sq')||{}).value||'').trim().toLowerCase();const L=db.saved.map((x,i)=>[x,i]).filter(([x])=>!q||[x.no,x.proj,x.eq,x.date].join(' ').toLowerCase().includes(q));
+ $('bm_scnt').textContent=db.saved.length?`${db.saved.length}건`:'';
+ $('bm_saved').innerHTML=L.length?L.map(([x,i])=>`<div class="si${x.no===b.no?' on':''}"><div class="t"><b>${esc(x.eq||'(장비명 없음)')}</b><span>${esc(x.proj||'')}</span></div><div class="m"><span>${esc(x.no)}</span><span>${esc(x.date||'')}</span></div><div class="f"><b>${fmt(x._tot||0)}원</b><span><button data-ld="${i}">불러오기</button><button data-rm="${i}">삭제</button></span></div></div>`).join(''):`<p class="em">${db.saved.length?'검색 결과가 없습니다.':'아직 저장된 BOM이 없습니다.<br>"BOM 저장"을 누르면 여기에 쌓입니다.'}</p>`}
+$('bm_save').addEventListener('click',()=>{refresh();const c=JSON.parse(JSON.stringify(b));const i=db.saved.findIndex(s=>s.no===c.no);if(i>=0)db.saved[i]=c;else db.saved.unshift(c);save();list();refresh();msg(i>=0?'덮어써서 저장함':'목록에 저장함')});
+$('bm_copy').addEventListener('click',()=>{b=JSON.parse(JSON.stringify(b));b.no=newNo();b.date=today();all();msg('복사본 · 번호 새로 부여')});
+$('bm_new').addEventListener('click',()=>{const prev=JSON.parse(JSON.stringify(b)),dirty=(b._tot||0)>0||b.proj||b.eq;
+ b=blank();all();window.scrollTo({top:0,behavior:'smooth'});
+ const m=$('bm_msg');clearTimeout(msg.t);if(!dirty){msg('새 BOM');return}
+ m.innerHTML='입력 내용을 지웠습니다 <button type="button" class="undo">되돌리기</button>';
+ m.querySelector('.undo').onclick=()=>{b=norm(prev);all();msg('되돌림')};msg.t=setTimeout(()=>m.textContent='',8000)});
+$('bm_sq').addEventListener('input',list);
+$('bm_saved').addEventListener('click',e=>{const ld=e.target.closest('[data-ld]'),rm=e.target.closest('[data-rm]');
+ if(ld){b=norm(JSON.parse(JSON.stringify(db.saved[+ld.dataset.ld])));all();msg('불러옴');window.scrollTo({top:0,behavior:'smooth'})}
+ if(rm){if(!rm.dataset.arm){rm.dataset.arm=1;rm.textContent='삭제 확인';setTimeout(()=>{delete rm.dataset.arm;rm.textContent='삭제'},2500);return}db.saved.splice(+rm.dataset.rm,1);save();list();refresh()}});
+// ── 인쇄 미리보기 · 엑셀 저장 ──
+function pvData(){const S=sums(),sets=Math.max(1,num(b.sets)||1);const G=[];const nz=v=>num(v)||0;
+ const add=(t,c,rows,sub,extra)=>{rows=rows.filter(Boolean);if(rows.length||sub)G.push({t,c,rows:rows.concat(extra||[]),sub})};
+ const has=r=>Object.entries(r).some(([k,v])=>!['m','ss','u','lid','cid','q'].includes(k)&&String(v??'').trim()!=='');
+ add('철판 자재','#1f78e0',b.plate.filter(has).map(r=>{const c=rowCalc('plate',r),m=M(r.m);return{n:'철판 '+(m?m.n:''),s:`${r.t||'-'}t × ${r.w||'-'} × ${r.l||'-'}`+(c.sh?` · ${SHEET[r.ss||'4x8'][0].split(' ')[0]} 원장 ${sh1(c.sh)}장`:''),q:nz(r.q),u:'EA',p:c.up,a:c.a,r:r.r}}),S.plate,
+  [...(S.cut?[{n:'컷팅 비용',s:`철판 자재 금액 × ${b.cut}%`,a:S.cut,cut:1}]:[]),...(S.bend?[{n:'절곡비',s:'직접 입력',a:S.bend,cut:1}]:[])]);
+ const pipe=(k,lab,dim)=>b[k].filter(has).map(r=>{const c=rowCalc(k,r),m=PM(r.m);return{n:(m?m.n:lab),s:dim(r)+` × L${r.len||'-'}`,q:nz(r.q),u:'EA',p:nz(r.q)?c.a/nz(r.q):0,a:c.a,r:r.r}});
+ add('파이프 · 형강','#0b9fbd',[...pipe('sqp','사각파이프',r=>`□${r.a||'-'}×${r.bb||'-'}×${r.t||'-'}t`),...pipe('rdp','원형파이프',r=>`ø${r.d||'-'}×${r.t||'-'}t`),...pipe('shp','',r=>r.sp||'')],S.pipe);
+ add('주요 구성품','#7b5cd6',b.comp.filter(r=>r.cid&&(r.cid!=='_'||String(r.n||'').trim()||num(r.p))).map(r=>{const c=rowCalc('comp',r),ci=c.c;return ci?{n:ci.n,s:[ci.s,ci.mk].filter(Boolean).join(' · '),q:nz(r.q),u:ci.u||'EA',p:c.p,a:c.a,r:r.r}:{n:r.n||'',s:[r.s,r.mk].filter(Boolean).join(' · '),q:nz(r.q),u:r.u||'EA',p:c.p,a:c.a,r:r.r}}),S.comp);
+ add('기타','#159a82',b.etc.filter(has).map(r=>({n:r.n,s:r.s,q:nz(r.q),u:r.u||'',p:nz(r.p),a:rowCalc('etc',r).a,r:r.r})),S.etc);
+ add('도장','#a65d2e',b.pnt.filter(has).map(r=>({n:r.n,s:'',q:nz(r.q),u:'',p:nz(r.p),a:rowCalc('pnt',r).a,r:r.r})),S.pnt);
+ add('인건비','#f07a14',b.lab.filter(r=>nz(r.d)).map(r=>{const c=rowCalc('lab',r),l=L(r.lid);return{n:l?l.n:'',s:`${r.pp||0}인 × ${r.d||0}일`,q:c.md,u:'인·일',p:c.p,a:c.a,r:r.r}}),S.lab);
+ add('운반비','#e9a400',b.trn.filter(has).map(r=>({n:r.n,s:'',q:nz(r.q),u:'회',p:nz(r.p),a:rowCalc('trn',r).a,r:r.r})),S.trn);
+ const info=[['BOM 번호',b.no],['작성일',b.date],['프로젝트 · 고객',b.proj],['장비명',b.eq],['작성자',b.auth],['제작 수량',sets+' 세트'],['메모',b.memo]];
+ const sum=[['철판 자재 (컷팅 · 절곡 포함)',S.plate],['파이프 · 형강',S.pipe],['주요 구성품',S.comp],['기타',S.etc],['재료비 합계',S.mat,'st'],['도장',S.pnt],['인건비',S.lab],['운반비',S.trn],['직접 원가',S.dir,'st'],[`운영관리비 (${b.oh||0}%)`,S.oh],[`기업이윤 (${b.pf||0}%)`,S.pf],['총 금액 (1세트, VAT 별도)',S.tot,'tot']];
+ if(sets>1)sum.push([`${sets}세트 합계`,S.tot*sets,'st']);sum.push([`부가세 10% 포함${sets>1?' ('+sets+'세트)':''}`,S.tot*sets*1.1]);
+ return{info,sum,G,S}}
+let pvOr='port';
+function pvHTML(){const d=pvData(),qf=v=>v?(Number.isInteger(v)?fmt(v):(+v.toFixed(2)).toLocaleString('ko-KR')):'';
+ const info=d.info.filter(x=>String(x[1]??'').trim()).map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
+ const sum=d.sum.map(x=>`<tr class="${x[2]||''}"><td>${esc(x[0])}</td><td class="r">${fmt(x[1])}</td></tr>`).join('');
+ const rows=d.G.length?d.G.map(g=>g.rows.map((r,i)=>`<tr${r.cut?' class="cut"':''}>${i===0?`<td class="g" rowspan="${g.rows.length+1}" style="--gc:${g.c}">${esc(g.t)}</td>`:''}<td class="c">${r.cut?'':i+1}</td><td>${esc(r.n)}</td><td class="sp">${esc(r.s)}</td><td class="r">${r.cut?'':qf(r.q)}</td><td class="c">${esc(r.u||'')}</td><td class="r">${r.cut?'':(r.p?fmt(r.p):'')}</td><td class="r b">${fmt(r.a)}</td><td class="sp">${esc(r.r||'')}</td></tr>`).join('')+`<tr class="sub"><td colspan="6">${esc(g.t)} 소계</td><td class="r b">${fmt(g.sub)}</td><td></td></tr>`).join(''):'<tr><td colspan="9" class="c" style="padding:20px;color:#777">입력된 항목이 없습니다.</td></tr>';
+ return`<div class="pv-paper ${pvOr}"><div class="pv-head"><h1>BOM 원가표</h1><div class="pv-tot"><span>총 금액 (1세트, VAT 별도)</span><b>${fmt(d.S.tot)}원</b></div></div>
+ <div class="pv-top"><div class="pv-info">${info}</div><table class="pv-sum"><tbody>${sum}</tbody></table></div>
+ <table class="pv-det"><colgroup><col style="width:11%"><col style="width:4%"><col style="width:19%"><col><col style="width:5%"><col style="width:5%"><col style="width:9%"><col style="width:11%"><col style="width:6%"></colgroup><thead><tr><th>구분</th><th>No</th><th>품명</th><th>규격 · 사양</th><th>수량</th><th>단위</th><th>단가</th><th>금액</th><th>비고</th></tr></thead><tbody>${rows}</tbody>${d.G.length?`<tfoot><tr class="grand"><td colspan="6">총 금액 (1세트, VAT 별도)</td><td class="r" colspan="3">${fmt(d.S.tot)}원</td></tr></tfoot>`:''}</table>
+ <p class="pv-foot">금액 단위: 원 · ${esc(today())} 출력</p></div>`}
+function pvOpen(){let w=$('pv_wrap');if(!w){w=document.createElement('div');w.id='pv_wrap';w.innerHTML=`<div class="pv-bar"><b>인쇄 미리보기</b><span class="pv-note">A4 세로</span><span class="sp"></span><span class="pv-msg" id="pv_msg" aria-live="polite"></span><button type="button" class="pri" id="pv_print">인쇄</button><button type="button" id="pv_close" aria-label="닫기">닫기 ✕</button></div><div class="pv-stage" id="pv_stage"></div>`;document.body.appendChild(w);
+  w.addEventListener('click',e=>{const o=e.target.closest('[data-or]');if(o){pvOr=o.dataset.or;pvRender()}
+   if(e.target.id==='pv_close'||e.target===w)pvClose();if(e.target.id==='pv_print')pvPrint()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pv_wrap')&&!$('pv_wrap').hidden)pvClose()})}
+ w.hidden=false;document.documentElement.classList.add('pv-open');pvRender();$('pv_print').focus()}
+function pvRender(){$('pv_stage').innerHTML=pvHTML();for(const x of document.querySelectorAll('#pv_wrap [data-or]'))x.setAttribute('aria-pressed',x.dataset.or===pvOr)}
+function pvClose(){$('pv_wrap').hidden=true;document.documentElement.classList.remove('pv-open');$('bm_print').focus()}
+function pvPrint(){const st=document.createElement('style');st.textContent=`@page{size:A4 ${pvOr==='land'?'landscape':'portrait'};margin:9mm}`;document.body.appendChild(st);
+ document.documentElement.classList.add('pv-printing');const t=document.title;document.title=[b.no,b.eq].filter(Boolean).join(' ')||'BOM';
+ const done=()=>{document.documentElement.classList.remove('pv-printing');st.remove();document.title=t;removeEventListener('afterprint',done)};addEventListener('afterprint',done);print();setTimeout(done,1500)}
+// ── xlsx 생성 (외부 라이브러리 없이) ──
+const XL={esc:v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''),
+ col:n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}};
+function xlsBuild(){const d=pvData();const rows={},merges=[];
+ // 스타일 레지스트리
+ const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'],nfs={},xfs=[],xk={};
+ const idx=(arr,x)=>{let i=arr.indexOf(x);if(i<0){arr.push(x);i=arr.length-1}return i};
+ const LN='FFC8CDD8';
+ const S=(o={})=>{const f=o.f||{};const font=`<font>${f.b?'<b/>':''}${f.i?'<i/>':''}<sz val="${f.sz||9}"/><color rgb="FF${f.c||'1B2233'}"/><name val="맑은 고딕"/><family val="2"/></font>`;
+  const fi=o.fill?idx(fills,`<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>`):0;
+  const side=(n,s)=>s?`<${n} style="${s[0]}"><color rgb="FF${s[1]}"/></${n}>`:`<${n}/>`;
+  let bo=0;if(o.bd){const t=['thin','C8CDD8'],bd=o.bd==='all'?{l:t,r:t,t:t,b:t}:o.bd;bo=idx(borders,`<border>${side('left',bd.l)}${side('right',bd.r)}${side('top',bd.t)}${side('bottom',bd.b)}<diagonal/></border>`)}
+  let nf=0;if(o.nf){nfs[o.nf]??=164+Object.keys(nfs).length;nf=nfs[o.nf]}
+  const al=o.al?`<alignment${o.al.h?` horizontal="${o.al.h}"`:''} vertical="${o.al.v||'center'}"${o.al.w?' shrinkToFit="1"':''}/>`:'<alignment vertical="center"/>';
+  const x=`<xf numFmtId="${nf}" fontId="${idx(fonts,font)}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`;
+  return xk[x]??=(xfs.push(x)-1)};
+ S();// 0 기본
+ const put=(r,c,v,s)=>{(rows[r]??={cells:{}}).cells[c]={v,s}};const ht=(r,h)=>{(rows[r]??={cells:{}}).ht=h};
+ const box=(r,c1,c2,v,s)=>{for(let c=c1;c<=c2;c++)put(r,c,c===c1?v:'',s);if(c2>c1)merges.push(`${XL.col(c1)}${r}:${XL.col(c2)}${r}`)};
+ const tint=(hex,p)=>{const n=parseInt(hex.slice(1),16),m=v=>Math.round(v*p+255*(1-p));return[(n>>16)&255,(n>>8)&255,n&255].map(m).map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase()};
+ const MONEY='#,##0',all='all';
+ // 1~2행: 제목 + 총 금액
+ box(1,0,5,'BOM 원가표',S({f:{b:1,sz:18},al:{v:'bottom'}}));box(1,6,8,'총 금액 (1세트, VAT 별도)',S({f:{sz:8,c:'555555'},al:{h:'right',v:'bottom'}}));ht(1,24);
+ const tb={b:['medium','1B2233']};box(2,0,5,'',S({bd:tb}));box(2,6,8,Math.round(d.S.tot),S({f:{b:1,sz:14,c:'C0392B'},nf:'#,##0"원"',al:{h:'right'},bd:tb}));ht(2,22);
+ // 4행~: 왼쪽 기본 정보(A:D), 오른쪽 원가 요약(F:I)
+ let r=4;const inf=d.info.filter(x=>String(x[1]??'').trim());
+ inf.forEach((x,i)=>{box(r+i,0,0,x[0],S({f:{b:1,c:'4A5368'},fill:'F2F4F8',bd:all}));box(r+i,1,3,x[1],S({bd:all,al:{w:1}}))});
+ d.sum.forEach((x,i)=>{const k=x[2],TB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']},lab=k==='tot'?S({f:{b:1,sz:10,c:'B0281C'},fill:'FBE3E3',bd:TB,al:{w:1}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,al:{w:1}}):S({bd:all,al:{w:1}}),
+  am=k==='tot'?S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:TB,nf:MONEY,al:{h:'right'}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,nf:MONEY,al:{h:'right'}}):S({bd:all,nf:MONEY,al:{h:'right'}});
+  box(r+i,4,6,x[0],lab);box(r+i,7,8,Math.round(x[1]),am)});
+ r+=Math.max(inf.length,d.sum.length)+1;
+ // 상세표
+ const H=['구분','No','품명','규격 · 사양','수량','단위','단가','금액','비고'];H.forEach((h,c)=>put(r,c,h,S({f:{b:1},fill:'E6EAF3',bd:all,al:{h:'center',w:1}})));ht(r,18);r++;
+ const tx=S({bd:all}),txc=S({bd:all,al:{h:'center'}}),sp=S({f:{sz:8,c:'444444'},bd:all,al:{w:1}}),mo=S({bd:all,nf:MONEY,al:{h:'right'}}),mob=S({f:{b:1},bd:all,nf:MONEY,al:{h:'right'}}),
+  qi=S({bd:all,nf:'#,##0',al:{h:'right'}}),qd=S({bd:all,nf:'#,##0.00',al:{h:'right'}}),ct=tx,cts=sp,ctm=mob,
+  STB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','8892A8'],b:['thin','C8CDD8']},stl=S({f:{b:1,sz:10,c:'14213D'},fill:'DFE5F0',bd:STB,al:{h:'right'}}),stm=S({f:{b:1,sz:10,c:'14213D'},fill:'DFE5F0',bd:STB,nf:MONEY,al:{h:'right'}}),stb=S({fill:'DFE5F0',bd:STB});
+ if(!d.G.length){box(r,0,8,'입력된 항목이 없습니다.',S({bd:all,al:{h:'center'},f:{c:'777777'}}));r++}
+ for(const g of d.G){const gs=S({f:{b:1},fill:tint(g.c,.14),al:{h:'center',w:1},bd:{l:['thick',g.c.slice(1).toUpperCase()],r:['thin','C8CDD8'],t:['thin','C8CDD8'],b:['thin','C8CDD8']}});const r0=r;
+  g.rows.forEach((x,i)=>{put(r,0,i===0?g.t:'',gs);
+   if(x.cut){put(r,1,'',ct);put(r,2,x.n,ct);put(r,3,x.s,cts);put(r,4,'',ct);put(r,5,'',ct);put(r,6,'',ct);put(r,7,Math.round(x.a),ctm);put(r,8,x.r||'',ct)}
+   else{put(r,1,i+1,txc);put(r,2,x.n,tx);put(r,3,x.s,sp);put(r,4,x.q||'',Number.isInteger(x.q)?qi:qd);put(r,5,x.u||'',txc);put(r,6,x.p?Math.round(x.p):'',mo);put(r,7,Math.round(x.a),mob);put(r,8,x.r||'',sp)}
+   r++});
+  put(r,0,'',gs);box(r,1,6,g.t+' 소계',stl);put(r,7,Math.round(g.sub),stm);put(r,8,'',stb);merges.push(`A${r0}:A${r}`);r++}
+ if(d.G.length){const GB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']};box(r,0,5,'총 금액 (1세트, VAT 별도)',S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:GB,al:{h:'right'}}));box(r,6,8,Math.round(d.S.tot),S({f:{b:1,sz:12,c:'B0281C'},fill:'FBE3E3',bd:GB,nf:'#,##0"원"',al:{h:'right'}}));ht(r,20);r++}
+ box(r,0,8,`금액 단위: 원 · ${today()} 출력`,S({f:{sz:8,c:'777777'},al:{h:'right'}}));
+ const cellXml=(rr,c,x)=>{const ref=XL.col(c)+rr;if(x.v===''||x.v==null)return`<c r="${ref}" s="${x.s}"/>`;
+  return typeof x.v==='number'&&isFinite(x.v)?`<c r="${ref}" s="${x.s}"><v>${x.v}</v></c>`:`<c r="${ref}" s="${x.s}" t="inlineStr"><is><t xml:space="preserve">${XL.esc(x.v)}</t></is></c>`};
+ const sd=Object.keys(rows).map(Number).sort((a,b)=>a-b).map(n=>{const o=rows[n];return`<row r="${n}"${o.ht?` ht="${o.ht}" customHeight="1"`:''}>${Object.keys(o.cells).map(Number).sort((a,b)=>a-b).map(c=>cellXml(n,c,o.cells[c])).join('')}</row>`}).join('');
+ const widths=[13,4.5,30,30,6,6,10,14,11];
+ const port=pvOr!=='land';
+ const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sd}</sheetData><mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.35" right="0.35" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="${port?'portrait':'landscape'}" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+ const nfx=Object.entries(nfs).map(([c,i])=>`<numFmt numFmtId="${i}" formatCode="${XL.esc(c)}"/>`).join('');
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${nfx?`<numFmts count="${Object.keys(nfs).length}">${nfx}</numFmts>`:''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const files={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+  '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="BOM" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+  'xl/styles.xml':styles,'xl/worksheets/sheet1.xml':sheet};
+ return zipStore(files)}
+function zipStore(files){const enc=new TextEncoder(),T=zipStore.T||(zipStore.T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})());
+ const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ const parts=[],cent=[];let off=0;const dt=new Date(),dosT=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1),dosD=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+ for(const [name,txt] of Object.entries(files)){const nm=enc.encode(name),data=enc.encode(txt),c=crc(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dosT,true);h.setUint16(12,dosD,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,dosT,true);ch.setUint16(14,dosD,true);ch.setUint32(16,c,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  cent.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+data.length}
+ const csz=cent.reduce((s,u)=>s+u.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,Object.keys(files).length,true);e.setUint16(10,Object.keys(files).length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cent,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+async function xlsSave(){const m=$('bm_msg'),say=(t,bad)=>{clearTimeout(msg.t);m.textContent=t;m.style.color=bad?'#c8102e':'';msg.t=setTimeout(()=>{m.textContent='';m.style.color=''},4000)};
+ const blob=xlsBuild(),fn=(['BOM',b.no,b.eq].filter(Boolean).join('_').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()||'BOM')+'.xlsx';
+ try{if(DL){await DL.save({filename:fn,data:blob});say('저장했습니다');return}
+  if(window.claude){say('이 화면에서는 파일 저장을 쓸 수 없습니다',1);return}
+  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:fn,types:[{description:'Excel 통합 문서',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();say('저장했습니다');return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);say('다운로드 폴더에 저장했습니다')}
+ catch(err){if(err&&(err.name==='AbortError'||err.code==='declined'))say('저장을 취소했습니다',1);else say('저장하지 못했습니다'+(err&&err.code?` (${err.code})`:''),1)}}
+$('bm_print').addEventListener('click',pvOpen);
+$('bm_xls').addEventListener('click',xlsSave);
+
+
+// ── 단가 관리 ──
+const CT={mat:{t:'철판 kg 단가',c:'#1f78e0',cols:[['n','재질 · 품목',''],['rho','비중 (g/cm³)','n'],['p','kg 단가 (원)','n']],nw:()=>({id:uid(),n:'',rho:'7.85',p:''})},
+ pmat:{t:'파이프 · 형강 kg 단가',c:'#0b9fbd',cols:[['n','재질 · 품목',''],['rho','비중 (g/cm³)','n'],['p','kg 단가 (원)','n']],nw:()=>({id:uid(),n:'',rho:'7.85',p:''})},
+ cat:{t:'주요 구성품 단가',c:'#7b5cd6',cols:[['k','분류',''],['n','품명',''],['s','규격 · 모델',''],['mk','제조사',''],['vd','구매처',''],['u','단위',''],['p','단가 (원)','n'],['r','비고','']],nw:()=>({id:uid(),k:'',n:'',s:'',mk:'',vd:'',u:'EA',p:'',r:''})},
+ lab:{t:'인건비 일당 (공종별)',c:'#f07a14',cols:[['n','공종',''],['p','일당 (원/인·일)','n']],nw:()=>({id:uid(),n:'',p:''})}};
+let cq='',lastK='',flashId='';
+const KORD=['구동부','휠타이어부','베어링','공압','유압','센서','스위치류','전장','기타'];
+const allK=()=>[...new Set(KORD.concat(db.cat.map(c=>(c.k||'').trim()).filter(Boolean)))].sort((a,b)=>{const ia=KORD.indexOf(a),ib=KORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'ko')});
+const kOpts=sel=>`<option value=""${!sel?' selected':''}>— 분류 선택 —</option>`+allK().map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('')+`<option value="__new">✎ 새 분류 입력…</option>`;
+function grouped(rows,d,used){const g={};for(const r of rows)(g[(r.k||'').trim()||'미분류']??=[]).push(r);
+ const ks=Object.keys(g).sort((a,b)=>{const ia=KORD.indexOf(a),ib=KORD.indexOf(b);return a==='미분류'?1:b==='미분류'?-1:(ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'ko')});
+ for(const kk in g)g[kk].sort((x,y)=>(x.n||'').localeCompare(y.n||'','ko',{numeric:true})||(x.s||'').localeCompare(y.s||'','ko',{numeric:true}));
+ return ks.map(kk=>`<tr class="bc-grp"><td colspan="${d.cols.length+1}"><b>${esc(kk)}</b><span>${g[kk].length}종</span></td></tr>`+g[kk].map(r=>`<tr data-id="${r.id}"${r.id===flashId?' class="flash"':''}>${d.cols.map(c=>c[0]==='k'?`<td><select data-cf="k">${kOpts((r.k||'').trim())}</select></td>`:`<td><input data-cf="${c[0]}" value="${esc(c[0]==='p'&&r.p!==''?fmt(num(r.p)):r[c[0]])}"${c[2]?' class="n" inputmode="decimal"':''}${c[0]==='k'?' list="bc_kl"':''}></td>`).join('')}<td><button class="x" type="button" data-cdel="${r.id}" aria-label="삭제" ${used(r.id)?'title="BOM에서 쓰는 중"':''}>×</button></td></tr>`).join('')).join('')}
+const MK=window.MKT||{items:[],rules:[]};const MI=id=>MK.items.find(x=>x.id===id);
+function mkFor(k,name){for(const r of MK.rules||[]){if(r.k===k&&new RegExp(r.re,'i').test(name||'')){const it=MI(r.id);if(it)return{it,alt:r.alt?MI(r.alt):null}}}return null}
+function mkPanel(){if(!MK.items||!MK.items.length)return'';
+ const ch=d=>d?`<span style="color:${d>0?'#c8102e':'#1f78e0'}">${d>0?'▲':'▼'} ${Math.abs(d)}만</span>`:'<span class="mu" style="display:inline">보합</span>';
+ return`<div class="bm-box bm-mkt"><div class="mh"><b>₩</b><div><h3>이달의 참고 시세 <small>국내 유통가 · ${esc(MK.base)} 기준 · ${esc(MK.updated)} 갱신</small></h3><p>1톤 이상 유통 기준이라 소량 구매가·거래처 단가와 다릅니다. 아래 단가표의 <b>적용</b>을 눌러야 내 단가에 반영됩니다.</p></div></div>
+ <div class="scroll"><table><thead><tr><th style="text-align:left">품목</th><th class="r">톤당</th><th class="r">kg당</th><th class="r">전주 대비</th><th style="text-align:left">비고</th></tr></thead><tbody>${MK.items.map(i=>`<tr><td>${esc(i.n)}</td><td class="am">${i.t}만원</td><td class="am">${fmt(i.t*10)}원</td><td class="r">${ch(i.d)}</td><td class="mu" style="text-align:left">${esc(i.note||'')}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mn">${esc(MK.none||'')}</p><p class="mn">출처: ${(MK.src||[]).map(x=>/^https:\/\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)).join(' · ')}</p></div>`}
+function mkCell(k,r){const m=mkFor(k,r.n);if(!m)return'<td class="mk"><span class="mu" style="display:inline">자료 없음</span></td>';
+ const v=m.it.t*10,same=num(r.p)===v,alt=m.alt?`<button type="button" class="ap alt" data-apply="${r.id}" data-v="${m.alt.t*10}" title="${esc(m.alt.n)}">${esc(m.alt.n.replace(' 유통가',''))} ${fmt(m.alt.t*10)}</button>`:'';
+ return`<td class="mk"><span class="mv" title="${esc(m.it.n)} ${MK.base} 기준">${fmt(v)}</span>${same?'<span class="ok">적용됨</span>':`<button type="button" class="ap" data-apply="${r.id}" data-v="${v}">적용</button>`}${alt}</td>`}
+function cat(){const used=id=>[b,...db.saved].some(x=>['comp'].some(k=>(x[k]||[]).some(r=>r.cid===id))||(x.plate||[]).some(r=>r.m===id)||['sqp','rdp','shp','pipe'].some(k=>(x[k]||[]).some(r=>r.m===id))||(x.lab||[]).some(r=>r.lid===id));
+ $('bm_cat').innerHTML=mkPanel()+Object.entries(CT).map(([k,d])=>{let rows=db[k];const q=cq.trim().toLowerCase();if(k==='cat'&&q)rows=rows.filter(r=>[r.k,r.n,r.s,r.mk,r.vd,r.r].join(' ').toLowerCase().includes(q));
+  return`<div class="bm-box bm-sec bm-cat side" data-ck="${k}" style="--sc:${d.c}"><aside class="bm-lab"><b style="width:auto;min-width:30px;padding:0 7px;align-self:flex-start">${({mat:'1',pmat:'2',cat:'3',lab:'6'})[k]}</b><h3>${d.t}</h3><span class="stt"><small>등록</small>${db[k].length}${k==='lab'?'공종':'종'}</span><span class="hint">${k==='cat'?'여기 등록한 품목이 BOM의 "주요 구성품" 선택 목록에 나옵니다':k==='mat'?'BOM의 철판 자재 재질 선택에 쓰입니다':k==='pmat'?'BOM의 파이프 · 형강 재질 선택에 쓰입니다':'BOM의 인건비 공종 선택에 쓰입니다'}</span></aside><div class="bm-main">
+  ${k==='cat'?`<form class="bc-form" id="bc_form" autocomplete="off"><div class="fh">새 구성품 입력</div>
+   <label>분류<select id="bf_k">${kOpts(lastK)}</select><input id="bf_kn" placeholder="새 분류 이름" hidden></label>
+   <label class="w2">품명 *<input id="bf_n" placeholder="예: 감속모터"></label>
+   <label class="w2">규격 · 모델<input id="bf_s" placeholder="예: GM 0.4kW 1/30"></label>
+   <label>제조사<input id="bf_mk"></label>
+   <label>구매처<input id="bf_vd" list="bc_vl" placeholder="예: ○○상사"></label>
+   <label class="sm">단위<input id="bf_u" value="EA"></label>
+   <label>단가 (원)<input id="bf_p" class="n" inputmode="numeric"></label>
+   <label>비고<input id="bf_r"></label>
+   <button type="submit" class="pri">추가 ↓</button><span class="bm-msg" id="bf_msg" aria-live="polite"></span></form>
+  <div class="bar"><input type="search" id="bc_q" placeholder="목록 검색: 품명 · 규격 · 제조사 · 구매처" value="${esc(cq)}"><button type="button" id="bc_exp">CSV 내보내기</button><label class="bm-add" style="cursor:pointer">CSV 가져오기<input type="file" id="bc_imp" accept=".csv,text/csv" hidden></label>${db.cat.some(c=>c.r==='예시')?'<button type="button" id="bc_ex">예시 품목 지우기</button>':''}<span class="cnt">${rows.length} / ${db.cat.length}종</span></div>`:''}
+  <div class="scroll"><table style="min-width:${k==='cat'?1000:420}px"><thead><tr>${d.cols.map(c=>`<th>${c[1]}</th>`).join('')}${k==='mat'||k==='pmat'?'<th>참고 시세 (원/kg)</th>':''}<th></th></tr></thead><tbody>
+  ${k==='cat'&&rows.length?grouped(rows,d,used):rows.length?rows.map(r=>`<tr data-id="${r.id}">${d.cols.map(c=>`<td><input data-cf="${c[0]}" value="${esc(c[2]==='n'&&r[c[0]]!==''&&c[0]==='p'?fmt(num(r[c[0]])):r[c[0]])}"${c[2]?' class="n" inputmode="decimal"':''}${c[0]==='k'?' list="bc_kl"':''}></td>`).join('')}${k==='mat'||k==='pmat'?mkCell(k,r):''}<td><button class="x" type="button" data-cdel="${r.id}" aria-label="삭제" ${used(r.id)?'title="BOM에서 쓰는 중"':''}>×</button></td></tr>`).join(''):`<tr><td colspan="${d.cols.length+(k==='mat'||k==='pmat'?2:1)}" class="em">${q?'검색 결과가 없습니다.':'등록된 항목이 없습니다.'}</td></tr>`}
+  </tbody></table></div>${k!=='cat'?`<div class="ft"><button class="bm-add" type="button" data-cadd="${k}">+ 행 추가</button></div>`:''}</div></div>`}).join('')+
+  `<datalist id="bc_vl">${[...new Set(db.cat.map(c=>c.vd).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="bc_kl">${[...new Set(db.cat.map(c=>c.k).filter(Boolean).concat(['구동부','휠타이어부','공압','유압','센서','스위치류','전장','베어링','기타']))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+ const qi=$('bc_q');if(qi&&document.activeElement?.id!=='bc_q'){}}
+let DL=null;try{if(window.claude&&claude.use)claude.use('downloads').then(x=>DL=x).catch(()=>{})}catch(e){}
+const C=$('bm_cat');
+C.addEventListener('input',e=>{const t=e.target;if(t.id==='bc_q'){cq=t.value;const pos=t.selectionStart;cat();const n=$('bc_q');n.focus();n.setSelectionRange(pos,pos);return}
+ if(t.id==='bf_k'){const n=$('bf_kn');n.hidden=t.value!=='__new';if(!n.hidden)n.focus();return}
+ if(t.tagName==='SELECT'&&t.dataset.cf==='k'&&t.value==='__new'){const td=t.parentElement;td.innerHTML='<input data-cf="k" data-new="1" placeholder="새 분류 이름">';td.firstChild.focus();return}
+ const f=t.dataset.cf;if(!f)return;const k=t.closest('[data-ck]').dataset.ck,r=db[k].find(x=>x.id===t.closest('tr').dataset.id);if(!r)return;r[f]=t.dataset.cf==='p'||t.dataset.cf==='rho'?String(num(t.value)||t.value.replace(/[^\d.]/g,'')):t.value;save()});
+C.addEventListener('submit',e=>{if(e.target.id!=='bc_form')return;e.preventDefault();const v=id=>$(id).value.trim();
+ if(!v('bf_n')){$('bf_msg').style.color='#c8102e';$('bf_msg').textContent='품명을 입력하세요';$('bf_n').focus();return}
+ const kv=$('bf_k').value==='__new'?v('bf_kn'):$('bf_k').value;const r={id:uid(),k:kv,n:v('bf_n'),s:v('bf_s'),mk:v('bf_mk'),vd:v('bf_vd'),u:v('bf_u')||'EA',p:String(num(v('bf_p'))||''),r:v('bf_r')};
+ db.cat.push(r);lastK=r.k;flashId=r.id;cq='';save();cat();$('bf_msg').style.color='';$('bf_msg').textContent=`"${r.n}" 추가됨`;
+ const tr=C.querySelector(`tr[data-id="${r.id}"]`);tr&&tr.scrollIntoView({block:'nearest',behavior:'smooth'});$('bf_n').focus();setTimeout(()=>{flashId=''},50)});
+C.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cf==='k'&&t.value!=='__new'&&t.closest('[data-ck="cat"]')){save();cat()}});
+C.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.cf==='p'&&t.value){const v=num(t.value);t.value=v?fmt(v):''}});
+C.addEventListener('click',e=>{const ap=e.target.closest('[data-apply]');if(ap){const k=ap.closest('[data-ck]').dataset.ck,r=db[k].find(x=>x.id===ap.dataset.apply);if(r){r.p=String(num(ap.dataset.v));save();cat()}return}
+ const a=e.target.closest('[data-cadd]'),d=e.target.closest('[data-cdel]');
+ if(a){const k=a.dataset.cadd;const r=CT[k].nw();if(k==='cat'){db.cat.unshift(r);cq=''}else db[k].push(r);save();cat();const tr=C.querySelector(`tr[data-id="${r.id}"] input`);tr&&tr.focus()}
+ if(d){const k=d.closest('[data-ck]').dataset.ck;if(!d.dataset.arm){d.dataset.arm=1;d.textContent='삭제?';d.style.fontSize='12px';d.style.width='auto';setTimeout(()=>{if(d.isConnected){delete d.dataset.arm;d.textContent='×';d.style=''}},2500);return}
+  db[k]=db[k].filter(x=>x.id!==d.dataset.cdel);save();cat()}
+ if(e.target.id==='bc_ex'){db.cat=db.cat.filter(c=>c.r!=='예시');save();cat()}
+ if(e.target.id==='bc_exp'){const H=['분류','품명','규격','제조사','구매처','단위','단가','비고'];const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const csv='\ufeff'+[H.join(','),...db.cat.map(c=>[c.k,c.n,c.s,c.mk,c.vd,c.u,num(c.p),c.r].map(q).join(','))].join('\r\n');
+  const fn='주요구성품_단가.csv';
+  if(DL){DL.save({filename:fn,data:csv}).catch(()=>{})}
+  else if(window.claude){const m=document.createElement('span');m.className='bm-msg';m.style.color='#c8102e';m.textContent='이 화면에서는 파일 저장을 쓸 수 없습니다';C.querySelector('.bar').appendChild(m)}
+  else{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=fn;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}});
+C.addEventListener('change',e=>{if(e.target.id!=='bc_imp')return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{
+ const txt=String(rd.result).replace(/^\ufeff/,'');const rows=[];let cur=[''],qt=false;for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(qt){if(ch==='"'){if(txt[i+1]==='"'){cur[cur.length-1]+='"';i++}else qt=false}else cur[cur.length-1]+=ch}
+  else if(ch==='"')qt=true;else if(ch===',')cur.push('');else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;rows.push(cur);cur=['']}else cur[cur.length-1]+=ch}
+ if(cur.join(''))rows.push(cur);
+ let add=0,upd=0;const hv=/구매처/.test(rows[0]?.join(','));for(const r0 of rows.slice(/품명/.test(rows[0]?.join(','))?1:0)){const r=hv?r0:[r0[0],r0[1],r0[2],r0[3],'',r0[4],r0[5],r0[6]];if(!r[1])continue;const o={k:r[0]||'',n:r[1],s:r[2]||'',mk:r[3]||'',vd:r[4]||'',u:r[5]||'EA',p:String(num(r[6])),r:r[7]||''};
+  const ex=db.cat.find(c=>c.n===o.n&&c.s===o.s);if(ex){Object.assign(ex,o);upd++}else{db.cat.push({id:uid(),...o});add++}}
+ save();cat();const m=document.createElement('span');m.className='bm-msg';m.textContent=`추가 ${add} · 갱신 ${upd}`;C.querySelector('.bar').appendChild(m)};rd.readAsText(f,'utf-8')});
+function page(p){for(const x of document.querySelectorAll('.bm-tabs button'))x.setAttribute('aria-pressed',x.dataset.pg===p);
+ $('bm_sheet').hidden=p!=='sheet';$('bm_sheet').style.display=p==='sheet'?'grid':'none';$('bm_cat').hidden=p!=='cat';
+ if(p==='cat')cat();else{secs();refresh()}window.scrollTo(0,0)}
+document.querySelector('.bm-tabs').addEventListener('click',e=>{const x=e.target.closest('[data-pg]');if(x)page(x.dataset.pg)});
+all();
+}
+</script>
+</div>
+
+<div class="view" id="v-users" hidden>
+<style>
+.um .wrap{display:grid;gap:16px}
+.um-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.um-box>h3{margin:0;padding:12px 16px;font-size:17px;background:color-mix(in srgb,#14213d 6%,var(--bg));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.um-box>h3 small{font-size:12.5px;font-weight:500;color:var(--mute)}
+.um-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px 16px}
+.um-form label{display:grid;gap:3px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.um input,.um select{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:14.5px;background:var(--bg);color:var(--ink)}
+.um button{min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.um button.pri{background:#14213d;border-color:#14213d;color:#fff}
+.um button.dng{color:#c8102e;border-color:color-mix(in srgb,#c8102e 40%,var(--line))}
+.um table{width:100%;border-collapse:collapse}
+.um th,.um td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;white-space:nowrap;font-family:inherit;font-weight:inherit;color:inherit;position:static}
+.um thead th{background:var(--pale);font-size:12.5px;font-weight:700;color:var(--mute)}
+.um tbody tr{cursor:default}.um tbody tr:hover{background:transparent}
+.um td .bd{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:4px}
+.um .bd.a{background:#f5a524;color:#14213d}.um .bd.u{background:var(--pale);color:var(--mute)}.um .bd.x{background:#fde2e2;color:#c8102e}
+.um td.act{text-align:right}
+.um input.ue{min-height:32px;padding:0 8px;font-size:14px;width:110px}
+.um .pwset{display:inline-flex;gap:4px;align-items:center;margin-right:6px}.um .pwset input{min-height:30px;width:110px;font-size:13px}.um td.act button{min-height:30px;padding:0 10px;font-size:12.5px;margin-left:4px}
+.um-msg{font-size:13.5px;font-weight:600;color:#17a058;min-height:18px;padding:0 16px 10px;margin:0}
+.um-msg.bad{color:#c8102e}
+.um-dep{padding:14px 16px;display:grid;gap:10px;font-size:14px}
+.um-dep ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.um-dep .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.um-warn{margin:0;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,#f5a524 14%,var(--bg));font-size:13px;color:var(--ink)}
+.um-pend{display:none;font-size:12.5px;font-weight:800;color:#c8102e;margin-left:6px}
+.um-pend.on{display:inline}
+</style>
+<section class="band um"><div class="wrap">
+ <div class="um-box"><h3>사용자 추가</h3>
+  <form class="um-form" id="um_add" autocomplete="off">
+   <label>이름<input id="ua_name" required placeholder="홍길동"></label>
+   <label>아이디<input id="ua_id" required placeholder="사용자10" autocapitalize="off"></label>
+   <label>초기 비밀번호<input id="ua_pw" required type="text" placeholder="4자 이상"></label>
+   <label>권한<select id="ua_role"><option value="user">일반</option><option value="admin">관리자</option></select></label>
+   <button type="submit" class="pri">추가</button>
+  </form>
+  <p class="um-msg" id="um_msg" aria-live="polite"></p>
+ </div>
+ <div class="um-box"><h3>계정 목록 <small id="um_cnt"></small><span class="um-pend" id="um_pend">● 배포 안 된 변경 있음</span></h3>
+  <div class="scroll"><table><thead><tr><th>이름</th><th>아이디</th><th>권한</th><th>상태</th><th>최근 로그인 (이 PC)</th><th style="text-align:right">관리</th></tr></thead><tbody id="um_list"></tbody></table></div>
+ </div>
+ <div class="um-box"><h3>내 비밀번호 변경</h3>
+  <form class="um-form" id="um_pw" autocomplete="off">
+   <label>현재 비밀번호<input id="up_old" type="password" required></label>
+   <label>새 비밀번호<input id="up_new" type="password" required></label>
+   <label>새 비밀번호 확인<input id="up_new2" type="password" required></label>
+   <button type="submit">변경</button>
+  </form>
+ </div>
+ <div class="um-box"><h3>팀에 적용하기 (배포)</h3>
+  <div class="um-dep">
+   <ol>
+    <li>위에서 계정을 추가·수정합니다. (이 PC에만 먼저 반영됩니다)</li>
+    <li><b>배포용 HTML 저장</b>을 눌러 계정 목록이 들어간 새 HTML 파일을 받습니다.</li>
+    <li>받은 파일을 웹호스팅(Netlify 등)에 기존 파일 대신 올리면, 모든 팀원에게 같은 계정이 적용됩니다.</li>
+   </ol>
+   <div class="row"><button type="button" class="pri" id="um_dl">배포용 HTML 저장</button><button type="button" id="um_jx">계정 목록 백업 (JSON)</button><label class="um-file"><button type="button" id="um_jib">백업 불러오기</button><input type="file" id="um_ji" accept=".json,application/json" hidden></label><span class="um-msg" id="um_dmsg" style="padding:0"></span></div>
+   <p class="um-warn">이 로그인은 사용자를 구분하기 위한 간단한 방식입니다. 비밀번호는 암호화(해시)해서 파일에 넣지만, 파일을 직접 열어 고칠 수 있는 사람은 우회할 수 있으므로 외부 보안용으로는 쓰지 마세요. BOM·단가 데이터는 지금처럼 각자의 브라우저에 저장됩니다.</p>
+  </div>
+ </div>
+</div></section>
+</div>
+
 <div class="view" id="v-sites" hidden>
 <style>
 .sw .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
@@ -1264,7 +2133,7 @@ $('stb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 $('scp').addEventListener('click',async()=>{const r=cur();const t=`C형 멈춤링 ${r.k==='sh'?'축용':'구멍용'} ${r.d1}: 홈지름 ø${r.d2}, 홈폭 ${r.m}, 홈깊이 ${fx(r.h)}, n≥${r.n}, 링두께 ${r.t}`;try{await navigator.clipboard.writeText(t);$('scp').textContent='복사됨'}catch(e){$('scp').textContent='복사 불가'}setTimeout(()=>$('scp').textContent='홈 치수 복사',1400)});
 all();
 // 화면 전환 (#home, #bearing, #snapring)
-const V={home:['설계 자료집','기구설계용 표준 부품 규격 모음 · 단위 mm'],bearing:['베어링 규격표','ISO 15 · ISO 355 · ISO 104 기준 주요 치수 · 단위 mm / kN'],snapring:['스냅링 규격표','JIS B 2804:2010 · KS B 1336 C형 멈춤링 ø10~ø100 · 단위 mm'],key:['키·키홈 규격표','JIS B 1301:1996 · KS B 1311 평행 키 · 축지름 ø6~ø110 · 단위 mm'],motor:['모터용량계산','전동 운반구 구동모터 파워 계산기 · 노란 칸 입력 → 자동 계산'],bolt:['볼트·너트 규격표','육각 ISO 4017 · 렌치 ISO 4762 · 접시 ISO 10642 · 둥근머리 ISO 7380/7045 · 단위 mm'],shaft:['연마봉 규격표','KS B 0401 · ISO 286 축 공차 · ø100 미만 · 단위 mm'],it:['끼워맞춤 공차','KS B 0401 · ISO 286 · 구멍·축 공차역 선택 · 기준 치수 100 mm 이하'],sites:['참고 사이트','설계 참고 링크 모음 · 직접 추가·수정 가능 (이 브라우저에 저장)'],spring:['스프링 계산','압축 · 인장 코일 스프링 · JIS B 2704 · KS B 2406 계열 계산식 · 노란 칸 입력']};
+const V={users:['계정 관리','사용자 추가 · 권한 · 비밀번호 초기화 · 배포용 HTML 저장'],home:['설계 자료집','기구설계용 표준 부품 규격 모음 · 단위 mm'],bearing:['베어링 규격표','ISO 15 · ISO 355 · ISO 104 기준 주요 치수 · 단위 mm / kN'],snapring:['스냅링 규격표','JIS B 2804:2010 · KS B 1336 C형 멈춤링 ø10~ø100 · 단위 mm'],key:['키·키홈 규격표','JIS B 1301:1996 · KS B 1311 평행 키 · 축지름 ø6~ø110 · 단위 mm'],motor:['모터용량계산','전동 운반구 구동모터 파워 계산기 · 노란 칸 입력 → 자동 계산'],bolt:['볼트·너트 규격표','육각 ISO 4017 · 렌치 ISO 4762 · 접시 ISO 10642 · 둥근머리 ISO 7380/7045 · 단위 mm'],shaft:['연마봉 규격표','KS B 0401 · ISO 286 축 공차 · ø100 미만 · 단위 mm'],it:['끼워맞춤 공차','KS B 0401 · ISO 286 · 구멍·축 공차역 선택 · 기준 치수 100 mm 이하'],sites:['참고 사이트','설계 참고 링크 모음 · 직접 추가·수정 가능 (이 브라우저에 저장)'],bom:['BOM 원가표','철판 · 파이프 · 구성품 · 기타 · 인건비 · 운반비 + 운영관리비 · 기업이윤 · 단가 관리 연동'],spring:['스프링 계산','압축 · 인장 코일 스프링 · JIS B 2704 · KS B 2406 계열 계산식 · 노란 칸 입력']};
 $('mB').textContent=`${(window.BRG||[]).length}종`;
 function route(){
   const h=location.hash.slice(1),v=V[h]?h:'home';
@@ -2089,5 +2958,104 @@ const mm=$('mSp');if(mm)mm.textContent='압축 · 인장 · 두 길이 비교 ·
 #sv .nm,.dw .nm{fill:light-dark(#0a34c8,#8fa8ff);font:700 19px "Space Grotesk",Inter,sans-serif}
 #sv .cap{fill:var(--mute);font:12px Inter,"Noto Sans KR",sans-serif}
 </style>
+<script>
+/* ── 간단 회원 관리 ── */
+{
+const $=id=>document.getElementById(id),LK='acct_local',SK='auth1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder();
+async function hash(salt,pw){const t=salt+':'+pw;try{const b=await crypto.subtle.digest('SHA-256',enc.encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ catch(e){let h1=0x811c9dc5,h2=0x1000193;for(const c of enc.encode(t)){h1=Math.imul(h1^c,16777619)>>>0;h2=Math.imul(h2+c,2654435761)>>>0}return'f'+h1.toString(16)+h2.toString(16)}}
+const salt=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const EMB=window.ACCT_EMBED||{v:0,users:[]};
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
+function acct(){const L=loadLocal();return L&&L.v>=EMB.v?L:EMB}
+function setAcct(a){a.v=Date.now();try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}}
+const pending=()=>{const L=loadLocal();return!!(L&&L.v>EMB.v)};
+function sess(){try{return JSON.parse(localStorage.getItem(SK)||sessionStorage.getItem(SK)||'null')}catch(e){return null}}
+function setSess(s,rem){localStorage.removeItem(SK);sessionStorage.removeItem(SK);if(s)(rem?localStorage:sessionStorage).setItem(SK,JSON.stringify(s))}
+const me=()=>{const s=sess();if(!s)return null;return acct().users.find(u=>u.id===s.id&&!u.off)||null};
+window.AUTH={me,isAdmin:()=>me()?.role==='admin'};
+const lastKey='auth_last';const lastMap=()=>{try{return JSON.parse(localStorage.getItem(lastKey)||'{}')}catch(e){return{}}};
+// ── 로그인 화면
+const first=()=>!acct().users.length;
+function lgMode(){const f=first();$('lg_t').textContent=f?'처음 사용 · 관리자 계정 만들기':'로그인';
+ $('lg_sub').textContent=f?'이 사이트의 첫 관리자 계정을 만듭니다. 이후 계정 관리에서 팀원을 추가할 수 있습니다.':'계정 아이디와 비밀번호를 입력하세요.';
+ $('lg_namew').hidden=$('lg_pw2w').hidden=!f;$('lg_btn').textContent=f?'관리자 계정 만들고 시작':'로그인';$('lg_pw').autocomplete=f?'new-password':'current-password';
+ document.querySelector('.lg-foot').hidden=f}
+function gate(){const u=me();document.documentElement.classList.toggle('locked',!u);if(!u){setSess(null);lgMode();setTimeout(()=>($('lg_namew').hidden?$('lg_id'):$('lg_name')).focus(),30)}hdr()}
+$('lg_form').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('lg_err').textContent=t};const id=$('lg_id').value.trim().toLowerCase(),pw=$('lg_pw').value;
+ if(first()){const nm=$('lg_name').value.trim();if(!nm||!id)return err('이름과 아이디를 입력하세요.');if(pw.length<4)return err('비밀번호는 4자 이상으로 정하세요.');if(pw!==$('lg_pw2').value)return err('비밀번호 확인이 일치하지 않습니다.');
+  const s=salt();const a={v:0,users:[{id,name:nm,role:'admin',salt:s,h:await hash(s,pw),off:false}]};setAcct(a)}
+ const u=acct().users.find(x=>x.id===id);
+ if(!u||u.h!==await hash(u.salt,pw))return err('아이디 또는 비밀번호가 맞지 않습니다.');
+ if(u.off)return err('사용이 중지된 계정입니다. 관리자에게 문의하세요.');
+ const L=lastMap();L[id]=new Date().toISOString();localStorage.setItem(lastKey,JSON.stringify(L));
+ setSess({id,t:Date.now()},$('lg_rem').checked);err('');$('lg_pw').value=$('lg_pw2').value='';gate();if(location.hash==='#users'&&u.role!=='admin')location.hash='#home';window.dispatchEvent(new Event('hashchange'))});
+// ── 상단 사용자 표시
+function hdr(){let w=$('usr');const u=me();const hp=$('hp');
+ if(!w){const box=document.createElement('div');box.className='hright';hp.parentNode.insertBefore(box,hp);box.appendChild(hp);w=document.createElement('div');w.id='usr';w.className='usr';box.prepend(w)}
+ if(!u){w.innerHTML='';return}
+ w.innerHTML=`<span class="who"><i>${esc(u.name.slice(0,1))}</i>${esc(u.name)}</span><span class="role${u.role==='admin'?'':' u'}">${u.role==='admin'?'관리자':'일반'}</span>${u.role==='admin'?'<a href="#users">계정 관리</a>':''}<button type="button" id="lg_out">로그아웃</button>`;
+ $('lg_out').onclick=()=>{setSess(null);gate()}}
+// ── 계정 관리 화면
+const umMsg=(t,bad,id='um_msg')=>{const m=$(id);m.textContent=t;m.classList.toggle('bad',!!bad);clearTimeout(umMsg[id]);umMsg[id]=setTimeout(()=>m.textContent='',4000)};
+function umList(){const a=acct(),L=lastMap(),u0=me();$('um_cnt').textContent=`${a.users.length}명`;$('um_pend').classList.toggle('on',pending());
+ $('um_list').innerHTML=a.users.map(u=>`<tr data-id="${esc(u.id)}"><td><input class="ue" data-act="name" value="${esc(u.name)}" aria-label="이름" size="8">${u0&&u.id===u0.id?' <span class="bd u">나</span>':''}</td><td><input class="ue" data-act="id" value="${esc(u.id)}" aria-label="아이디" size="8"></td>
+  <td><select data-act="role" aria-label="${esc(u.name)} 권한"${u0&&u.id===u0.id?' disabled':''}><option value="user"${u.role!=='admin'?' selected':''}>일반</option><option value="admin"${u.role==='admin'?' selected':''}>관리자</option></select></td>
+  <td>${u.off?'<span class="bd x">중지</span>':'<span class="bd u">사용</span>'}</td><td>${L[u.id]?esc(new Date(L[u.id]).toLocaleString('ko-KR')):'—'}</td>
+  <td class="act"><span class="pwset"><input type="text" data-act="npw" placeholder="새 비밀번호" size="9" aria-label="${esc(u.name)} 새 비밀번호"><button type="button" data-act="setpw">비밀번호 변경</button></span>${u0&&u.id===u0.id?'':`<button type="button" data-act="off">${u.off?'사용 재개':'사용 중지'}</button><button type="button" class="dng" data-act="del">삭제</button>`}</td></tr>`).join('')}
+$('um_add').addEventListener('submit',async e=>{e.preventDefault();const a=acct(),id=$('ua_id').value.trim().toLowerCase(),nm=$('ua_name').value.trim(),pw=$('ua_pw').value;
+ if(!/^[a-z0-9._\-가-힣]{2,30}$/.test(id))return umMsg('아이디는 한글·영문 소문자·숫자·._- 로 2~30자',1);if(a.users.some(u=>u.id===id))return umMsg('이미 있는 아이디입니다',1);if(pw.length<4)return umMsg('비밀번호는 4자 이상',1);
+ const s=salt();a.users.push({id,name:nm,role:$('ua_role').value,salt:s,h:await hash(s,pw),off:false});setAcct(a);umList();umMsg(`"${nm}" 추가함 · 팀에 적용하려면 배포용 HTML을 저장해 올리세요`);e.target.reset()});
+$('um_list').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.act==='name'||t.dataset.act==='id'){const a=acct(),u=a.users.find(x=>x.id===t.closest('tr').dataset.id);if(!u)return;const v=t.value.trim();
+  if(t.dataset.act==='name'){if(!v){t.value=u.name;return}u.name=v;setAcct(a);hdr();umMsg('이름 변경함');return}
+  const nid=v.toLowerCase();if(nid===u.id)return;if(!/^[a-z0-9._\-가-힣]{2,30}$/.test(nid)){t.value=u.id;return umMsg('아이디는 한글·영문 소문자·숫자·._- 로 2~30자',1)}
+  if(a.users.some(x=>x.id===nid)){t.value=u.id;return umMsg('이미 있는 아이디입니다',1)}
+  const s0=sess(),mine=s0&&s0.id===u.id;const L=lastMap();if(L[u.id]){L[nid]=L[u.id];delete L[u.id];localStorage.setItem(lastKey,JSON.stringify(L))}
+  const rem=!!localStorage.getItem(SK);u.id=nid;setAcct(a);if(mine)setSess({id:nid,t:Date.now()},rem);umList();umMsg(`아이디를 "${nid}"(으)로 바꿨습니다`);return}
+ if(t.dataset.act!=='role')return;const a=acct(),u=a.users.find(x=>x.id===t.closest('tr').dataset.id);u.role=t.value;setAcct(a);umList();umMsg(`${u.name} 권한 변경`)});
+$('um_list').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=acct(),u=a.users.find(x=>x.id===b.closest('tr').dataset.id);if(!u)return;
+ const act=b.dataset.act;
+ if(act==='del'||act==='reset'){if(!b.dataset.arm){b.dataset.arm=1;const o=b.textContent;b.textContent=act==='del'?'삭제 확인':'초기화 확인';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=o}},2500);return}}
+ if(act==='setpw'){const inp=b.parentElement.querySelector('[data-act=npw]'),np=inp.value;if(np.length<4)return umMsg('새 비밀번호는 4자 이상',1);u.salt=salt();u.h=await hash(u.salt,np);setAcct(a);umList();umMsg(`${u.name} 비밀번호를 바꿨습니다`);return}
+ if(act==='del'){a.users=a.users.filter(x=>x!==u);umMsg(`${u.name} 삭제함`)}
+ if(act==='off'){u.off=!u.off;umMsg(`${u.name} ${u.off?'사용 중지':'사용 재개'}`)}
+ if(act==='reset'){const np=String(Math.floor(100000+Math.random()*900000));u.salt=salt();u.h=await hash(u.salt,np);setAcct(a);umList();umMsg(`${u.name}의 새 임시 비밀번호: ${np} (배포 후 본인에게 알려주세요)`);clearTimeout(umMsg.um_msg);return}
+ setAcct(a);umList()});
+$('um_pw').addEventListener('submit',async e=>{e.preventDefault();const a=acct(),u=a.users.find(x=>x.id===me()?.id);if(!u)return;
+ if(u.h!==await hash(u.salt,$('up_old').value))return umMsg('현재 비밀번호가 맞지 않습니다',1);
+ if($('up_new').value.length<4)return umMsg('새 비밀번호는 4자 이상',1);if($('up_new').value!==$('up_new2').value)return umMsg('새 비밀번호 확인이 일치하지 않습니다',1);
+ u.salt=salt();u.h=await hash(u.salt,$('up_new').value);setAcct(a);e.target.reset();umList();umMsg('비밀번호를 바꿨습니다 · 다른 PC에도 적용하려면 배포용 HTML을 저장해 올리세요')});
+// 파일 저장
+let DLc=null;try{if(window.claude&&claude.use)claude.use('downloads').then(x=>DLc=x).catch(()=>{})}catch(e){}
+async function saveFile(fn,data,type,desc,ext){if(DLc){await DLc.save({filename:fn,data});return'저장했습니다'}
+ if(window.claude)throw new Error('이 화면에서는 파일 저장을 쓸 수 없습니다');
+ if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:fn,types:[{description:desc,accept:{[type]:[ext]}}]});const w=await h.createWritable();await w.write(new Blob([data],{type}));await w.close();return'저장했습니다'}
+ const u=URL.createObjectURL(new Blob([data],{type})),l=document.createElement('a');l.href=u;l.download=fn;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return'다운로드 폴더에 저장했습니다'}
+$('um_dl').addEventListener('click',async()=>{try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw new Error('원본 파일을 읽지 못했습니다');let t=await r.text();
+ const re=/\/\*ACCT:START\*\/[\s\S]*?\/\*ACCT:END\*\//;if(!re.test(t))throw new Error('원본 파일에서 계정 위치를 찾지 못했습니다');
+ const a=acct();const data=JSON.stringify({v:a.v||Date.now(),users:a.users}).replace(/</g,'\\u003c');t=t.replace(re,()=>`/*ACCT:START*/window.ACCT_EMBED=${data};/*ACCT:END*/`);
+ umMsg(await saveFile('index.html',t,'text/html','HTML 문서','.html'),0,'um_dmsg')}catch(err){umMsg(err&&err.name==='AbortError'?'저장을 취소했습니다':(err.message||'저장하지 못했습니다'),1,'um_dmsg')}});
+$('um_jx').addEventListener('click',async()=>{try{const a=acct();umMsg(await saveFile('계정목록_백업.json',JSON.stringify({v:a.v,users:a.users},null,1),'application/json','JSON','.json'),0,'um_dmsg')}catch(err){umMsg(err&&err.name==='AbortError'?'저장을 취소했습니다':(err.message||'저장하지 못했습니다'),1,'um_dmsg')}});
+$('um_jib').addEventListener('click',()=>$('um_ji').click());
+$('um_ji').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.users)||!j.users.every(u=>u.id&&u.h&&u.salt))throw 0;
+ if(!j.users.some(u=>u.role==='admin'&&!u.off))throw 1;setAcct({users:j.users});umList();umMsg(`계정 ${j.users.length}명 불러옴`,0,'um_dmsg')}).catch(x=>umMsg(x===1?'관리자 계정이 없는 백업은 불러올 수 없습니다':'올바른 계정 백업 파일이 아닙니다',1,'um_dmsg'));e.target.value=''});
+// 라우팅 보호
+addEventListener('hashchange',()=>{if(location.hash==='#users'){if(!AUTH.isAdmin()){location.hash='#home';return}umList()}});
+gate();if(location.hash==='#users'){if(AUTH.isAdmin())umList();else location.hash='#home'}
+// BOM 작성자 자동 입력
+addEventListener('hashchange',()=>{if(location.hash==='#bom'){const a=document.getElementById('b_auth'),u=me();if(a&&u&&!a.value){a.value=u.name;a.dispatchEvent(new Event('input',{bubbles:true}))}}});
+}
+</script>
+<script>
+/* 입력칸을 누르면 내용 전체 선택 */
+{const ok=t=>t&&t.tagName==='INPUT'&&/^(text|number|tel|url|email|)$/.test(t.type||'')&&!t.readOnly&&!t.disabled;
+let fromPtr=null;
+document.addEventListener('pointerdown',e=>{const t=e.target;fromPtr=ok(t)&&document.activeElement!==t?t:null},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(ok(t)){try{t.select()}catch(_){}}},true);
+document.addEventListener('mouseup',e=>{if(fromPtr&&e.target===fromPtr){e.preventDefault();try{fromPtr.select()}catch(_){}}fromPtr=null},true);}
+</script>
 </body>
 </html>
