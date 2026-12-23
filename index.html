@@ -1422,7 +1422,7 @@ function pvData(){const S=sums(),sets=Math.max(1,num(b.sets)||1);const G=[];cons
  const add=(t,c,rows,sub,extra)=>{rows=rows.filter(Boolean);if(rows.length||sub)G.push({t,c,rows:rows.concat(extra||[]),sub})};
  const has=r=>Object.entries(r).some(([k,v])=>!['m','ss','u','lid','cid','q'].includes(k)&&String(v??'').trim()!=='');
  add('철판 자재','#1f78e0',b.plate.filter(has).map(r=>{const c=rowCalc('plate',r),m=M(r.m);return{n:'철판 '+(m?m.n:''),s:`${r.t||'-'}t × ${r.w||'-'} × ${r.l||'-'}`+(c.sh?` · ${SHEET[r.ss||'4x8'][0].split(' ')[0]} 원장 ${sh1(c.sh)}장`:''),q:nz(r.q),u:'EA',p:c.up,a:c.a,r:r.r}}),S.plate,
-  [...(S.cut?[{n:'컷팅 비용',s:`철판 자재 금액 × ${b.cut}%`,a:S.cut,cut:1}]:[]),...(S.bend?[{n:'절곡비',s:'직접 입력',a:S.bend,cut:1}]:[])]);
+  [...(S.cut?[{n:'컷팅 비용',s:`철판 자재 금액 × ${b.cut}%`,a:S.cut,cut:1,kind:'cut',rate:num(b.cut)/100}]:[]),...(S.bend?[{n:'절곡비',s:'직접 입력',a:S.bend,cut:1,kind:'bend'}]:[])]);
  const pipe=(k,lab,dim)=>b[k].filter(has).map(r=>{const c=rowCalc(k,r),m=PM(r.m);return{n:(m?m.n:lab),s:dim(r)+` × L${r.len||'-'}`,q:nz(r.q),u:'EA',p:nz(r.q)?c.a/nz(r.q):0,a:c.a,r:r.r}});
  add('파이프 · 형강','#0b9fbd',[...pipe('sqp','사각파이프',r=>`□${r.a||'-'}×${r.bb||'-'}×${r.t||'-'}t`),...pipe('rdp','원형파이프',r=>`ø${r.d||'-'}×${r.t||'-'}t`),...pipe('shp','',r=>r.sp||'')],S.pipe);
  add('주요 구성품','#7b5cd6',b.comp.filter(r=>r.cid&&(r.cid!=='_'||String(r.n||'').trim()||num(r.p))).map(r=>{const c=rowCalc('comp',r),ci=c.c;return ci?{n:ci.n,s:[ci.s,ci.mk].filter(Boolean).join(' · '),q:nz(r.q),u:ci.u||'EA',p:c.p,a:c.a,r:r.r}:{n:r.n||'',s:[r.s,r.mk].filter(Boolean).join(' · '),q:nz(r.q),u:r.u||'EA',p:c.p,a:c.a,r:r.r}}),S.comp);
@@ -1474,31 +1474,53 @@ function xlsBuild(){const d=pvData();const rows={},merges=[];
  const box=(r,c1,c2,v,s)=>{for(let c=c1;c<=c2;c++)put(r,c,c===c1?v:'',s);if(c2>c1)merges.push(`${XL.col(c1)}${r}:${XL.col(c2)}${r}`)};
  const tint=(hex,p)=>{const n=parseInt(hex.slice(1),16),m=v=>Math.round(v*p+255*(1-p));return[(n>>16)&255,(n>>8)&255,n&255].map(m).map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase()};
  const MONEY='#,##0',all='all';
- // 1~2행: 제목 + 총 금액
- box(1,0,5,'BOM 원가표',S({f:{b:1,sz:18},al:{v:'bottom'}}));box(1,6,8,'총 금액 (1세트, VAT 별도)',S({f:{sz:8,c:'555555'},al:{h:'right',v:'bottom'}}));ht(1,24);
- const tb={b:['medium','1B2233']};box(2,0,5,'',S({bd:tb}));box(2,6,8,Math.round(d.S.tot),S({f:{b:1,sz:14,c:'C0392B'},nf:'#,##0"원"',al:{h:'right'},bd:tb}));ht(2,22);
- // 4행~: 왼쪽 기본 정보(A:D), 오른쪽 원가 요약(F:I)
- let r=4;const inf=d.info.filter(x=>String(x[1]??'').trim());
- inf.forEach((x,i)=>{box(r+i,0,0,x[0],S({f:{b:1,c:'4A5368'},fill:'F2F4F8',bd:all}));box(r+i,1,3,x[1],S({bd:all,al:{w:1}}))});
- d.sum.forEach((x,i)=>{const k=x[2],TB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']},lab=k==='tot'?S({f:{b:1,sz:10,c:'B0281C'},fill:'FBE3E3',bd:TB,al:{w:1}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,al:{w:1}}):S({bd:all,al:{w:1}}),
-  am=k==='tot'?S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:TB,nf:MONEY,al:{h:'right'}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,nf:MONEY,al:{h:'right'}}):S({bd:all,nf:MONEY,al:{h:'right'}});
-  box(r+i,4,6,x[0],lab);box(r+i,7,8,Math.round(x[1]),am)});
- r+=Math.max(inf.length,d.sum.length)+1;
- // 상세표
+ // ── 수식 포함 작성 ──
+ const F=(f,v)=>({f,v:Math.round((v||0)*100)/100});
+ const sets=Math.max(1,num(b.sets)||1);
+ const inf=d.info.filter(x=>String(x[1]??'').trim()).map(x=>x[0]==='제작 수량'?[x[0],sets]:x);
+ const setIdx=inf.findIndex(x=>x[0]==='제작 수량');const SETC=setIdx>=0?`B${4+setIdx}`:null;
+ const SL=['철판 자재 (컷팅 · 절곡 포함)','파이프 · 형강','주요 구성품','기타','재료비 합계','도장','인건비','운반비','직접 원가','운영관리비','기업이윤','총 금액 (1세트, VAT 별도)'];
+ if(sets>1)SL.push(`${sets}세트 합계`);SL.push('부가세 10% 포함'+(sets>1?` (${sets}세트)`:''));
+ const sumR=i=>4+i;
+ // 상세표 먼저 (요약표가 소계 셀을 참조)
+ let r=4+Math.max(inf.length,SL.length)+1;const hdr=r;
  const H=['구분','No','품명','규격 · 사양','수량','단위','단가','금액','비고'];H.forEach((h,c)=>put(r,c,h,S({f:{b:1},fill:'E6EAF3',bd:all,al:{h:'center',w:1}})));ht(r,18);r++;
  const tx=S({bd:all}),txc=S({bd:all,al:{h:'center'}}),sp=S({f:{sz:8,c:'444444'},bd:all,al:{w:1}}),mo=S({bd:all,nf:MONEY,al:{h:'right'}}),mob=S({f:{b:1},bd:all,nf:MONEY,al:{h:'right'}}),
-  qi=S({bd:all,nf:'#,##0',al:{h:'right'}}),qd=S({bd:all,nf:'#,##0.00',al:{h:'right'}}),ct=tx,cts=sp,ctm=mob,
+  qi=S({bd:all,nf:'#,##0.##',al:{h:'right'}}),pct=S({bd:all,nf:'0.##%',al:{h:'right'}}),
   STB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','8892A8'],b:['thin','C8CDD8']},stl=S({f:{b:1,sz:10,c:'14213D'},fill:'DFE5F0',bd:STB,al:{h:'right'}}),stm=S({f:{b:1,sz:10,c:'14213D'},fill:'DFE5F0',bd:STB,nf:MONEY,al:{h:'right'}}),stb=S({fill:'DFE5F0',bd:STB});
+ const subOf={};
  if(!d.G.length){box(r,0,8,'입력된 항목이 없습니다.',S({bd:all,al:{h:'center'},f:{c:'777777'}}));r++}
- for(const g of d.G){const gs=S({f:{b:1},fill:tint(g.c,.14),al:{h:'center',w:1},bd:{l:['thick',g.c.slice(1).toUpperCase()],r:['thin','C8CDD8'],t:['thin','C8CDD8'],b:['thin','C8CDD8']}});const r0=r;
+ for(const g of d.G){const gs=S({f:{b:1},fill:tint(g.c,.14),al:{h:'center',w:1},bd:{l:['thick',g.c.slice(1).toUpperCase()],r:['thin','C8CDD8'],t:['thin','C8CDD8'],b:['thin','C8CDD8']}});const r0=r;let itemEnd=r-1;
   g.rows.forEach((x,i)=>{put(r,0,i===0?g.t:'',gs);
-   if(x.cut){put(r,1,'',ct);put(r,2,x.n,ct);put(r,3,x.s,cts);put(r,4,'',ct);put(r,5,'',ct);put(r,6,'',ct);put(r,7,Math.round(x.a),ctm);put(r,8,x.r||'',ct)}
-   else{put(r,1,i+1,txc);put(r,2,x.n,tx);put(r,3,x.s,sp);put(r,4,x.q||'',Number.isInteger(x.q)?qi:qd);put(r,5,x.u||'',txc);put(r,6,x.p?Math.round(x.p):'',mo);put(r,7,Math.round(x.a),mob);put(r,8,x.r||'',sp)}
+   if(x.kind==='cut'){put(r,1,'',tx);put(r,2,x.n,tx);put(r,3,'철판 자재 금액 × 비율',sp);put(r,4,x.rate,pct);put(r,5,'',txc);put(r,6,'',mo);
+    put(r,7,itemEnd>=r0?F(`SUM(H${r0}:H${itemEnd})*E${r}`,x.a):x.a,mob);put(r,8,x.r||'',sp)}
+   else if(x.kind==='bend'){put(r,1,'',tx);put(r,2,x.n,tx);put(r,3,x.s,sp);put(r,4,'',tx);put(r,5,'',txc);put(r,6,'',mo);put(r,7,Math.round(x.a),mob);put(r,8,x.r||'',sp)}
+   else{put(r,1,i+1,txc);put(r,2,x.n,tx);put(r,3,x.s,sp);put(r,4,x.q||0,qi);put(r,5,x.u||'',txc);put(r,6,x.p?Math.round(x.p*100)/100:0,mo);put(r,7,F(`E${r}*G${r}`,x.a),mob);put(r,8,x.r||'',sp);itemEnd=r}
    r++});
-  put(r,0,'',gs);box(r,1,6,g.t+' 소계',stl);put(r,7,Math.round(g.sub),stm);put(r,8,'',stb);merges.push(`A${r0}:A${r}`);r++}
- if(d.G.length){const GB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']};box(r,0,5,'총 금액 (1세트, VAT 별도)',S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:GB,al:{h:'right'}}));box(r,6,8,Math.round(d.S.tot),S({f:{b:1,sz:12,c:'B0281C'},fill:'FBE3E3',bd:GB,nf:'#,##0"원"',al:{h:'right'}}));ht(r,20);r++}
+  put(r,0,'',gs);box(r,1,6,g.t+' 소계',stl);put(r,7,F(g.rows.length?`SUM(H${r0}:H${r-1})`:'0',g.sub),stm);put(r,8,'',stb);merges.push(`A${r0}:A${r}`);subOf[g.t]=r;r++}
+ // 요약표 (수식)
+ const S_=d.S,ref=t=>subOf[t]?`H${subOf[t]}`:null,val=(t,v)=>ref(t)?F(ref(t),v):0;
+ const vals=[val('철판 자재',S_.plate),val('파이프 · 형강',S_.pipe),val('주요 구성품',S_.comp),val('기타',S_.etc),
+  F(`SUM(H${sumR(0)}:H${sumR(3)})`,S_.mat),val('도장',S_.pnt),val('인건비',S_.lab),val('운반비',S_.trn),
+  F(`H${sumR(4)}+H${sumR(5)}+H${sumR(6)}+H${sumR(7)}`,S_.dir),F(`H${sumR(8)}*G${sumR(9)}`,S_.oh),F(`(H${sumR(8)}+H${sumR(9)})*G${sumR(10)}`,S_.pf),F(`H${sumR(8)}+H${sumR(9)}+H${sumR(10)}`,S_.tot)];
+ const SET=SETC||String(sets);
+ if(sets>1)vals.push(F(`H${sumR(11)}*${SET}`,S_.tot*sets));
+ vals.push(F(`H${sumR(11)}*${SET}*1.1`,S_.tot*sets*1.1));
+ const kind=i=>i===11?'tot':(i===4||i===8||(sets>1&&i===12))?'st':'';
+ inf.forEach((x,i)=>{box(4+i,0,0,x[0],S({f:{b:1,c:'4A5368'},fill:'F2F4F8',bd:all}));if(x[0]==='제작 수량')box(4+i,1,3,x[1],S({bd:all,nf:'0"  세트"',al:{h:'left'}}));else box(4+i,1,3,x[1],S({bd:all,al:{w:1}}))});
+ SL.forEach((lbl,i)=>{const k=kind(i),TB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']},
+  lab=k==='tot'?S({f:{b:1,sz:10,c:'B0281C'},fill:'FBE3E3',bd:TB,al:{w:1}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,al:{w:1}}):S({bd:all,al:{w:1}}),
+  am=k==='tot'?S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:TB,nf:MONEY,al:{h:'right'}}):k==='st'?S({f:{b:1,c:'14213D'},fill:'DFE5F0',bd:all,nf:MONEY,al:{h:'right'}}):S({bd:all,nf:MONEY,al:{h:'right'}}),
+  rs=S({bd:all,nf:'0.##%',al:{h:'center'},f:{b:1,c:'1F5FD6'}});
+  if(i===9||i===10){box(sumR(i),4,5,lbl,lab);put(sumR(i),6,(i===9?num(b.oh):num(b.pf))/100,rs)}else box(sumR(i),4,6,lbl,lab);
+  box(sumR(i),7,8,vals[i],am)});
+ // 1~2행: 제목 + 총 금액 (요약표 총 금액 참조)
+ box(1,0,5,'BOM 원가표',S({f:{b:1,sz:18},al:{v:'bottom'}}));box(1,6,8,'총 금액 (1세트, VAT 별도)',S({f:{sz:8,c:'555555'},al:{h:'right',v:'bottom'}}));ht(1,24);
+ const tb={b:['medium','1B2233']};box(2,0,5,'',S({bd:tb}));box(2,6,8,F(`H${sumR(11)}`,S_.tot),S({f:{b:1,sz:14,c:'C0392B'},nf:'#,##0"원"',al:{h:'right'},bd:tb}));ht(2,22);
+ if(d.G.length){const GB={l:['thin','C8CDD8'],r:['thin','C8CDD8'],t:['medium','C0392B'],b:['medium','C0392B']};box(r,0,5,'총 금액 (1세트, VAT 별도)',S({f:{b:1,sz:11,c:'B0281C'},fill:'FBE3E3',bd:GB,al:{h:'right'}}));box(r,6,8,F(`H${sumR(11)}`,S_.tot),S({f:{b:1,sz:12,c:'B0281C'},fill:'FBE3E3',bd:GB,nf:'#,##0"원"',al:{h:'right'}}));ht(r,20);r++}
  box(r,0,8,`금액 단위: 원 · ${today()} 출력`,S({f:{sz:8,c:'777777'},al:{h:'right'}}));
  const cellXml=(rr,c,x)=>{const ref=XL.col(c)+rr;if(x.v===''||x.v==null)return`<c r="${ref}" s="${x.s}"/>`;
+  if(typeof x.v==='object'&&x.v.f)return`<c r="${ref}" s="${x.s}"><f>${XL.esc(x.v.f)}</f><v>${x.v.v}</v></c>`;
   return typeof x.v==='number'&&isFinite(x.v)?`<c r="${ref}" s="${x.s}"><v>${x.v}</v></c>`:`<c r="${ref}" s="${x.s}" t="inlineStr"><is><t xml:space="preserve">${XL.esc(x.v)}</t></is></c>`};
  const sd=Object.keys(rows).map(Number).sort((a,b)=>a-b).map(n=>{const o=rows[n];return`<row r="${n}"${o.ht?` ht="${o.ht}" customHeight="1"`:''}>${Object.keys(o.cells).map(Number).sort((a,b)=>a-b).map(c=>cellXml(n,c,o.cells[c])).join('')}</row>`}).join('');
  const widths=[13,4.5,30,30,6,6,10,14,11];
@@ -1508,7 +1530,7 @@ function xlsBuild(){const d=pvData();const rows={},merges=[];
  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${nfx?`<numFmts count="${Object.keys(nfs).length}">${nfx}</numFmts>`:''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
  const files={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
   '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-  'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="BOM" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="BOM" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
   'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
   'xl/styles.xml':styles,'xl/worksheets/sheet1.xml':sheet};
  return zipStore(files)}
